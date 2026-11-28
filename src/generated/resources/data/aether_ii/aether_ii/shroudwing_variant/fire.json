@@ -5,10 +5,10 @@
         "condition": {
           "type": "aether_ii:random",
           "bound": 100,
-          "check": 50,
+          "check": 75,
           "condition": {
             "type": "minecraft:biome",
-            "biomes": "#aether_ii:highfields"
+            "biomes": "#aether_ii:undercloud"
           }
         },
         "priority": 1

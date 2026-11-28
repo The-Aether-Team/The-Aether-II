@@ -3,8 +3,13 @@
     "spawn_conditions": [
       {
         "condition": {
-          "type": "minecraft:biome",
-          "biomes": "#aether_ii:holy_isles"
+          "type": "aether_ii:random",
+          "bound": 100,
+          "check": 50,
+          "condition": {
+            "type": "minecraft:biome",
+            "biomes": "#aether_ii:undercloud"
+          }
         },
         "priority": 1
       }
