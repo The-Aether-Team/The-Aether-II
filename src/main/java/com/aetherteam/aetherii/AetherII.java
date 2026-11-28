@@ -57,6 +57,7 @@ import com.aetherteam.aetherii.world.feature.AetherIIFeatures;
 import com.aetherteam.aetherii.world.feature.modifier.AetherIIPlacementModifierTypes;
 import com.aetherteam.aetherii.world.feature.predicate.AetherIIBlockPredicateTypes;
 import com.aetherteam.aetherii.world.feature.stateprovider.AetherIIBlockStateProviderTypes;
+import com.aetherteam.aetherii.world.ruletest.AetherIIPosRuleTests;
 import com.aetherteam.aetherii.world.structure.piece.AetherIIStructurePieceTypes;
 import com.aetherteam.aetherii.world.structure.pool.AetherIIPoolElementTypes;
 import com.aetherteam.aetherii.world.structure.processor.AetherIIStructureProcessorTypes;
@@ -140,6 +141,7 @@ public class AetherII {
                 AetherIILootFunctions.LOOT_FUNCTION_TYPES,
                 AetherIILootConditions.LOOT_CONDITION_TYPES,
                 AetherIILootModifiers.GLOBAL_LOOT_MODIFIERS,
+                AetherIIPosRuleTests.POS_RULE_TESTS,
                 AetherIIRuleSources.RULE_SOURCES,
                 AetherIIBlockPredicateTypes.BLOCK_PREDICATE_TYPES,
                 AetherIIBlockStateProviderTypes.BLOCK_STATE_PROVIDER_TYPES,
