@@ -1,0 +1,33 @@
+{
+  "type": "aether_ii:logan_rock",
+  "config": {
+    "base_radius": {
+      "max_inclusive": 16,
+      "min_inclusive": 6
+    },
+    "incline_factor": 0.15,
+    "noise": "aether_ii:holy_isles/environmental/holystone_formation",
+    "scatter_factor": 0.15,
+    "state": {
+      "type": "aether_ii:density_function_provider",
+      "function": "aether_ii:holy_isles/strata/mossy_holystone",
+      "options": [
+        {
+          "block": {
+            "Name": "aether_ii:holystone"
+          },
+          "max": 1.0,
+          "min": 0.0
+        },
+        {
+          "block": {
+            "Name": "aether_ii:mossy_holystone"
+          },
+          "max": 0.0,
+          "min": -1.0
+        }
+      ]
+    },
+    "valid_blocks": "aether_ii:ferrosite_spike_generates_on"
+  }
+}

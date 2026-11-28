@@ -108,6 +108,7 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
                 )
         ));
         context.register(ENVIRONMENTAL_HOLYSTONE_FORMATION, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0, 0.0), 1.0D, 1.0D, 2000), DensityFunctions.constant(0.375D)));
+        context.register(ENVIRONMENTAL_LOGAN_STONE_DISTRIBUTION, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.5F, 0.75, 1.0, 0.0, 0.0), 1.0D, 1.0D, 2000).abs());
         context.register(ENVIRONMENTAL_MAGNETIC_FORMATION_CRACK, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0), 1.0D, 0.2D, 2000), DensityFunctions.constant(0.15D)));
         context.register(ENVIRONMENTAL_CRYSTAL_ISLAND, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0), 1.0D, 1.0D, 2000), DensityFunctions.constant(0.25D)));
 
