@@ -1870,6 +1870,12 @@
       }
     ]
   },
+  "item.hammer_of_demolition.attack": {
+    "sounds": [
+      "aether_ii:entity/sentry_golem/attack"
+    ],
+    "subtitle": "subtitles.aether_ii.item.hammer_of_demolition.attack"
+  },
   "item.hammer_of_demolition.shoot": {
     "sounds": [
       "aether_ii:entity/sentry_golem/shoot"

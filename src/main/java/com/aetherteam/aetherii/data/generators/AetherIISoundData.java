@@ -217,6 +217,11 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
                 ).subtitle("subtitles.aether_ii.item.scatterglass_vial.empty")
         );
 
+        this.add(AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_ATTACK,
+                definition().with(
+                        sound("aether_ii:entity/sentry_golem/attack")
+                ).subtitle("subtitles.aether_ii.item.hammer_of_demolition.attack")
+        );
         this.add(AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT,
                 definition().with(
                         sound("aether_ii:entity/sentry_golem/shoot")

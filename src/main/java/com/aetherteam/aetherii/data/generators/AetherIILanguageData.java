@@ -2240,7 +2240,8 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
 
         this.addSubtitle("item", "aerbunny_bell.ring", "Aerbunny Bell rings");
 
-        this.addSubtitle("item", "hammer_of_demolition.shoot", "Projectile fired");
+        this.addSubtitle("item", "hammer_of_demolition.attack", "Hammer of Demolition smashes");
+        this.addSubtitle("item", "hammer_of_demolition.shoot", "Hammer of Demolition fires");
 
         this.addSubtitle("item", "armor.equip_beast_pelt", "Beast Pelt armor rustles");
         this.addSubtitle("item", "armor.equip_burrukai_plate", "Burrukai Plate armor rustles");

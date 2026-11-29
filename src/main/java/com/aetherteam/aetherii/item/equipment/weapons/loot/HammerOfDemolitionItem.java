@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
@@ -35,12 +36,20 @@ public class HammerOfDemolitionItem extends TieredHammerItem implements Projecti
                     heldStack.hurtAndBreak(1, player, hand);
                 }
                 Projectile.spawnProjectileFromRotation((l, e, s) -> new DemolitionProjectile(e, l), serverlevel, heldStack, player, 0.0F, 1.0F, 1.0F);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT, player.getSoundSource(), 1.0F, 1.0F + (player.getRandom().nextFloat() * 0.2F));
             }
-            level.playLocalSound(player.getX(), player.getY(), player.getZ(), AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (player.getRandom().nextFloat() * 0.2F), false);
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResult.SUCCESS;
         }
         return super.use(level, player, hand);
+    }
+
+    @Override
+    public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
+        if (attacker.level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_ATTACK.get(), attacker.getSoundSource(), 1.0F, 1.0F + (attacker.getRandom().nextFloat() * 0.2F));
+        }
+        super.hurtEnemy(itemStack, mob, attacker);
     }
 
     @Override
