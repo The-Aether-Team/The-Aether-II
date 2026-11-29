@@ -56,29 +56,29 @@ public class AudioHooks {
                         if (structure.isPresent() && structure.get().equals(AetherIIStructures.UNDERCLOUD_MINESHAFT)) {
                             musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_MINESHAFT;
                         } else {
-                        long time = Minecraft.getInstance().player.level().getDefaultClockTime() % 24000L;
-                        boolean day = time >= 0 && time < 12000;
-                        boolean sunset = time >= 12000 && time < 14000;
-                        boolean night = time >= 14000 && time < 22000;
-                        boolean sunrise = time >= 22000;
+                            long time = Minecraft.getInstance().player.level().getDefaultClockTime() % 24000L;
+                            boolean day = time >= 0 && time < 12000;
+                            boolean sunset = time >= 12000 && time < 14000;
+                            boolean night = time >= 14000 && time < 22000;
+                            boolean sunrise = time >= 22000;
 
-                        if (Minecraft.getInstance().player.position().y <= 80) {
-                            musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_CAVES;
-                        } else {
-                            if (day) {
-                                Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-                                BackgroundMusic backgroundmusic = camera.attributeProbe().getValue(EnvironmentAttributes.BACKGROUND_MUSIC, 1.0F);
-                                boolean flag = Minecraft.getInstance().player.getAbilities().instabuild && Minecraft.getInstance().player.getAbilities().mayfly;
-                                boolean flag1 = Minecraft.getInstance().player.isUnderWater();
+                            if (Minecraft.getInstance().player.position().y <= 80) {
+                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_CAVES;
+                            } else {
+                                if (day) {
+                                    Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+                                    BackgroundMusic backgroundmusic = camera.attributeProbe().getValue(EnvironmentAttributes.BACKGROUND_MUSIC, 1.0F);
+                                    boolean flag = Minecraft.getInstance().player.getAbilities().instabuild && Minecraft.getInstance().player.getAbilities().mayfly;
+                                    boolean flag1 = Minecraft.getInstance().player.isUnderWater();
 
-                                musicInfo = backgroundmusic.select(flag, flag1).orElse(Musics.GAME);
+                                    musicInfo = backgroundmusic.select(flag, flag1).orElse(Musics.GAME);
 
-                            } else if (sunset) {
-                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNSET;
-                            } else if (night) {
-                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_NIGHT;
-                            } else if (sunrise) {
-                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNRISE;
+                                } else if (sunset) {
+                                    musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNSET;
+                                } else if (night) {
+                                    musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_NIGHT;
+                                } else if (sunrise) {
+                                    musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNRISE;
                             }
                         }
                     }
