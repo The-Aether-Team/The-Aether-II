@@ -1,10 +1,12 @@
 package com.aetherteam.aetherii.client.event.hooks;
 
 import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.client.sound.AetherIIMusics;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.client.sound.instance.FadeOutSoundInstance;
 import com.aetherteam.aetherii.client.sound.instance.MusicSoundInstance;
+import com.aetherteam.aetherii.data.resources.registries.AetherIIStructures;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIStructures;
 import com.aetherteam.aetherii.entity.monster.dungeon.boss.AetherBossMob;
 import com.aetherteam.aetherii.mixin.mixins.client.accessor.BossHealthOverlayAccessor;
@@ -35,12 +37,6 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class AudioHooks {
-    public static final Music AETHER_NIGHT = createAetherMusic(AetherIISoundEvents.MUSIC_AETHER_NIGHT);
-    public static final Music AETHER_SUNRISE = createAetherMusic(AetherIISoundEvents.MUSIC_AETHER_SUNRISE);
-    public static final Music AETHER_SUNSET = createAetherMusic(AetherIISoundEvents.MUSIC_AETHER_SUNSET);
-    public static final Music AETHER_CAVES = createAetherMusic(AetherIISoundEvents.MUSIC_AETHER_CAVES);
-    public static final Music AETHER_MINESHAFT = createAetherMusic(AetherIISoundEvents.MUSIC_AETHER_MINESHAFT);
-
     public static <T extends LivingEntity & AetherBossMob<?>> Music getSituationalMusic() {
         Music musicInfo = null;
         if (Minecraft.getInstance().level != null && Minecraft.getInstance().player != null) {
@@ -58,37 +54,38 @@ public class AudioHooks {
                     } else {
                         Optional<ResourceKey<Structure>> structure = Minecraft.getInstance().player.getData(AetherIIDataAttachments.PLAYER.get()).currentStructure;
                         if (structure.isPresent() && structure.get().equals(AetherIIStructures.UNDERCLOUD_MINESHAFT)) {
-                            musicInfo = AETHER_MINESHAFT;
+                            musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_MINESHAFT;
                         } else {
-                            long time = Minecraft.getInstance().player.level().getDefaultClockTime() % 24000L;
-                            boolean day = time >= 0 && time < 12000;
-                            boolean sunset = time >= 12000 && time < 14000;
-                            boolean night = time >= 14000 && time < 22000;
-                            boolean sunrise = time >= 22000;
+                        long time = Minecraft.getInstance().player.level().getDefaultClockTime() % 24000L;
+                        boolean day = time >= 0 && time < 12000;
+                        boolean sunset = time >= 12000 && time < 14000;
+                        boolean night = time >= 14000 && time < 22000;
+                        boolean sunrise = time >= 22000;
 
-                            if (Minecraft.getInstance().player.position().y <= 80) {
-                                musicInfo = AETHER_CAVES;
-                            } else {
-                                if (day) {
-                                    Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-                                    BackgroundMusic backgroundmusic = camera.attributeProbe().getValue(EnvironmentAttributes.BACKGROUND_MUSIC, 1.0F);
-                                    boolean flag = Minecraft.getInstance().player.getAbilities().instabuild && Minecraft.getInstance().player.getAbilities().mayfly;
-                                    boolean flag1 = Minecraft.getInstance().player.isUnderWater();
+                        if (Minecraft.getInstance().player.position().y <= 80) {
+                            musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_CAVES;
+                        } else {
+                            if (day) {
+                                Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+                                BackgroundMusic backgroundmusic = camera.attributeProbe().getValue(EnvironmentAttributes.BACKGROUND_MUSIC, 1.0F);
+                                boolean flag = Minecraft.getInstance().player.getAbilities().instabuild && Minecraft.getInstance().player.getAbilities().mayfly;
+                                boolean flag1 = Minecraft.getInstance().player.isUnderWater();
 
-                                    musicInfo = backgroundmusic.select(flag, flag1).orElse(Musics.GAME);
-                                } else if (sunset) {
-                                    musicInfo = AETHER_SUNSET;
-                                } else if (night) {
-                                    musicInfo = AETHER_NIGHT;
-                                } else if (sunrise) {
-                                    musicInfo = AETHER_SUNRISE;
-                                }
+                                musicInfo = backgroundmusic.select(flag, flag1).orElse(Musics.GAME);
+
+                            } else if (sunset) {
+                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNSET;
+                            } else if (night) {
+                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_NIGHT;
+                            } else if (sunrise) {
+                                musicInfo = AetherIIMusics.AETHER_HOLY_ISLES_SUNRISE;
                             }
                         }
                     }
                 }
             }
         }
+            }
 
         SoundEngine soundEngine = ((SoundManagerAccessor) Minecraft.getInstance().getSoundManager()).aether_ii$getSoundEngine();
         Optional<SoundInstance> musicInstance = ((SoundEngineAccessor) soundEngine).aether_ii$getInstanceToChannel().keySet().stream().filter((soundInstance) -> soundInstance instanceof MusicSoundInstance).findFirst();
@@ -105,10 +102,6 @@ public class AudioHooks {
         }
 
         return musicInfo;
-    }
-
-    public static Music createAetherMusic(Holder<SoundEvent> event) {
-        return new Music(event, 3600, 10800, false);
     }
 
     public static boolean isAetherBossMusic(Music musicInfo) {
