@@ -219,7 +219,7 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
 
         this.add(AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT,
                 definition().with(
-                        sound("minecraft:mob/ghast/fireball4")
+                        sound("aether_ii:entity/sentry_golem/shoot")
                 ).subtitle("subtitles.aether_ii.item.hammer_of_demolition.shoot")
         );
 

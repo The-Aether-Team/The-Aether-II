@@ -36,7 +36,7 @@ public class HammerOfDemolitionItem extends TieredHammerItem implements Projecti
                 }
                 Projectile.spawnProjectileFromRotation((l, e, s) -> new DemolitionProjectile(e, l), serverlevel, heldStack, player, 0.0F, 1.0F, 1.0F);
             }
-            level.playLocalSound(player.getX(), player.getY(), player.getZ(), AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F / (player.getRandom().nextFloat() * 0.4F + 0.8F), false);
+            level.playLocalSound(player.getX(), player.getY(), player.getZ(), AetherIISoundEvents.ITEM_HAMMER_OF_DEMOLITION_SHOOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F + (player.getRandom().nextFloat() * 0.2F), false);
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResult.SUCCESS;
         }
