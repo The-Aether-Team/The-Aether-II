@@ -44,6 +44,7 @@ public class LoganRockFeature extends Feature<LoganRockConfiguration> {
         this.placeRock(radius, level, new BlockPos(pos.getX() + random.nextIntBetweenInclusive(-2, 2), pos.getY() + random.nextIntBetweenInclusive(3, 5), pos.getZ() + random.nextIntBetweenInclusive(-2, 2)), context, config, noise, positions, true);
         this.placeRock(radius, level, new BlockPos(pos.getX() + random.nextIntBetweenInclusive(-2, 2), pos.getY() + 2, pos.getZ() + random.nextIntBetweenInclusive(-2, 2)), context, config, noise, positions, random.nextBoolean());
         this.placeRock(radius, level, new BlockPos(pos.getX() + random.nextIntBetweenInclusive(-2, 2), pos.getY(), pos.getZ() + random.nextIntBetweenInclusive(-2, 2)), context, config, noise, positions, random.nextBoolean());
+        this.placeRock(radius, level, new BlockPos(pos.getX(), pos.getY() - 3, pos.getZ()), context, config, noise, positions, false);
 
         return true;
     }
