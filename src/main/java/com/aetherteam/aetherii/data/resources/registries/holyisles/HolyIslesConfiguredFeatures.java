@@ -2340,7 +2340,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
                         0.3,
-                        ConstantInt.of(124),
+                        ConstantInt.of(157),
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),

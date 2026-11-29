@@ -3,7 +3,7 @@
   "config": {
     "frozen": true,
     "height": {
-      "value": 124
+      "value": 157
     },
     "ice_block": {
       "type": "minecraft:noise_provider",

@@ -363,6 +363,7 @@ public class AetherIIDensityFunctionBuilders {
         DensityFunction base = getFunction(function, BASE_TERRAIN_SHAPER);
         DensityFunction density = base;
         density = DensityFunctions.rangeChoice(getFunction(function, Y), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
+        density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(getFunction(function, Y), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR))));
         density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), -1.5, IRRADIATED_START_VALUE, density, base);
         return density;
     }
@@ -590,7 +591,19 @@ public class AetherIIDensityFunctionBuilders {
                 .addPoint(0.4F, 25.0F)
                 .build();
 
+        CubicSpline<C, I> lakeSplineArctic = CubicSpline.builder(lakes)
+                .addPoint(0.15F, 1.0F)
+                .addPoint(0.3F, 1.35F)
+                .addPoint(0.325F, 1.75F)
+                .addPoint(0.345F, 2.25F)
+                .addPoint(0.35F, 5.0F)
+                .addPoint(0.4F, 75.0F)
+                .addPoint(0.5F, 200.0F)
+                .build();
+
         return CubicSpline.builder(temperature)
+                .addPoint(ARCTIC_START_VALUE, lakeSplineArctic)
+                .addPoint(ARCTIC_START_VALUE + 0.075F, lakeSpline)
                 .addPoint(IRRADIATED_START_VALUE - 0.075F, lakeSpline)
                 .addPoint(IRRADIATED_START_VALUE, 1.0F)
                 .build();
