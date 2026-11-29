@@ -79,7 +79,7 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(UNDERGROUND_SHAPER, buildUndergroundShaper(function));
 
         context.register(LAKES_NOISE, DensityFunctions.add(DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-8, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 64), getFunction(function, LAKES_RIVER_NOISE)), DensityFunctions.constant(0.1D)));
-        context.register(LAKES_BASE_RIVER_NOISE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-7, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 1.0D, 0.0D, 64).abs());
+        context.register(LAKES_BASE_RIVER_NOISE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-7, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.5D, 0.0D, 64).abs());
         context.register(LAKES_RIVER_NOISE, buildLakeRiverNoise(function));
         context.register(LAKES_NOISE_SWAMP,
                 DensityFunctions.cacheOnce(DensityFunctions.add(DensityFunctions.mul(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.2, 0.35, 0.0, 0.0), 1.0D, 0.0D, 99).abs(), DensityFunctions.constant(-1.0D)),

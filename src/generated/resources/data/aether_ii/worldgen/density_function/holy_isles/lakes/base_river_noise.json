@@ -14,7 +14,7 @@
       "firstOctave": -7
     },
     "seed": 64,
-    "xz_scale": 1.0,
+    "xz_scale": 0.5,
     "y_scale": 0.0
   }
 }
