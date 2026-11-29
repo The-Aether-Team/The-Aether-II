@@ -14,6 +14,7 @@ import com.aetherteam.aetherii.world.feature.configuration.*;
 import com.aetherteam.aetherii.world.feature.predicate.DoubleTreeSurfacePredicate;
 import com.aetherteam.aetherii.world.feature.predicate.MossyPredicate;
 import com.aetherteam.aetherii.world.feature.stateprovider.DensityFunctionProvider;
+import com.aetherteam.aetherii.world.ruletest.StripedPosRuleTest;
 import com.aetherteam.aetherii.world.tree.decorator.*;
 import com.aetherteam.aetherii.world.tree.foliage.AetherBushFoliagePlacer;
 import com.aetherteam.aetherii.world.tree.foliage.amberoot.AmberootFoliagePlacer;
@@ -58,8 +59,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.PlaceOnGroundDe
 import net.minecraft.world.level.levelgen.feature.trunkplacers.GiantTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.Fluids;
 
@@ -2204,8 +2204,8 @@ public class HolyIslesConfiguredFeatures {
         register(context, ALKAHEST_POOL, AetherIIFeatures.ALKAHEST_POOL.get(), new AlkahestPoolConfiguration(UniformInt.of(1, 4), UniformInt.of(4, 6), UniformInt.of(-4, 2)));
 
         register(context, ORE_SCATTERGLASS, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.CRUDE_SCATTERGLASS.get().defaultBlockState(), 24));
-        register(context, ORE_ICESTONE, Feature.ORE, new OreConfiguration(HOLYSTONE_ORE_TEST, AetherIIBlocks.ICESTONE.get().defaultBlockState(), 32));
-        register(context, ORE_ICESTONE_SMALL, Feature.ORE, new OreConfiguration(HOLYSTONE_ORE_TEST, AetherIIBlocks.ICESTONE.get().defaultBlockState(), 16));
+        register(context, ORE_ICESTONE, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 48));
+        register(context, ORE_ICESTONE_SMALL, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 32));
         register(context, ORE_AGIOSITE, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 64));
         register(context, ORE_AGIOSITE_SMALL, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 32));
 
