@@ -1,16 +1,16 @@
 {
   "type": "minecraft:spline",
   "spline": {
-    "coordinate": "aether_ii:holy_isles/ridges_swamp_noise",
+    "coordinate": "aether_ii:holy_isles/lakes/base_river_noise",
     "points": [
       {
         "derivative": 0.0,
-        "location": 0.3,
+        "location": 0.0,
         "value": 0.4
       },
       {
         "derivative": 0.0,
-        "location": 0.8,
+        "location": 0.15,
         "value": 0.0
       }
     ]

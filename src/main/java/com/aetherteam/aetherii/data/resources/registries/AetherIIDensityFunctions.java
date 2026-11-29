@@ -31,10 +31,7 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(CAVE_BIOMES, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.375, noise.getOrThrow(AetherIINoises.CAVE_BIOMES)).abs());
         context.register(CAVE_BIOMES_RARITY_MAPPER, buildCaveBiomesRarityMapper(function));
         context.register(AMPLIFICATION, DensityFunctions.cacheOnce(DensityFunctions.weirdScaledSampler(getFunction(function, AetherIIDensityFunctions.BASE_3D_NOISE), noise.getOrThrow(AetherIINoises.AMPLIFICATION), DensityFunctions.WeirdScaledSampler.RarityValueMapper.TYPE1)));
-        context.register(RIDGES, DensityFunctions.rangeChoice(getFunction(function, EROSION), 0.0, MAGNETIC_START_VALUE, getFunction(function, AetherIIDensityFunctions.RIDGES_SWAMP), getFunction(function, AetherIIDensityFunctions.RIDGES_NOISE)));
-        context.register(RIDGES_NOISE, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.85, noise.getOrThrow(AetherIINoises.RIDGES)).abs());
-        context.register(RIDGES_SWAMP, buildRidgesSwamp(function));
-        context.register(RIDGES_SWAMP_NOISE, DensityFunctions.add(DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 1, noise.getOrThrow(AetherIINoises.RIDGES_SWAMP_MINUEND)).abs(), DensityFunctions.mul(DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 1, noise.getOrThrow(AetherIINoises.RIDGES_SWAMP_SUBTRAHEND)).abs(), DensityFunctions.constant(-1))).clamp(0, 1.0));
+        context.register(RIDGES, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.85, noise.getOrThrow(AetherIINoises.RIDGES)).abs());
         context.register(BASE_3D_NOISE, DensityFunctions.cacheOnce(BlendedNoise.createUnseeded(
                 0.1D, // xz scale
                 0.02D, // y scale
@@ -81,7 +78,9 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(NOISE_CAVES, buildNoiseCaves(function, noise));
         context.register(UNDERGROUND_SHAPER, buildUndergroundShaper(function));
 
-        context.register(LAKES_NOISE, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-8, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 64), DensityFunctions.constant(0.1D)));
+        context.register(LAKES_NOISE, DensityFunctions.add(DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-8, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 64), getFunction(function, LAKES_RIVER_NOISE)), DensityFunctions.constant(0.1D)));
+        context.register(LAKES_BASE_RIVER_NOISE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-7, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 1.0D, 0.0D, 64).abs());
+        context.register(LAKES_RIVER_NOISE, buildLakeRiverNoise(function));
         context.register(LAKES_NOISE_SWAMP,
                 DensityFunctions.cacheOnce(DensityFunctions.add(DensityFunctions.mul(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.2, 0.35, 0.0, 0.0), 1.0D, 0.0D, 99).abs(), DensityFunctions.constant(-1.0D)),
                 getFunction(function, LAKES_NOISE))));

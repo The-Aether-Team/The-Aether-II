@@ -70,6 +70,8 @@ public class AetherIIDensityFunctionBuilders {
 
     public static final ResourceKey<DensityFunction> LAKES_NOISE = createKey("holy_isles/lakes/noise");
     public static final ResourceKey<DensityFunction> LAKES_NOISE_SWAMP = createKey("holy_isles/lakes/noise_swamp");
+    public static final ResourceKey<DensityFunction> LAKES_BASE_RIVER_NOISE = createKey("holy_isles/lakes/base_river_noise");
+    public static final ResourceKey<DensityFunction> LAKES_RIVER_NOISE = createKey("holy_isles/lakes/river_noise");
     public static final ResourceKey<DensityFunction> LAKES_FACTOR = createKey("holy_isles/lakes/factor");
     public static final ResourceKey<DensityFunction> LAKE_Y_OFFSET = createKey("holy_isles/lakes/y_offset");
     public static final ResourceKey<DensityFunction> LAKES_FLOOR = createKey("holy_isles/lakes/lake_floor");
@@ -575,6 +577,18 @@ public class AetherIIDensityFunctionBuilders {
     }
 
     // Lakes
+    public static DensityFunction buildLakeRiverNoise(HolderGetter<DensityFunction> function) {
+        DensityFunctions.Spline.Coordinate baseRiverNoise = new DensityFunctions.Spline.Coordinate(function.getOrThrow(LAKES_BASE_RIVER_NOISE));
+        return DensityFunctions.spline(lakeRiverNoise(baseRiverNoise));
+    }
+
+    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeRiverNoise(I baseRiverNoise) {
+        return CubicSpline.builder(baseRiverNoise)
+                .addPoint(0.0F, 0.4F)
+                .addPoint(0.15F, 0.0F)
+                .build();
+    }
+
     public static DensityFunction buildLakeFactor(HolderGetter<DensityFunction> function) {
         DensityFunctions.Spline.Coordinate lakes = new DensityFunctions.Spline.Coordinate(function.getOrThrow(LAKES_NOISE));
         DensityFunctions.Spline.Coordinate temperature = new DensityFunctions.Spline.Coordinate(function.getOrThrow(TEMPERATURE));
