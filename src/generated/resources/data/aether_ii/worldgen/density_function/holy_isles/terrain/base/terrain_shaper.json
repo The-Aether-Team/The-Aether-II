@@ -10,7 +10,11 @@
     "min_inclusive": -0.4000000059604645,
     "when_in_range": {
       "type": "minecraft:range_choice",
-      "input": "minecraft:y",
+      "input": {
+        "type": "minecraft:add",
+        "argument1": "minecraft:y",
+        "argument2": "aether_ii:holy_isles/lakes/y_offset"
+      },
       "max_exclusive": 128.0,
       "min_inclusive": -4064.0,
       "when_in_range": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",

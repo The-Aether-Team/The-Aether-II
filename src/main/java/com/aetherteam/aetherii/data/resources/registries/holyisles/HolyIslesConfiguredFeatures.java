@@ -2310,6 +2310,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
                         new DualNoiseProvider(
@@ -2339,6 +2340,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET),
                         0.3,
                         ConstantInt.of(157),
                         new DualNoiseProvider(
@@ -2396,6 +2398,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
                         new DualNoiseProvider(

@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:cache_once",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "aether_ii:holy_isles/terrain/base/elevation_mapper",
+      "points": [
+        {
+          "derivative": 0.0,
+          "location": 0.15,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.151,
+          "value": -8.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.25,
+          "value": -8.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.251,
+          "value": -16.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.35,
+          "value": -16.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.351,
+          "value": -32.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.45,
+          "value": -32.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.451,
+          "value": -48.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.55,
+          "value": -48.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.551,
+          "value": -64.0
+        }
+      ]
+    }
+  }
+}

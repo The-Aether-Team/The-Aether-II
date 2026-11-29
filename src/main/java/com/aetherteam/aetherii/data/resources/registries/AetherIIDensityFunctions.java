@@ -90,6 +90,7 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(LAKES_SHORE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.15, 0.3, 0.0, 0.0, 0.0), 1.0D, 0.0D, 80).abs());
         context.register(LAKES_WATERFALLS, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0, 1.0, 0.0, 0.0), 0.5D, 0.0D, 45).abs().clamp(0, 1));
         context.register(LAKES_FACTOR, buildLakeFactor(function));
+        context.register(LAKE_Y_OFFSET, buildLakeYOffset(function));
 
         context.register(ENVIRONMENTAL_SNOW, DensityFunctions.mul(
                 DensityFunctions.add(

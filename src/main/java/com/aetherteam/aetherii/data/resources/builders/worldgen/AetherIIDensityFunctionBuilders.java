@@ -71,6 +71,7 @@ public class AetherIIDensityFunctionBuilders {
     public static final ResourceKey<DensityFunction> LAKES_NOISE = createKey("holy_isles/lakes/noise");
     public static final ResourceKey<DensityFunction> LAKES_NOISE_SWAMP = createKey("holy_isles/lakes/noise_swamp");
     public static final ResourceKey<DensityFunction> LAKES_FACTOR = createKey("holy_isles/lakes/factor");
+    public static final ResourceKey<DensityFunction> LAKE_Y_OFFSET = createKey("holy_isles/lakes/y_offset");
     public static final ResourceKey<DensityFunction> LAKES_FLOOR = createKey("holy_isles/lakes/lake_floor");
     public static final ResourceKey<DensityFunction> LAKES_BARRIER = createKey("holy_isles/lakes/lake_barrier");
     public static final ResourceKey<DensityFunction> LAKES_SHORE = createKey("holy_isles/lakes/lake_shore");
@@ -362,7 +363,7 @@ public class AetherIIDensityFunctionBuilders {
     public static DensityFunction buildTerrainShaper(HolderGetter<DensityFunction> function) {
         DensityFunction base = getFunction(function, BASE_TERRAIN_SHAPER);
         DensityFunction density = base;
-        density = DensityFunctions.rangeChoice(getFunction(function, Y), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
+        density = DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKE_Y_OFFSET)), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
         density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(getFunction(function, Y), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR))));
         density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), -1.5, IRRADIATED_START_VALUE, density, base);
         return density;
@@ -480,7 +481,7 @@ public class AetherIIDensityFunctionBuilders {
                 .build();
     }
 
-    // Shattered Islands
+    // Sunken Islands
     public static DensityFunction buildFactorSunken(HolderGetter<DensityFunction> function) {
         DensityFunctions.Spline.Coordinate continents = new DensityFunctions.Spline.Coordinate(function.getOrThrow(CONTINENTS));
         return DensityFunctions.spline(factorSunken(continents));
@@ -606,6 +607,28 @@ public class AetherIIDensityFunctionBuilders {
                 .addPoint(ARCTIC_START_VALUE + 0.075F, lakeSpline)
                 .addPoint(IRRADIATED_START_VALUE - 0.075F, lakeSpline)
                 .addPoint(IRRADIATED_START_VALUE, 1.0F)
+                .build();
+    }
+
+
+    public static DensityFunction buildLakeYOffset(HolderGetter<DensityFunction> function) {
+        DensityFunctions.Spline.Coordinate y = new DensityFunctions.Spline.Coordinate(function.getOrThrow(Y));
+        DensityFunctions.Spline.Coordinate elevation = new DensityFunctions.Spline.Coordinate(function.getOrThrow(ELEVATION_MAPPER));
+        return DensityFunctions.cacheOnce(DensityFunctions.spline(lakeYOffset(y, elevation, 0.0F)));
+    }
+
+    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeYOffset(I y, I elevation, float value) {
+        return CubicSpline.builder(elevation)
+                .addPoint(0.15F, 0)
+                .addPoint(0.151F, -8)
+                .addPoint(0.25F, -8)
+                .addPoint(0.251F, -16)
+                .addPoint(0.35F, -16)
+                .addPoint(0.351F, -32)
+                .addPoint(0.45F, -32)
+                .addPoint(0.451F, -48)
+                .addPoint(0.55F, -48)
+                .addPoint(0.551F, -64)
                 .build();
     }
 

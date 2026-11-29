@@ -20,12 +20,18 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoiseLakeConfiguration> context) { //todo see if its possible to improve the lake coasts according to the changes to CoastFeature
+
         BlockPos pos = context.origin();
         NoiseLakeConfiguration config = context.config();
 
+        DensityFunction lakeYOffset = config.lakeYOffsetNoise();
+        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+        lakeYOffset.mapAll(visitor);
+        double yOffset = config.frozen() ? 0 : context.level().getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
+
         int chunkX = pos.getX() - (pos.getX() % 16);
         int chunkZ = pos.getZ() - (pos.getZ() % 16);
-        int height = config.height().minInclusive();
+        int height = (int) (config.height().minInclusive() + yOffset * -1);
         double noiseStartValue = config.noiseStartValue();
 
         // Generates this feature chunk-wise
