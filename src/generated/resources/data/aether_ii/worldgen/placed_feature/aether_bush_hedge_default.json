@@ -8,14 +8,14 @@
       "noise_level": 0.25
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 6
+      "type": "minecraft:count",
+      "count": 2
     },
     {
       "type": "aether_ii:improved_layer_placement",
       "count": {
         "type": "minecraft:uniform",
-        "max_inclusive": 1,
+        "max_inclusive": 3,
         "min_inclusive": 0
       },
       "heightmap": "MOTION_BLOCKING",
