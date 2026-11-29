@@ -1193,12 +1193,14 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
         );
         this.add(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_DEATH,
                 definition().with(
-                        sound("minecraft:mob/irongolem/death")
+                        sound("aether_ii:entity/sentry_golem/death")
                 ).subtitle("subtitles.aether_ii.entity.sentry_golem.death")
         );
         this.add(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_HURT,
                 definition().with(
-                        sound("minecraft:mob/irongolem/hit1")
+                        sound("aether_ii:entity/sentry_golem/hurt_1"),
+                        sound("aether_ii:entity/sentry_golem/hurt_2"),
+                        sound("aether_ii:entity/sentry_golem/hurt_3")
                 ).subtitle("subtitles.aether_ii.entity.sentry_golem.hurt")
         );
         this.add(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_STEP,
