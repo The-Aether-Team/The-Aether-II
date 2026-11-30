@@ -155,7 +155,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                         }
                         this.setBlock(level, pos.below(2), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
 
-                        for (int j = 1; j < 3; j++) {
+                        for (int j = 1; j < 4; j++) {
                             // Removes floating vegetation above lakes
                             if (level.getBlockState(pos.above(j)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
                                 this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());

@@ -6,7 +6,12 @@
       {
         "derivative": 0.0,
         "location": 0.0,
-        "value": 0.4
+        "value": 0.305
+      },
+      {
+        "derivative": 0.0,
+        "location": 0.022,
+        "value": 0.3
       },
       {
         "derivative": 0.0,

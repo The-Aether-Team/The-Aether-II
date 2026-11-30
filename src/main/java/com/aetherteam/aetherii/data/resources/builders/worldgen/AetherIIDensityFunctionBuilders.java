@@ -585,7 +585,8 @@ public class AetherIIDensityFunctionBuilders {
 
     public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeRiverNoise(I baseRiverNoise) {
         return CubicSpline.builder(baseRiverNoise)
-                .addPoint(0.0F, 0.4F)
+                .addPoint(0.0F, 0.305F)
+                .addPoint(0.022F, 0.3F)
                 .addPoint(0.075F, 0.0F)
                 .build();
     }
