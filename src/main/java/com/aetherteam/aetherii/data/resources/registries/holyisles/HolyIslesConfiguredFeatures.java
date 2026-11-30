@@ -2340,7 +2340,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET_ARCTIC),
                         0.3,
                         ConstantInt.of(157),
                         new DualNoiseProvider(

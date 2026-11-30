@@ -39,7 +39,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                 int xCoord = chunkX + x;
                 int zCoord = chunkZ + z;
 
-                double yOffset = config.frozen() ? 0 : context.level().getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
+                double yOffset = context.level().getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
                 int height = (int) (config.height().minInclusive() + yOffset * -1);
                 BlockPos layerPos = new BlockPos(xCoord, height, zCoord);
 
@@ -155,9 +155,11 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                         }
                         this.setBlock(level, pos.below(2), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
 
-                        // Removes floating vegetation above lakes
-                        if (level.getBlockState(pos.above()).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES) || level.getBlockState(pos.above(2)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
-                            this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
+                        for (int j = 1; j < 3; j++) {
+                            // Removes floating vegetation above lakes
+                            if (level.getBlockState(pos.above(j)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
+                                this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
+                            }
                         }
                     }
                 }
@@ -217,6 +219,6 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
     }
 
     public int calculateShoreThickness(double barrier, double waterfalls, int y, int height, boolean elevated) {
-        return waterfalls < (elevated ? 0.05 : 0.02) ? 0 : (int) (y == height ? barrier / 2 : barrier);
+        return waterfalls > (elevated ? 0.225 : 0.275) ? 0 : (int) (y == height ? barrier / 2 : barrier);
     }
 }

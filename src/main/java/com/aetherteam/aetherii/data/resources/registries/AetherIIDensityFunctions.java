@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
+import static com.aetherteam.aetherii.data.resources.builders.worldgen.holyisles.HolyIslesBiomeSourceBuilders.ARCTIC_START_VALUE;
 import static com.aetherteam.aetherii.data.resources.builders.worldgen.holyisles.HolyIslesBiomeSourceBuilders.MAGNETIC_START_VALUE;
 
 public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
@@ -89,7 +90,8 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(LAKES_SHORE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.15, 0.3, 0.0, 0.0, 0.0), 1.0D, 0.0D, 80).abs());
         context.register(LAKES_WATERFALLS, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0, 1.0, 0.0, 0.0), 0.5D, 0.0D, 45).abs().clamp(0, 1));
         context.register(LAKES_FACTOR, buildLakeFactor(function));
-        context.register(LAKE_Y_OFFSET, buildLakeYOffset(function));
+        context.register(LAKE_Y_OFFSET, DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, buildLakeYOffset(function), getFunction(function, LAKE_Y_OFFSET_ARCTIC)));
+        context.register(LAKE_Y_OFFSET_ARCTIC, buildLakeYOffsetArctic(function));
 
         context.register(ENVIRONMENTAL_SNOW, DensityFunctions.mul(
                 DensityFunctions.add(
