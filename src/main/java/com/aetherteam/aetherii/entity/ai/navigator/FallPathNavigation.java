@@ -39,7 +39,10 @@ public class FallPathNavigation extends GroundPathNavigation {
             return false;
         } else {
             Vec3 nextPos = Vec3.atBottomCenterOf(this.path.getNextNodePos());
-            if (!vecPos.closerThan(nextPos, 2.0)) {
+            double distX = nextPos.x - vecPos.x;
+            double distZ = nextPos.z - vecPos.z;
+            //When descending, calculate whether the distance falls within the range using only the x and z coordinates of a specific position.
+            if (!vecPos.closerThan(nextPos, 2.0) && nextPos.y >= vecPos.y || Math.abs(nextPos.y - vecPos.y) > 12.0F || Math.sqrt(distX * distX + distZ * distZ) >= 2.0F) {
                 return false;
             } else if (this.canMoveDirectly(vecPos, this.path.getNextEntityPos(this.mob))) {
                 return true;
@@ -61,6 +64,7 @@ public class FallPathNavigation extends GroundPathNavigation {
             }
         }
     }
+
 
     @Override
     protected boolean canUpdatePath() {
