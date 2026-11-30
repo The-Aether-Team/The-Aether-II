@@ -626,12 +626,11 @@ public class AetherIIDensityFunctionBuilders {
 
 
     public static DensityFunction buildLakeYOffset(HolderGetter<DensityFunction> function) {
-        DensityFunctions.Spline.Coordinate y = new DensityFunctions.Spline.Coordinate(function.getOrThrow(Y));
         DensityFunctions.Spline.Coordinate elevation = new DensityFunctions.Spline.Coordinate(function.getOrThrow(ELEVATION_MAPPER));
-        return DensityFunctions.cacheOnce(DensityFunctions.spline(lakeYOffset(y, elevation, 0.0F)));
+        return DensityFunctions.cacheOnce(DensityFunctions.spline(lakeYOffset(elevation)));
     }
 
-    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeYOffset(I y, I elevation, float value) {
+    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeYOffset(I elevation) {
         return CubicSpline.builder(elevation)
                 .addPoint(0.15F, 0)
                 .addPoint(0.151F, -8)
@@ -643,6 +642,10 @@ public class AetherIIDensityFunctionBuilders {
                 .addPoint(0.451F, -48)
                 .addPoint(0.55F, -48)
                 .addPoint(0.551F, -64)
+                .addPoint(0.65F, -64)
+                .addPoint(0.651F, -80)
+                .addPoint(0.75F, -80)
+                .addPoint(0.751F, -88)
                 .build();
     }
 

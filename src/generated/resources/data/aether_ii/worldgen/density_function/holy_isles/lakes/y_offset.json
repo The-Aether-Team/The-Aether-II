@@ -54,6 +54,26 @@
           "derivative": 0.0,
           "location": 0.551,
           "value": -64.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.65,
+          "value": -64.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.651,
+          "value": -80.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.75,
+          "value": -80.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.751,
+          "value": -88.0
         }
       ]
     }
