@@ -2260,7 +2260,8 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
 
         this.addSubtitle("item", "aerbunny_bell.ring", "Aerbunny Bell rings");
 
-        this.addSubtitle("item", "hammer_of_demolition.shoot", "Projectile fired");
+        this.addSubtitle("item", "hammer_of_demolition.attack", "Hammer of Demolition smashes");
+        this.addSubtitle("item", "hammer_of_demolition.shoot", "Hammer of Demolition fires");
 
         this.addSubtitle("item", "armor.equip_beast_pelt", "Beast Pelt armor rustles");
         this.addSubtitle("item", "armor.equip_burrukai_plate", "Burrukai Plate armor rustles");
@@ -2412,10 +2413,11 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addSubtitle("entity", "slider.hurt", "Slider hurts");
         this.addSubtitle("entity", "slider.death", "Slider breaks");
 
+        this.addSubtitle("entity", "sentry_golem.attack", "Sentry Golem attacks");
+        this.addSubtitle("entity", "sentry_golem.shoot", "Sentry Golem throws explosive");
+        this.addSubtitle("entity", "sentry_golem.ambient", "Sentry Golem drones");
         this.addSubtitle("entity", "sentry_golem.death", "Sentry Golem dies");
         this.addSubtitle("entity", "sentry_golem.hurt", "Sentry Golem hurts");
-        this.addSubtitle("entity", "sentry_golem.say", "Sentry Golem drones");
-        this.addSubtitle("entity", "sentry_golem.throw_bomb", "Sentry Golem throws explosive");
 
         this.addSubtitle("entity", "blighted.burn", "Something burns");
 
