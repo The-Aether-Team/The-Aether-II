@@ -87,7 +87,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             }
 
             float x = origin.getX() + i;
-            float z = origin.getZ() + (Mth.sin(i) * zMultiplier) + zOffset;
+            float z = origin.getZ() + (Mth.sin(i / 2.0F) * zMultiplier) + zOffset;
             float bottomY = origin.getY() + yOffset;
             float bottomYCurve = Mth.sin(i / 1.75F) * yMultiplier;
             float topYCurve = curve / 2.25F;
@@ -105,10 +105,12 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 yOffset -= 0.25F * offsetMultiplier;
             }
 
-            if (random.nextBoolean()) {
-                zOffset += 0.5F * offsetMultiplier;
-            } else if (random.nextInt(4) == 0) {
-                zOffset -= 0.5F * offsetMultiplier;
+            if (i > -edge + 3 && i < edge - 3) {
+                if (random.nextBoolean()) {
+                    zOffset += 0.5F * offsetMultiplier;
+                } else if (random.nextInt(4) == 0) {
+                    zOffset -= 0.5F * offsetMultiplier;
+                }
             }
         }
 
@@ -121,14 +123,25 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
 
             int min = column.bottomY();
             int max = column.topY();
-            for (float y = min; y < max; y += 0.5F) {
+            for (float y = min; y <= max; y += 0.5F) {
                 float i = y - min;
                 float radiusCurve = (float) Math.pow(i, 1.75F) / 10.0F;
-                this.planCircle(
-                        BlockPos.containing(vec.x(), y, vec.y()),
-                        radius - radiusCurve,
-                        blockPositions
-                );
+                float radiusCalc = Math.min(radius - radiusCurve, 2.25F);
+                if (radiusCalc > 1.0F) {
+                    this.planCircle(
+                            BlockPos.containing(vec.x(), y, vec.y()),
+                            radiusCalc,
+                            blockPositions
+                    );
+                    float aboveRadiusCalc = Math.min((radius - radiusCurve) - 0.75F, 2.25F);
+                    if (aboveRadiusCalc > 1.0F) {
+                        this.planCircle(
+                                BlockPos.containing(vec.x(), y + 1, vec.y()),
+                                aboveRadiusCalc,
+                                blockPositions
+                        );
+                    }
+                }
             }
             this.planCircle(
                     BlockPos.containing(vec.x(), min, vec.y()),
@@ -138,11 +151,6 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             this.planCircle(
                     BlockPos.containing(vec.x() + 1, min, vec.y()),
                     1.25F,
-                    blockPositions
-            );
-            this.planCircle(
-                    BlockPos.containing(vec.x(), min - 1, vec.y()),
-                    (float) Math.pow(radius, 0.75F),
                     blockPositions
             );
         }
