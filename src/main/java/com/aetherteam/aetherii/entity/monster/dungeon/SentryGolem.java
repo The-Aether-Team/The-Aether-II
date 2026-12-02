@@ -144,7 +144,7 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
                 if (this.lastStepTick == 0) {
                     this.lastStepTick = stepValue;
                 }
-                if (stepValue >= this.lastStepTick + 75 || (!this.walkAnimation.isMoving() && stepValue > this.lastStepTick) || (this.walkAnimation.isMoving() && stepValue == this.lastStepTick)) {
+                if (stepValue >= this.lastStepTick + 73 || (!this.walkAnimation.isMoving() && stepValue > this.lastStepTick) || (this.walkAnimation.isMoving() && stepValue == this.lastStepTick)) {
                     if (!this.isSilent()) {
                         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), AetherIISoundEvents.ENTITY_SENTRY_GOLEM_STEP.get(), this.getSoundSource(), this.getSoundVolume(), this.getVoicePitch(), false);
                     }
