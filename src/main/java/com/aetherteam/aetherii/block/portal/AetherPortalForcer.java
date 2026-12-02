@@ -200,7 +200,6 @@ public class AetherPortalForcer {
             for (int j = -1; j < 4; ++j) {
                 offsetPos.setWithOffset(originalPos, direction.getStepX() * i + clockWiseDirection.getStepX() * offsetScale, j, direction.getStepZ() * i + clockWiseDirection.getStepZ() * offsetScale);
                 BlockState blockState = this.level.getBlockState(offsetPos);
-                AetherII.LOGGER.info(j + " " + offsetPos + " " + blockState);
                 if (j < 0 && (blockState.isAir() || !blockState.is(AetherIITags.Blocks.AETHER_PORTAL_SPAWN_WHITELIST))) {
                     return false;
                 }

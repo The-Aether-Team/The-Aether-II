@@ -3,7 +3,7 @@
   "config": {
     "frozen": true,
     "height": {
-      "value": 124
+      "value": 157
     },
     "ice_block": {
       "type": "minecraft:noise_provider",
@@ -44,6 +44,7 @@
     "lake_floor_noise": "aether_ii:holy_isles/lakes/lake_floor",
     "lake_noise": "aether_ii:holy_isles/lakes/noise",
     "lake_waterfall_noise": "aether_ii:holy_isles/lakes/lakes_waterfalls",
+    "lake_y_offset_noise": "aether_ii:holy_isles/lakes/y_offset_arctic",
     "noise_start_value": 0.3,
     "shore_block": {
       "type": "minecraft:dual_noise_provider",

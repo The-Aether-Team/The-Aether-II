@@ -24,7 +24,7 @@
     "erosion": "aether_ii:holy_isles/erosion",
     "final_density": "aether_ii:holy_isles/terrain/final_islands",
     "fluid_level_floodedness": 0.0,
-    "fluid_level_spread": 0.0,
+    "fluid_level_spread": "aether_ii:holy_isles/lakes/y_offset",
     "lava": 0.0,
     "preliminary_surface_level": 0.0,
     "ridges": "aether_ii:holy_isles/lakes/noise",
