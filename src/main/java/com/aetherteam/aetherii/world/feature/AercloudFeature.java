@@ -157,9 +157,9 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             if (level.getBlockState(pos).canBeReplaced()) {
                 this.setBlock(level, pos, state);
             }
-            if (random.nextInt(2) == 0) {
+            if (random.nextInt(3) == 0) {
                 BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
-                if (level.getBlockState(pos).canBeReplaced()) {
+                if (level.getBlockState(offsetPos).canBeReplaced()) {
                     this.setBlock(level, offsetPos, state);
                 }
             }
