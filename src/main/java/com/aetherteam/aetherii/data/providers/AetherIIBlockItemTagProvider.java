@@ -486,7 +486,7 @@ public abstract class AetherIIBlockItemTagProvider {
                 AetherIIBlocks.LIGHT_BLUE_ARILUM_LANTERN.get(),
                 AetherIIBlocks.YELLOW_ARILUM_LANTERN.get(),
                 AetherIIBlocks.LIME_ARILUM_LANTERN.get(),
-                AetherIIBlocks.PINK_CLOUDWOOL.get(),
+                AetherIIBlocks.PINK_ARILUM_LANTERN.get(),
                 AetherIIBlocks.GRAY_ARILUM_LANTERN.get(),
                 AetherIIBlocks.LIGHT_GRAY_ARILUM_LANTERN.get(),
                 AetherIIBlocks.CYAN_ARILUM_LANTERN.get(),
