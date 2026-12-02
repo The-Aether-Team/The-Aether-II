@@ -9,6 +9,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2i;
 
 import java.util.*;
@@ -47,6 +48,8 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         float curveIncrement = 1;
         boolean curveUp = true;
 
+        float rotation = random.nextInt(360) * Mth.DEG_TO_RAD;
+
         for (float i = -size; i < size; i += 0.5F) {
             if (curveUp) {
                 curve = Math.min(curve + curveIncrement, size);
@@ -79,18 +82,20 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 }
             }
 
-            float x = origin.getX() + i;
-            float z = origin.getZ() + (Mth.sin(i / 2.0F) * zMultiplier) + zOffset;
-            float bottomY = origin.getY() + yOffset;
+            float x = i;
+            float z = (Mth.sin(i / 2.0F) * zMultiplier) + zOffset;
+            float bottomY = yOffset;
             float bottomYCurve = Mth.sin(i / 1.75F) * yMultiplier;
             float topYCurve = curve / 2.25F;
 
             float radiusCurve = -Mth.abs(i) + size;
             float radius = Mth.floor(Math.pow(radiusCurve, 0.5F)) + 0.5F;
 
-            BlockPos bottom = BlockPos.containing(x, bottomY + bottomYCurve, z);
-            BlockPos top = BlockPos.containing(x, bottomY + topYCurve, z);
-            centerRadiLine.put(new Vector2i(bottom.getX(), bottom.getZ()), new Column(bottom.getY(), top.getY(), radius));
+            Vec3 bottomVec = new Vec3(x, bottomY + bottomYCurve, z).yRot(rotation);
+            Vec3 topVec = new Vec3(x, bottomY + topYCurve, z).yRot(rotation);
+            BlockPos bottomPos = BlockPos.containing(bottomVec);
+            BlockPos topPos = BlockPos.containing(topVec);
+            centerRadiLine.put(new Vector2i(origin.getX() + bottomPos.getX(), origin.getZ() + bottomPos.getZ()), new Column(origin.getY() + bottomPos.getY(), origin.getY() + topPos.getY(), radius));
 
             if (random.nextInt(5) == 0) {
                 yOffset += 0.25F * offsetMultiplier;
@@ -161,137 +166,6 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         }
 
         return true;
-
-
-
-//        WorldGenLevel level = context.level();
-//        RandomSource random = context.random();
-//        BlockPos origin = context.origin();
-//        BlockState state = context.config().block().getState(level, random, origin);
-//
-//        int size = context.config().bounds();
-//        int edge = size / 2;
-//
-//        Map<Vector2i, Column> centerRadiLine = new LinkedHashMap<>();
-//
-//        float yMultiplier = (0.525F + (random.nextFloat() / 4.0F)) * (random.nextBoolean() ? -1 : 1);
-//        float zMultiplier = (1 + random.nextFloat()) * (random.nextBoolean() ? -1 : 1);
-//
-//        float yOffset = 0;
-//        float zOffset = 0;
-//        int offsetMultiplier = random.nextBoolean() ? -1 : 1;
-//
-//        float curve = 0;
-//        float curveIncrement = 1;
-//        boolean curveUp = true;
-//
-//        for (float i = -edge; i < edge; i += 0.5F) {
-//            if (curveUp) {
-//                curve = Math.min(curve + curveIncrement, edge);
-//
-//                if (curve < edge / 2.0F) {
-//                    if (random.nextBoolean()) {
-//                        curveIncrement = Math.min(curveIncrement + 0.2F, 1.5F);
-//                    }
-//                } else {
-//                    if (curve == edge) {
-//                        curveUp = false;
-//                        curveIncrement = 1;
-//                    } else {
-//                        if (curveIncrement > 1 && random.nextBoolean()) {
-//                            curveIncrement--;
-//                        }
-//                    }
-//                }
-//            } else {
-//                curve = Math.max(curve - curveIncrement, 2);
-//
-//                if (curve > edge / 2.0F) {
-//                    if (random.nextBoolean()) {
-//                        curveIncrement = Math.max(curveIncrement + 0.2F, 1.0F);
-//                    }
-//                } else {
-//                    if (curveIncrement > 1 && random.nextBoolean()) {
-//                        curveIncrement--;
-//                    }
-//                }
-//            }
-//
-//            float x = origin.getX() + i;
-//            float z = origin.getZ() + (Mth.sin(i * 0.5F) * zMultiplier) + zOffset;
-//            float bottomY = origin.getY() + yOffset;
-//            float bottomYCurve = Mth.sin(i / 1.75F) * yMultiplier;
-////            float topYCurve = Math.max(curve / 2.25F, bottomYCurve + 1);
-//            float topYCurve = curve / 2.25F;
-//
-//            float radiusCurve = -Math.abs(i) + edge;
-//            float radius = Mth.floor(Math.pow(radiusCurve, 0.25F)) + 0.5F;
-//
-//            BlockPos bottom = BlockPos.containing(x, bottomY + bottomYCurve, z);
-//            BlockPos top = BlockPos.containing(x, bottomY + topYCurve, z);
-//            centerRadiLine.put(new Vector2i(bottom.getX(), bottom.getZ()), new Column(bottom.getY(), top.getY(), radius));
-//
-//            if (random.nextInt(5) == 0) {
-//                yOffset += 0.25F * offsetMultiplier;
-//            } else if (random.nextInt(6) == 0) {
-//                yOffset -= 0.25F * offsetMultiplier;
-//            }
-//
-//            if (random.nextBoolean()) {
-//                zOffset += 0.25F * offsetMultiplier;
-//            } else if (random.nextInt(4) == 0) {
-//                zOffset -= 0.25F * offsetMultiplier;
-//            }
-//        }
-//
-//        Set<BlockPos> blockPositions = new LinkedHashSet<>();
-//
-//        for (Map.Entry<Vector2i, Column> entry : centerRadiLine.entrySet()) {
-//            Vector2i vec = entry.getKey();
-//            Column column = entry.getValue();
-//            float radius = column.radius();
-//
-//            int min = column.bottomY();
-//            int max = column.topY();
-//            for (float y = min; y <= max; y += 0.25F) {
-//                float i = y - min;
-//                float radiusCurve = (float) Math.pow(i, 1.75F) / 10.0F;
-//                float trueRadius = radius - radiusCurve;
-//                this.planCircle(
-//                        BlockPos.containing(vec.x(), y, vec.y()),
-//                        trueRadius,
-//                        blockPositions
-//                );
-//            }
-//            this.planCircle(
-//                    BlockPos.containing(vec.x(), min, vec.y()),
-//                    1.25F,
-//                    blockPositions
-//            );
-//            this.planCircle(
-//                    BlockPos.containing(vec.x() + 1, min, vec.y()),
-//                    1.25F,
-//                    blockPositions
-//            );
-////            entryI++;
-//
-////            this.setBlock(level, BlockPos.containing(vec.x(), min, vec.y()), AetherIIBlocks.RED_CLOUDWOOL.get().defaultBlockState());
-////            this.setBlock(level, BlockPos.containing(vec.x(), max, vec.y()), AetherIIBlocks.RED_CLOUDWOOL.get().defaultBlockState());
-//        }
-//
-//        for (BlockPos pos : blockPositions) {
-//            if (level.getBlockState(pos).canBeReplaced()) {
-//                this.setBlock(level, pos, state);
-//            }
-//            if (random.nextInt(2) == 0) {
-//                BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
-//                if (level.getBlockState(pos).canBeReplaced()) {
-//                    this.setBlock(level, offsetPos, state);
-//                }
-//            }
-//        }
-//
-//        return true;
     }
 
     public void planCircle(BlockPos center, float radius, Set<BlockPos> positions) {
