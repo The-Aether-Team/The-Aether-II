@@ -20,6 +20,7 @@ import com.aetherteam.aetherii.client.renderer.entity.model.*;
 import com.aetherteam.aetherii.client.renderer.entity.model.burrukai.ArcticBurrukaiModel;
 import com.aetherteam.aetherii.client.renderer.entity.model.burrukai.BurrukaiBabyModel;
 import com.aetherteam.aetherii.client.renderer.entity.model.burrukai.BurrukaiModel;
+import com.aetherteam.aetherii.client.renderer.entity.model.cherub.*;
 import com.aetherteam.aetherii.client.renderer.entity.model.kirrid.*;
 import com.aetherteam.aetherii.client.renderer.entity.model.taegore.TaegoreBabyModel;
 import com.aetherteam.aetherii.client.renderer.entity.model.taegore.TaegoreModel;
@@ -164,6 +165,7 @@ public class AetherIIRenderers {
         event.registerEntityRenderer(AetherIIEntityTypes.CARRION_SPROUT.get(), CarrionSproutRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.GLITTERWING.get(), GlitterwingRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.SHROUDWING.get(), ShroudwingRenderer::new);
+        event.registerEntityRenderer(AetherIIEntityTypes.CHERUB.get(), CherubRenderer::new);
 
         // Hostile
         event.registerEntityRenderer(AetherIIEntityTypes.AECHOR_PLANT.get(), AechorPlantRenderer::new);
@@ -191,7 +193,9 @@ public class AetherIIRenderers {
         event.registerEntityRenderer(AetherIIEntityTypes.SKYROOT_PINECONE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.PRISMALLARD_EGG.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.LASSO_LOOP.get(), LassoLoopRenderer::new);
+        event.registerEntityRenderer(AetherIIEntityTypes.AMBROSIUM_THROWING_TORCH.get(), ThrowingTorchRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.SCATTERGLASS_BOLT.get(), ScatterglassBoltRenderer::new);
+        event.registerEntityRenderer(AetherIIEntityTypes.AMBROSIUM_TORCH_BOLT.get(), TorchBoltRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.BRETTL_ROPE_BOLT.get(), BrettlRopeBoltRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.AMBER_DART.get(), AmberDartRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.TOXIC_DART.get(), ToxicDartRenderer::new);
@@ -200,8 +204,10 @@ public class AetherIIRenderers {
         event.registerEntityRenderer(AetherIIEntityTypes.TEMPEST_THUNDERBALL.get(), TempestThunderballRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.SKEPHID_WEBBING_BALL.get(), SkephidWebbingBallRenderer::new);
         event.registerEntityRenderer(AetherIIEntityTypes.GRAVITITE_DEBRIS_SHOT.get(), GravititeDebrisShotRenderer::new);
+        event.registerEntityRenderer(AetherIIEntityTypes.ACID_SPIT.get(), AcidSpitRenderer::new);
 
         event.registerEntityRenderer(AetherIIEntityTypes.DEMOLITION_PROJECTILE.get(), DemolitionProjectileRenderer::new);
+
 
         // Blocks
         event.registerEntityRenderer(AetherIIEntityTypes.SITTABLE.get(), NoopRenderer::new);
@@ -267,6 +273,11 @@ public class AetherIIRenderers {
         event.registerLayerDefinition(AetherIIModelLayers.SKYROOT_LIZARD, SkyrootLizardModel::createBodyLayer);
         event.registerLayerDefinition(AetherIIModelLayers.GLITTERWING, GlitterwingModel::createBodyLayer);
         event.registerLayerDefinition(AetherIIModelLayers.SHROUDWING, ShroudwingModel::createBodyLayer);
+        event.registerLayerDefinition(AetherIIModelLayers.CHERUB_CHONK, ChonkModel::createBodyLayer);
+        event.registerLayerDefinition(AetherIIModelLayers.CHERUB_FINCH, FinchModel::createBodyLayer);
+        event.registerLayerDefinition(AetherIIModelLayers.CHERUB_MACAW, MacawModel::createBodyLayer);
+        event.registerLayerDefinition(AetherIIModelLayers.CHERUB_PHEASANT, PheasantModel::createBodyLayer);
+        event.registerLayerDefinition(AetherIIModelLayers.CHERUB_WARBLER, WarblerModel::createBodyLayer);
         event.registerLayerDefinition(AetherIIModelLayers.CARRION_SPROUT, CarrionSproutModel::createBodyLayer);
 
         // Hostile
@@ -337,6 +348,7 @@ public class AetherIIRenderers {
                 AetherIIBlocks.GREATOAK_LEAVES,
                 AetherIIBlocks.GREATBOA_LEAVES,
                 AetherIIBlocks.AMBEROOT_LEAVES,
+                AetherIIBlocks.CRYSTALROOT_LEAVES,
                 AetherIIBlocks.IRRADIATED_SKYROOT_LEAVES,
                 AetherIIBlocks.IRRADIATED_SKYPLANE_LEAVES,
                 AetherIIBlocks.IRRADIATED_SKYBIRCH_LEAVES,
@@ -432,6 +444,7 @@ public class AetherIIRenderers {
                 AetherIIBlocks.GREATOAK_LEAF_PILE.get(),
                 AetherIIBlocks.GREATBOA_LEAF_PILE.get(),
                 AetherIIBlocks.AMBEROOT_LEAF_PILE.get(),
+                AetherIIBlocks.CRYSTALROOT_LEAF_PILE.get(),
                 AetherIIBlocks.AETHER_BUSH.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH.get(),
                 AetherIIBlocks.POTTED_AETHER_BUSH.get(),
