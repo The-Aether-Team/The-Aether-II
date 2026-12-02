@@ -32,14 +32,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         BlockPos origin = context.origin();
         BlockState state = context.config().block().getState(level, random, origin);
 
-        //todo
-        //  an idea: what if instead of the way im currently doing adding and subtracting horizontal and vertical values.. i added and subtracted axes of rotation on a unit vector.
-        //      so like id have a unit vector that does maybe perfectly north a bit, then it curves upwards and to the side a bit, and slowly curves like that for every increment of i, and then curves back the other way.
-
-
-
         int size = context.config().bounds();
-        float edge = size / 2.0F;
 
         Map<Vector2i, Column> centerRadiLine = new LinkedHashMap<>();
 
@@ -54,16 +47,16 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         float curveIncrement = 1;
         boolean curveUp = true;
 
-        for (float i = -edge; i < edge; i += 0.5F) {
+        for (float i = -size; i < size; i += 0.5F) {
             if (curveUp) {
-                curve = Math.min(curve + curveIncrement, edge);
+                curve = Math.min(curve + curveIncrement, size);
 
-                if (curve < edge / 2.0F) {
+                if (curve < size / 2.0F) {
                     if (random.nextBoolean()) {
                         curveIncrement = Math.min(curveIncrement + 0.5F, 2);
                     }
                 } else {
-                    if (curve == edge) {
+                    if (curve == size) {
                         curveUp = false;
                         curveIncrement = 1;
                     } else {
@@ -75,7 +68,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             } else {
                 curve = Math.max(curve - curveIncrement, 2);
 
-                if (curve > edge / 2.0F) {
+                if (curve > size / 2.0F) {
                     if (random.nextBoolean()) {
                         curveIncrement = Math.max(curveIncrement + 0.2F, 1);
                     }
@@ -92,7 +85,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             float bottomYCurve = Mth.sin(i / 1.75F) * yMultiplier;
             float topYCurve = curve / 2.25F;
 
-            float radiusCurve = -Mth.abs(i) + edge;
+            float radiusCurve = -Mth.abs(i) + size;
             float radius = Mth.floor(Math.pow(radiusCurve, 0.5F)) + 0.5F;
 
             BlockPos bottom = BlockPos.containing(x, bottomY + bottomYCurve, z);
@@ -105,7 +98,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 yOffset -= 0.25F * offsetMultiplier;
             }
 
-            if (i > -edge + 3 && i < edge - 3) {
+            if (i > -size + 3 && i < size - 3) {
                 if (random.nextBoolean()) {
                     zOffset += 0.5F * offsetMultiplier;
                 } else if (random.nextInt(4) == 0) {
@@ -126,7 +119,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             for (float y = min; y <= max; y += 0.5F) {
                 float i = y - min;
                 float radiusCurve = (float) Math.pow(i, 1.75F) / 10.0F;
-                float radiusCalc = Math.min(radius - radiusCurve, 2.25F);
+                float radiusCalc = Math.min(radius - radiusCurve, 2.5F);
                 if (radiusCalc > 1.0F) {
                     this.planCircle(
                             BlockPos.containing(vec.x(), y, vec.y()),
