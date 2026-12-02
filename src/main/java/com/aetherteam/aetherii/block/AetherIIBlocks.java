@@ -162,7 +162,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
 
     // Nest Blocks
     public static final DeferredBlock<Block> WOVEN_SKYROOT_STICKS = register("woven_skyroot_sticks", WovenSticksBlock::new, () -> Block.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.75F).sound(SoundType.GRASS));
-    public static final DeferredBlock<Block> ANIMAL_STASH = register("animal_stash", AnimalStashBlock::new, () -> Block.Properties.ofFullCopy(WOVEN_SKYROOT_STICKS.get()));
+    public static final DeferredBlock<Block> ANIMAL_STASH = register("animal_stash", AnimalStashBlock::new, () -> Block.Properties.ofFullCopy(WOVEN_SKYROOT_STICKS.get()).noOcclusion());
     public static final DeferredBlock<Block> MOA_EGG = registerWithoutItem("moa_egg", MoaEggBlock::new, () -> Block.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.5F).sound(SoundType.METAL).noOcclusion());
 
     // Logs
@@ -283,14 +283,14 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     public static final DeferredBlock<Block> SHIELD_FERN = register("shield_fern", AetherTallGrassBlock::new, () -> Block.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollision().instabreak().sound(SoundType.GRASS).offsetType(Block.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY).postProcess(AetherIIBlocks::postProcessSelf));
 
     // Flowers
-    public static final DeferredBlock<Block> HESPEROSE = register("hesperose", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
-    public static final DeferredBlock<Block> TARABLOOM = register("tarabloom", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
-    public static final DeferredBlock<Block> POASPROUT = register("poasprout", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
-    public static final DeferredBlock<Block> LILICHIME = register("lilichime", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
-    public static final DeferredBlock<Block> PLURACIAN = register("pluracian", (properties) -> new FacingFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
-    public static final DeferredBlock<Block> SATIVAL_SHOOT = register("satival_shoot", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> HESPEROSE = register("hesperose", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> TARABLOOM = register("tarabloom", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> POASPROUT = register("poasprout", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> LILICHIME = register("lilichime", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> PLURACIAN = register("pluracian", FacingFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> SATIVAL_SHOOT = register("satival_shoot", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
     public static final DeferredBlock<Block> HOLPUPEA = register("holpupea", MossFlowersBlock::new, () -> Block.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
-    public static final DeferredBlock<Block> BLADE_POA = register("blade_poa", (properties) -> new AetherFlowerBlock(properties), () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
+    public static final DeferredBlock<Block> BLADE_POA = register("blade_poa", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION));
     public static final DeferredBlock<Block> AECHOR_CUTTING = register("aechor_cutting", (properties) -> new PlantMobCuttingBlock(AetherIIEntityTypes.AECHOR_PLANT::get, properties), () -> Block.Properties.of().mapColor(MapColor.PLANT).randomTicks().noCollision().strength(0.65F).sound(SoundType.GRASS).offsetType(Block.OffsetType.XZ).pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> CARRION_CUTTING = register("carrion_cutting", (properties) -> new PlantMobCuttingBlock(AetherIIEntityTypes.CARRION_SPROUT::get, properties), () -> Block.Properties.of().mapColor(MapColor.PLANT).randomTicks().noCollision().strength(0.65F).sound(SoundType.GRASS).offsetType(Block.OffsetType.XZ).pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops());
 

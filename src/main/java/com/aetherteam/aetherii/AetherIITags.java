@@ -92,7 +92,9 @@ public class AetherIITags {
 
         public static final TagKey<Block> AETHER_ANIMALS_SPAWNABLE_ON = tag("aether_animal_spawnable_on");
         public static final TagKey<Block> AECHOR_PLANT_SPAWNABLE_ON = tag("aechor_plant_spawnable_on");
+        public static final TagKey<Block> AECHOR_PLANT_SURVIVES_ON = tag("aechor_plant_survives_on");
         public static final TagKey<Block> CARRION_SPROUT_SPAWNABLE_ON = tag("carrion_sprout_spawnable_on");
+        public static final TagKey<Block> CARRION_SPROUT_SURVIVES_ON = tag("carrion_sprout_survives_on");
         public static final TagKey<Block> SKEPHID_SPAWNABLE_ON = tag("skephid_spawnable_on");
         public static final TagKey<Block> SWET_SPAWNABLE_ON = tag("swet_spawnable_on");
         public static final TagKey<Block> TAEGORE_DIGGABLE_BLOCK = tag("taegore_diggable_block");
@@ -316,6 +318,9 @@ public class AetherIITags {
         public static final TagKey<EntityType<?>> SENTRY_RUINS_MOBS = tag("sentry_ruins_mobs");
         public static final TagKey<EntityType<?>> DUNGEON_MOBS = tag("dungeon_mobs");
 
+        public static final TagKey<EntityType<?>> HESTVEIL_RESISTANT = tag("hestveil_resistant");
+        public static final TagKey<EntityType<?>> ALKAHEST_RESISTANT = tag("alkahest_resistant");
+
         public static final TagKey<EntityType<?>> NO_DOUBLE_DROPS = tag("no_double_drops");
         public static final TagKey<EntityType<?>> NO_AMBROSIUM_DROPS = tag("no_ambrosium_drops");
         public static final TagKey<EntityType<?>> ZEPHYR_BLOW_BLACKLIST = tag("zephyr_blow_blacklist");
@@ -324,6 +329,7 @@ public class AetherIITags {
         public static final TagKey<EntityType<?>> SLIDER_DAMAGING_PROJECTILES = tag("slider_damaging_projectiles");
         public static final TagKey<EntityType<?>> STICKABLE_PROJECTILES = tag("stickable_projectiles");
         public static final TagKey<EntityType<?>> STICKABLE_PROJECTILES_EMISSIVE = tag("stickable_projectiles_emissive");
+        public static final TagKey<EntityType<?>> PROJECTILE_TRIGGERS_HESTVEIL = tag("projectile_triggers_hestveil");
 
         public static final TagKey<EntityType<?>> SPAWNING_ICE = tag("spawning/ice");
         public static final TagKey<EntityType<?>> SPAWNING_AERCLOUDS = tag("spawning/aerclouds");
@@ -353,7 +359,8 @@ public class AetherIITags {
         public static final TagKey<Biome> MAGNETIC_FOG = tag("magnetic_fog");
         public static final TagKey<Biome> ARCTIC = tag("arctic");
         public static final TagKey<Biome> IRRADIATED = tag("irradiated");
-        public static final TagKey<Biome> EXPANSE = tag("expanse");
+        public static final TagKey<Biome> AERCLOUD_SEA = tag("aercloud_sea");
+        public static final TagKey<Biome> UNDERCLOUD = tag("undercloud");
 
         public static final TagKey<Biome> LUSH = tag("lush");
         public static final TagKey<Biome> WET = tag("wet");
