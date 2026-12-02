@@ -801,6 +801,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIItems.SHIFTING_GLASS.get());
                 output.accept(AetherIIItems.AERBUNNY_BELL.get());
                 output.accept(AetherIIItems.BEAST_PELT_BUNDLE.get());
+                output.accept(AetherIIItems.AMBROSIUM_THROWING_TORCH.get());
                 output.accept(AetherIIBlocks.BRETTL_ROPE_STAKE.get());
                 output.accept(AetherIIItems.BRETTL_LASSO.get());
                 output.accept(AetherIIItems.MOA_SADDLE.get());
@@ -851,6 +852,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIItems.ARKENIUM_CROSSBOW.get());
                 output.accept(AetherIIItems.GRAVITITE_CROSSBOW.get());
                 output.accept(AetherIIItems.SCATTERGLASS_BOLT.get());
+                output.accept(AetherIIItems.AMBROSIUM_TORCH_BOLT.get());
                 output.accept(AetherIIItems.BRETTL_ROPE_BOLT.get());
                 output.accept(AetherIIItems.DART_SHOOTER.get());
                 output.accept(new ItemStack(AetherIIItems.AMBER_DARTS, 1, DataComponentPatch.builder().set(AetherIIDataComponents.BUILDUP_CONTENTS.get(), new BuildupContents(EffectBuildupPresets.VULNERABILITY)).build()));
@@ -1021,6 +1023,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIItems.SKYROOT_LIZARD_SPAWN_EGG.get());
                 output.accept(AetherIIItems.GLITTERWING_SPAWN_EGG.get());
                 output.accept(AetherIIItems.SHROUDWING_SPAWN_EGG.get());
+                output.accept(AetherIIItems.CHERUB_SPAWN_EGG.get());
                 output.accept(AetherIIItems.MOA_SPAWN_EGG.get());
                 output.accept(AetherIIItems.AERWHALE_SPAWN_EGG.get());
                 output.accept(AetherIIItems.BLUE_SWET_SPAWN_EGG.get());
