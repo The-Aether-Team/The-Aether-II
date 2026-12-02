@@ -1262,6 +1262,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addSpawnEggItem(AetherIIItems.CARRION_SPROUT_SPAWN_EGG);
         this.addSpawnEggItem(AetherIIItems.GLITTERWING_SPAWN_EGG);
         this.addSpawnEggItem(AetherIIItems.SHROUDWING_SPAWN_EGG);
+        this.addSpawnEggItem(AetherIIItems.CHERUB_SPAWN_EGG);
         this.addSpawnEggItem(AetherIIItems.ZEPHYR_SPAWN_EGG);
         this.addSpawnEggItem(AetherIIItems.TEMPEST_SPAWN_EGG);
         this.addSpawnEggItem(AetherIIItems.COCKATRICE_SPAWN_EGG);
@@ -1537,6 +1538,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addEntityType(AetherIIEntityTypes.SKYROOT_LIZARD, "Skyroot Lizard");
         this.addEntityType(AetherIIEntityTypes.GLITTERWING, "Glitterwing");
         this.addEntityType(AetherIIEntityTypes.SHROUDWING, "Shroudwing");
+        this.addEntityType(AetherIIEntityTypes.CHERUB, "Cherub");
 
         // Hostile
         this.addEntityType(AetherIIEntityTypes.AECHOR_PLANT, "Aechor Plant");
@@ -1573,6 +1575,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addEntityType(AetherIIEntityTypes.TOXIC_DART, "Toxic Dart");
         this.addEntityType(AetherIIEntityTypes.VENOMOUS_DART, "Venomous Dart");
         this.addEntityType(AetherIIEntityTypes.GRAVITITE_DEBRIS_SHOT, "Gravitite Debris Shot");
+        this.addEntityType(AetherIIEntityTypes.ACID_SPIT, "Acid Spit");
 
         // NPCs
         this.addEntityType(AetherIIEntityTypes.EDWARD, "Edward");
