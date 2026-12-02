@@ -50,7 +50,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
 
         float rotation = random.nextInt(360) * Mth.DEG_TO_RAD;
 
-        for (float i = -size; i < size; i += 0.5F) {
+        for (float x = -size; x < size; x += 0.5F) {
             if (curveUp) {
                 curve = Math.min(curve + curveIncrement, size);
 
@@ -82,13 +82,12 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 }
             }
 
-            float x = i;
-            float z = (Mth.sin(i / 2.0F) * zMultiplier) + zOffset;
+            float z = (Mth.sin(x / 2.0F) * zMultiplier) + zOffset;
             float bottomY = yOffset;
-            float bottomYCurve = Mth.sin(i / 1.75F) * yMultiplier;
+            float bottomYCurve = Mth.sin(x / 1.75F) * yMultiplier;
             float topYCurve = curve / 2.25F;
 
-            float radiusCurve = -Mth.abs(i) + size;
+            float radiusCurve = -Mth.abs(x) + size;
             float radius = Mth.floor(Math.pow(radiusCurve, 0.5F)) + 0.5F;
 
             Vec3 bottomVec = new Vec3(x, bottomY + bottomYCurve, z).yRot(rotation);
@@ -103,7 +102,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 yOffset -= 0.25F * offsetMultiplier;
             }
 
-            if (i > -size + 3 && i < size - 3) {
+            if (x > -size + 3 && x < size - 3) {
                 if (random.nextBoolean()) {
                     zOffset += 0.5F * offsetMultiplier;
                 } else if (random.nextInt(4) == 0) {
