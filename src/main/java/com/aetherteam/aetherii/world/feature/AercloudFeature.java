@@ -124,14 +124,14 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
             for (float y = min; y <= max; y += 0.5F) {
                 float i = y - min;
                 float radiusCurve = (float) Math.pow(i, 1.75F) / 10.0F;
-                float radiusCalc = Math.min(radius - radiusCurve, 2.5F);
+                float radiusCalc = Math.min(radius - radiusCurve, 3.5F);
                 if (radiusCalc > 1.0F) {
                     this.planCircle(
                             BlockPos.containing(vec.x(), y, vec.y()),
                             radiusCalc,
                             blockPositions
                     );
-                    float aboveRadiusCalc = Math.min((radius - radiusCurve) - 0.75F, 2.25F);
+                    float aboveRadiusCalc = Math.min((radius - radiusCurve) - 0.75F, 3.0F);
                     if (aboveRadiusCalc > 1.0F) {
                         this.planCircle(
                                 BlockPos.containing(vec.x(), y + 1, vec.y()),
