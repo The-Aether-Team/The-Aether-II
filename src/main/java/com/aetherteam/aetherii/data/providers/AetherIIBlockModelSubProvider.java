@@ -166,6 +166,12 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
         this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(side, variant));
     }
 
+    public void createCubeColumn(Block block, Block side, Block top) {
+        TextureMapping mapping = TextureMapping.column(TextureMapping.getBlockTexture(side), TextureMapping.getBlockTexture(top));
+        MultiVariant variant = plainVariant(ModelTemplates.CUBE_COLUMN.create(block, mapping, this.modelOutput));
+        this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, variant));
+    }
+
     public void createCubeBottom(Block block) {
         TextureMapping mapping = new TextureMapping()
                 .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block))
@@ -173,6 +179,15 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
                 .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block))
                 .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_bottom"));
         this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(ModelTemplates.CUBE_BOTTOM_TOP.create(block, mapping, this.modelOutput))));
+    }
+
+    public void createCubeBottom(Block block, Block bottom) {
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block))
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(bottom));
+        this.blockStateOutput.accept(createSimpleBlock(bottom, plainVariant(ModelTemplates.CUBE_BOTTOM_TOP.create(bottom, mapping, this.modelOutput))));
     }
 
     public void createCubeBottom(Block side, Block top, Block bottom) {
@@ -1001,6 +1016,14 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
         this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(BlockModelGenerators.createBooleanModelDispatch(BrettlPlantBlock.GROWN, grown, normal)));
     }
 
+    public void createCrystalApple(Block block) {
+        PropertyDispatch<MultiVariant> propertyDispatch = PropertyDispatch.initial(CrystalAppleBlock.AGE).generate(age -> {
+            Identifier location = this.createSuffixedVariant(block, "_" + age, AetherIIModelTemplates.CRYSTAL_APPLE, TextureMapping::defaultTexture);
+            return plainVariant(location);
+        });
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(propertyDispatch));
+    }
+
     public void createMagneticShroom(Block standAlone, Block potted) {
         this.registerSimpleItemModel(standAlone.asItem(), this.createFlatItemModelWithBlockTextureAndOverlay(standAlone.asItem(), standAlone, "_emissive"));
 
@@ -1499,9 +1522,9 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
     }
 
     public void createAnimalStash(Block block, Block particle) {
-        MultiVariant normal = plainVariant(AetherIIModelTemplates.ANIMAL_STASH.create(block, TextureMapping.defaultTexture(block).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle)), this.modelOutput));
-        MultiVariant open = plainVariant(AetherIIModelTemplates.ANIMAL_STASH_OPEN.createWithSuffix(block, "_open", TextureMapping.defaultTexture(block).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle)), this.modelOutput));
-        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(BlockModelGenerators.createBooleanModelDispatch(AnimalStashBlock.OPEN, open, normal)));
+        MultiVariant openModel = plainVariant(AetherIIModelTemplates.ANIMAL_STASH.createWithSuffix(block, "_open", AetherIITextureMappings.animalStash(block, particle, "_open"), this.modelOutput));
+        MultiVariant closedModel = plainVariant(AetherIIModelTemplates.ANIMAL_STASH.create(block, AetherIITextureMappings.animalStash(block, particle, "_closed"), this.modelOutput));
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(BlockModelGenerators.createBooleanModelDispatch(AnimalStashBlock.OPEN, openModel, closedModel)));
     }
 
     public void createMoaEgg(Block block) {

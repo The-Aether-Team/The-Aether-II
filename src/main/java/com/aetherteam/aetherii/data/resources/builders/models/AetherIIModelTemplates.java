@@ -86,6 +86,7 @@ public class AetherIIModelTemplates {
     public static final ModelTemplate POTTED_AETHER_BUSH = create("flower_pot_aether_bush", TextureSlot.TEXTURE, TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
     public static final ModelTemplate POTTED_BLUEBERRY_BUSH_STEM = create("flower_pot_blueberry_bush_stem", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
     public static final ModelTemplate POTTED_BLUEBERRY_BUSH = create("flower_pot_blueberry_bush", TextureSlot.TEXTURE, AetherIITextureSlots.OVERLAY, TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
+    public static final ModelTemplate CRYSTAL_APPLE = create("template_crystal_apple", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
     public static final ModelTemplate TWIG_1 = create("template_twig_1", "_1", TextureSlot.TOP, TextureSlot.SIDE, TextureSlot.PARTICLE);
     public static final ModelTemplate TWIG_2 = create("template_twig_2", "_2", TextureSlot.TOP, TextureSlot.SIDE, TextureSlot.PARTICLE);
     public static final ModelTemplate ROCK_1 = create("template_rock_1", "_1", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
@@ -121,8 +122,7 @@ public class AetherIIModelTemplates {
     public static final ModelTemplate PRAYER_CANDLE = create("template_prayer_candle", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
     public static final ModelTemplate GUARDIAN_PEW = create("template_guardian_pew", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
     public static final ModelTemplate GUARDIAN_DONATION_BOX = create("template_guardian_donation_box", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
-    public static final ModelTemplate ANIMAL_STASH = create("template_animal_stash", TextureSlot.TEXTURE, TextureSlot.PARTICLE).extend().build();
-    public static final ModelTemplate ANIMAL_STASH_OPEN = create("template_animal_stash_open", TextureSlot.TEXTURE, TextureSlot.PARTICLE).extend().build();
+    public static final ModelTemplate ANIMAL_STASH = create("template_animal_stash", TextureSlot.NORTH, TextureSlot.SOUTH, TextureSlot.EAST, TextureSlot.WEST, TextureSlot.TOP, TextureSlot.BOTTOM, TextureSlot.PARTICLE);
 
     public static final ModelTemplate MIRRORED_FLAT_ITEM = createItem("mirrored_flat_item", TextureSlot.LAYER0);
     public static final ModelTemplate DART_SHOOTER = createItem("handheld_dart_shooter", TextureSlot.LAYER0);
