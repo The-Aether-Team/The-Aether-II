@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:cave",
+  "type": "aether_ii:holy_isles",
   "config": {
     "floor_level": {
       "type": "minecraft:uniform",

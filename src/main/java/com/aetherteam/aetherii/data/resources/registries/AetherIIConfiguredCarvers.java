@@ -2,6 +2,7 @@ package com.aetherteam.aetherii.data.resources.registries;
 
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.world.carvers.AetherIICarvers;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -15,7 +16,7 @@ import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
 
-public class AetherIICarvers {
+public class AetherIIConfiguredCarvers {
     public static final ResourceKey<ConfiguredWorldCarver<?>> HOLY_ISLES_CAVE = createKey("holy_isles_cave");
     public static final ResourceKey<ConfiguredWorldCarver<?>> HESTVEIL_CAVE = createKey("hestveil_cave");
 
@@ -26,7 +27,7 @@ public class AetherIICarvers {
     public static void bootstrap(BootstrapContext<ConfiguredWorldCarver<?>> context) {
         HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
 
-        context.register(HOLY_ISLES_CAVE, WorldCarver.CAVE.configured(new CaveCarverConfiguration(
+        context.register(HOLY_ISLES_CAVE, AetherIICarvers.HOLY_ISLES.get().configured(new CaveCarverConfiguration(
                 0.25F,
                 TrapezoidHeight.of(VerticalAnchor.aboveBottom(-16), VerticalAnchor.absolute(256)),
                 UniformFloat.of(0.3F, 0.9F),
@@ -36,7 +37,7 @@ public class AetherIICarvers {
                 UniformFloat.of(1.0F, 2.0F),
                 UniformFloat.of(-1.0F, -0.4F))));
 
-        context.register(HESTVEIL_CAVE, WorldCarver.CAVE.configured(new CaveCarverConfiguration(
+        context.register(HESTVEIL_CAVE, AetherIICarvers.HOLY_ISLES.get().configured(new CaveCarverConfiguration(
                 0.3F,
                 TrapezoidHeight.of(VerticalAnchor.aboveBottom(-16), VerticalAnchor.absolute(72)),
                 UniformFloat.of(0.4F, 0.9F),

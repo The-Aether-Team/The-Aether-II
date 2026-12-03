@@ -53,6 +53,7 @@ import com.aetherteam.aetherii.recipe.recipes.AetherIIRecipeTypes;
 import com.aetherteam.aetherii.recipe.set.AetherIIRecipePropertySets;
 import com.aetherteam.aetherii.world.AetherIIEnvironmentAttributes;
 import com.aetherteam.aetherii.world.AetherIIPoi;
+import com.aetherteam.aetherii.world.carvers.AetherIICarvers;
 import com.aetherteam.aetherii.world.density.AetherIIDensityFunctionTypes;
 import com.aetherteam.aetherii.world.feature.AetherIIFeatures;
 import com.aetherteam.aetherii.world.feature.modifier.AetherIIPlacementModifierTypes;
@@ -63,6 +64,7 @@ import com.aetherteam.aetherii.world.structure.piece.AetherIIStructurePieceTypes
 import com.aetherteam.aetherii.world.structure.pool.AetherIIPoolElementTypes;
 import com.aetherteam.aetherii.world.structure.processor.AetherIIStructureProcessorTypes;
 import com.aetherteam.aetherii.world.structure.type.AetherIIStructureTypes;
+import com.aetherteam.aetherii.world.surfacerule.AetherIIConditionSources;
 import com.aetherteam.aetherii.world.surfacerule.AetherIIRuleSources;
 import com.aetherteam.aetherii.world.tree.decorator.AetherIITreeDecoratorTypes;
 import com.aetherteam.aetherii.world.tree.foliage.AetherIIFoliagePlacerTypes;
@@ -143,7 +145,9 @@ public class AetherII {
                 AetherIILootConditions.LOOT_CONDITION_TYPES,
                 AetherIILootModifiers.GLOBAL_LOOT_MODIFIERS,
                 AetherIIPosRuleTests.POS_RULE_TESTS,
+                AetherIIConditionSources.CONDITION_SOURCES,
                 AetherIIRuleSources.RULE_SOURCES,
+                AetherIICarvers.CARVERS,
                 AetherIIBlockPredicateTypes.BLOCK_PREDICATE_TYPES,
                 AetherIIBlockStateProviderTypes.BLOCK_STATE_PROVIDER_TYPES,
                 AetherIIPlacementModifierTypes.PLACEMENT_MODIFIER_TYPES,
