@@ -25,9 +25,7 @@
       "aether_ii:noise_lake_arctic",
       "aether_ii:cloudbed",
       "aether_ii:coast_arctic_spike",
-      "aether_ii:arctic_spike",
-      "aether_ii:crystal_island_arctic",
-      "aether_ii:crystal_island_void"
+      "aether_ii:arctic_spike"
     ],
     [
       "aether_ii:water_pond_tundra",
@@ -73,6 +71,8 @@
       "aether_ii:arctic_flower_patch"
     ],
     [
+      "aether_ii:crystal_island_arctic",
+      "aether_ii:crystal_island_void",
       "aether_ii:freeze_top_layer_arctic",
       "aether_ii:high_storm_aercloud",
       "aether_ii:high_green_aercloud",

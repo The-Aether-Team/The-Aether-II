@@ -22,9 +22,7 @@
       "aether_ii:grass_and_dirt_floor",
       "aether_ii:coarse_aether_dirt_floor",
       "aether_ii:noise_lake",
-      "aether_ii:cloudbed",
-      "aether_ii:crystal_island_highfields",
-      "aether_ii:crystal_island_void"
+      "aether_ii:cloudbed"
     ],
     [
       "aether_ii:water_pond",
@@ -78,6 +76,8 @@
       "aether_ii:pond_arilum"
     ],
     [
+      "aether_ii:crystal_island_highfields",
+      "aether_ii:crystal_island_void",
       "aether_ii:high_storm_aercloud",
       "aether_ii:high_green_aercloud",
       "aether_ii:high_purple_aercloud",
