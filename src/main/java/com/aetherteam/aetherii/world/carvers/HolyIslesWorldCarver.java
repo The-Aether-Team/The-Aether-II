@@ -134,14 +134,24 @@ public class HolyIslesWorldCarver extends WorldCarver<CaveCarverConfiguration> {
                     int worldZ = chunkPos.getBlockZ(zIndex);
                     double zd = (worldZ + 0.5 - z) / horizontalRadius;
                     if (!(xd * xd + zd * zd >= 1.0)) {
-                        MutableBoolean hasGrass = new MutableBoolean(false);
 
                         for (int worldY = maxY; worldY > minY; --worldY) {
                             double yd = (worldY - 0.5 - y) / verticalRadius;
                             if (!skipChecker.shouldSkip(context, xd, yd, zd, worldY) && (!mask.get(xIndex, worldY, zIndex) || isDebugEnabled(configuration))) {
+                                MutableBoolean hasGrass = new MutableBoolean(false);
+
                                 mask.set(xIndex, worldY, zIndex);
                                 blockPos.set(worldX, worldY, worldZ);
                                 carved |= this.carveBlock(context, configuration, chunk, biomeGetter, mask, blockPos, helperPos, aquifer, hasGrass);
+
+                                BlockPos belowHelperPos = helperPos.below();
+                                int belowWorldY = worldY - 1;
+                                double belowYd = (belowWorldY - 0.5 - y) / verticalRadius;
+                                if (hasGrass.isTrue() && chunk.getBlockState(belowHelperPos).is(configuration.replaceable)) {
+                                    if (skipChecker.shouldSkip(context, xd, belowYd, zd, belowWorldY) || (mask.get(xIndex, belowWorldY, zIndex) && !isDebugEnabled(configuration))) {
+                                        chunk.setBlockState(belowHelperPos, AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
+                                    }
+                                }
                             }
                         }
                     }
@@ -175,6 +185,7 @@ public class HolyIslesWorldCarver extends WorldCarver<CaveCarverConfiguration> {
                         if (!topMaterial.getFluidState().isEmpty()) {
                             chunk.markPosForPostprocessing(helperPos);
                         }
+                        hasGrass.setTrue();
                     });
                 }
                 return true;
