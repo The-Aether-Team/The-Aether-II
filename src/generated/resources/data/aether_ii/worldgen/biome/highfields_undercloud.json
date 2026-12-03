@@ -21,6 +21,8 @@
     [
       "aether_ii:grass_and_dirt_floor",
       "aether_ii:coarse_aether_dirt_floor",
+      "aether_ii:coarse_aether_dirt_ceiling",
+      "aether_ii:coarse_aether_dirt_overhang",
       "aether_ii:noise_lake",
       "aether_ii:cloudbed"
     ],
@@ -55,7 +57,9 @@
       "aether_ii:unstable_undershale"
     ],
     [
-      "aether_ii:pointed_holystone"
+      "aether_ii:pointed_holystone",
+      "aether_ii:undercloud_bryalinn_moss_growth",
+      "aether_ii:bryalinn_moss_cover_patch"
     ],
     [
       "aether_ii:water_spring"
@@ -64,10 +68,6 @@
       "aether_ii:small_grass_patch",
       "aether_ii:medium_grass_patch",
       "aether_ii:large_grass_patch",
-      "aether_ii:coarse_aether_dirt_ceiling",
-      "aether_ii:coarse_aether_dirt_overhang",
-      "aether_ii:undercloud_bryalinn_moss_growth",
-      "aether_ii:bryalinn_moss_cover_patch",
       "aether_ii:holy_isles_flower_patch",
       "aether_ii:short_arilum",
       "aether_ii:arilum",

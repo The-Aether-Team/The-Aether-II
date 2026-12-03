@@ -25,8 +25,10 @@
       "aether_ii:small_mycelium_floor",
       "aether_ii:big_mycelium_floor",
       "aether_ii:coarse_aether_dirt_floor",
-      "aether_ii:noise_lake_swamp",
+      "aether_ii:coarse_aether_dirt_ceiling",
+      "aether_ii:coarse_aether_dirt_overhang",
       "aether_ii:coast_ferrosite_sand",
+      "aether_ii:noise_lake_swamp",
       "aether_ii:cloudbed"
     ],
     [
@@ -59,7 +61,10 @@
       "aether_ii:unstable_undershale"
     ],
     [
-      "aether_ii:pointed_holystone"
+      "aether_ii:pointed_holystone",
+      "aether_ii:undercloud_bryalinn_moss_growth",
+      "aether_ii:bryalinn_moss_cover_patch",
+      "aether_ii:magnetic_shroom_patch"
     ],
     [
       "aether_ii:bonus_water_spring",
@@ -77,16 +82,11 @@
       "aether_ii:aether_bush_patch_default",
       "aether_ii:blueberry_bush_patch_default",
       "aether_ii:orange_tree_patch",
-      "aether_ii:coarse_aether_dirt_ceiling",
-      "aether_ii:coarse_aether_dirt_overhang",
-      "aether_ii:undercloud_bryalinn_moss_growth",
-      "aether_ii:bryalinn_moss_cover_patch",
       "aether_ii:holy_isles_flower_patch",
       "aether_ii:magnetic_flower_patch",
       "aether_ii:short_arilum",
       "aether_ii:arilum",
       "aether_ii:blooming_arilum",
-      "aether_ii:magnetic_shroom_patch",
       "aether_ii:glistening_swamp_trees"
     ],
     [

@@ -23,10 +23,12 @@
       "aether_ii:grass_and_dirt_floor",
       "aether_ii:quicksoil_floor",
       "aether_ii:coarse_aether_dirt_floor",
-      "aether_ii:noise_lake_arctic",
-      "aether_ii:cloudbed",
+      "aether_ii:coarse_aether_dirt_frosted_ceiling",
+      "aether_ii:ice_overhang",
       "aether_ii:coast_arctic_spike",
-      "aether_ii:arctic_spike"
+      "aether_ii:arctic_spike",
+      "aether_ii:noise_lake_arctic",
+      "aether_ii:cloudbed"
     ],
     [
       "aether_ii:water_pond",
@@ -58,7 +60,9 @@
       "aether_ii:unstable_undershale"
     ],
     [
-      "aether_ii:pointed_holystone"
+      "aether_ii:pointed_holystone",
+      "aether_ii:undercloud_shayelinn_moss_growth",
+      "aether_ii:shayelinn_moss_cover_patch"
     ],
     [],
     [
@@ -66,10 +70,6 @@
       "aether_ii:valkyrie_sprout_patch_sparse",
       "aether_ii:aether_bush_patch_sparse",
       "aether_ii:blueberry_bush_patch_sparse",
-      "aether_ii:coarse_aether_dirt_frosted_ceiling",
-      "aether_ii:ice_overhang",
-      "aether_ii:undercloud_shayelinn_moss_growth",
-      "aether_ii:shayelinn_moss_cover_patch",
       "aether_ii:holy_isles_flower_patch",
       "aether_ii:arctic_flower_patch",
       "aether_ii:frigid_sierra_trees"
