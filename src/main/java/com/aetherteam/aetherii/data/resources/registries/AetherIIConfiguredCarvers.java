@@ -35,7 +35,8 @@ public class AetherIIConfiguredCarvers {
                 UniformFloat.of(0.9F, 2.2F),
                 UniformFloat.of(1.0F, 2.0F),
                 UniformFloat.of(-1.0F, -0.4F),
-                AetherIINoises.FLOOR_DIRT)));
+                AetherIINoises.FLOOR_DIRT,
+                AetherIINoises.CEILING_DIRT)));
 
         context.register(HESTVEIL_CAVE, AetherIICarvers.HOLY_ISLES.get().configured(new HolyIslesCarverConfiguration(
                 0.3F,
@@ -46,6 +47,7 @@ public class AetherIIConfiguredCarvers {
                 UniformFloat.of(0.5F, 1.25F),
                 UniformFloat.of(1.3F, 2.4F),
                 UniformFloat.of(-1.0F, -0.3F),
-                AetherIINoises.FLOOR_DIRT)));
+                AetherIINoises.FLOOR_DIRT,
+                AetherIINoises.CEILING_DIRT)));
     }
 }

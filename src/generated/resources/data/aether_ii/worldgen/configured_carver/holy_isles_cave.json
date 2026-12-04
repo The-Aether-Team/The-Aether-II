@@ -37,6 +37,7 @@
         "min_inclusive": 0.3
       }
     },
-    "noise": "aether_ii:floor_dirt"
+    "dirt_ceiling_noise": "aether_ii:ceiling_dirt",
+    "dirt_floor_noise": "aether_ii:floor_dirt"
   }
 }

@@ -28,25 +28,36 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
     public HolyIslesWorldCarver(Codec<HolyIslesCarverConfiguration> configurationFactory) {
         super(configurationFactory);
-        this.carverRules = Multimaps.newMultimap(new LinkedHashMap<>(), LinkedHashSet::new);
+        this.carverRules = Multimaps.newMultimap(new LinkedHashMap<>(), LinkedHashSet::new); //todo mycelium dirt?
         this.carverRules.put(1, (context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
-            if (chunk.getBlockState(offsetPos).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
-                chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState()); //todo noise
+            NormalNoise ceilingNoise = context.randomState().getOrCreateNoise(configuration.dirtCeilingNoise);
+            if (offsetPos.getY() > 90) {
+                if (chunk.getBlockState(offsetPos).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
+                    double noiseValue = ceilingNoise.getValue(offsetPos.getX(), 0, offsetPos.getZ());
+                    if (noiseValue <= -0.5) { //todo try -0.75, and make the surface rule version a range of -2 to -0.75 as well
+                        chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
+                    }
+                }
             }
         });
         this.carverRules.put(-1, (context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
-            NormalNoise surfaceNoise = context.randomState().getOrCreateNoise(configuration.noise);
-            if (chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
-                if (offsetPos.getY() > 95) {
-                    if ((chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, offsetPos.getX(), offsetPos.getZ()) == offsetPos.getY())) { //todo additional cave gen for grass and dirt
-                        double noiseValue = surfaceNoise.getValue(offsetPos.getX(), 0, offsetPos.getZ());
+            NormalNoise surfaceNoise = context.randomState().getOrCreateNoise(configuration.dirtFloorNoise);
+            if (offsetPos.getY() > 90) {
+                if (chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
+                    double noiseValue = surfaceNoise.getValue(offsetPos.getX(), 0, offsetPos.getZ());
+                    if ((chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, offsetPos.getX(), offsetPos.getZ()) == offsetPos.getY())) {
                         if (noiseValue < -0.325) {
                             chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
                         } else {
-                            context.topMaterial(biomeGetter, chunk, offsetPos, false).ifPresent((topMaterial) -> {
-                                chunk.setBlockState(offsetPos, topMaterial);
-                                hasGrass.setTrue();
-                            });
+                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
+                            hasGrass.setTrue();
+                        }
+                    } else { //todo gradient for underground grass value from height of world to cloud layer
+                        if (noiseValue < -0.325) { //todo better values for coarse and aether dirt randomness underground that isnt full range -1 to 1
+                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
+                            hasGrass.setTrue();
+                        } else {
+//                            chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
                         }
                     }
                 }

@@ -367,13 +367,13 @@ public class HolyIslesBiomeBuilders {
 
     public static Biome makeMagneticBiome(Optional<ResourceKey<PlacedFeature>> tree, BiomeGenerationSettings.Builder builder, MobSpawnSettings.Builder spawnSettingsBuilder, float temperature, float downfall) {
         builder = builder
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.GRASS_AND_DIRT_FLOOR)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.GRASS_AND_DIRT_FLOOR)
                 .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.QUICKSOIL_FLOOR)
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.SMALL_MYCELIUM_FLOOR)
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.BIG_MYCELIUM_FLOOR)
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_FLOOR)
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_CEILING)
-                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_OVERHANG)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.SMALL_MYCELIUM_FLOOR)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.BIG_MYCELIUM_FLOOR)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_FLOOR)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_CEILING)
+//                .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COARSE_AETHER_DIRT_OVERHANG)
                 .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.COAST_FERROSITE_SAND)
                 .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.NOISE_LAKE_SWAMP)
                 .addFeature(GenerationStep.Decoration.RAW_GENERATION, HolyIslesPlacedFeatures.CLOUDBED)

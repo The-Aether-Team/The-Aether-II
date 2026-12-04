@@ -20,13 +20,7 @@
   },
   "features": [
     [
-      "aether_ii:grass_and_dirt_floor",
       "aether_ii:quicksoil_floor",
-      "aether_ii:small_mycelium_floor",
-      "aether_ii:big_mycelium_floor",
-      "aether_ii:coarse_aether_dirt_floor",
-      "aether_ii:coarse_aether_dirt_ceiling",
-      "aether_ii:coarse_aether_dirt_overhang",
       "aether_ii:coast_ferrosite_sand",
       "aether_ii:noise_lake_swamp",
       "aether_ii:cloudbed"
