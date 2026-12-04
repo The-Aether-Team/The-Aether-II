@@ -1,39 +1,42 @@
 {
-  "type": "minecraft:cave",
+  "type": "aether_ii:holy_isles",
   "config": {
-    "floor_level": {
-      "type": "minecraft:uniform",
-      "max_exclusive": -0.3,
-      "min_inclusive": -1.0
-    },
-    "horizontal_radius_multiplier": {
-      "type": "minecraft:uniform",
-      "max_exclusive": 1.25,
-      "min_inclusive": 0.5
-    },
-    "lava_level": {
-      "above_bottom": -64
-    },
-    "probability": 0.3,
-    "replaceable": "#aether_ii:aether_carver_replaceables",
-    "vertical_radius_multiplier": {
-      "type": "minecraft:uniform",
-      "max_exclusive": 2.4,
-      "min_inclusive": 1.3
-    },
-    "y": {
-      "type": "minecraft:trapezoid",
-      "max_inclusive": {
-        "absolute": 72
+    "carver": {
+      "floor_level": {
+        "type": "minecraft:uniform",
+        "max_exclusive": -0.3,
+        "min_inclusive": -1.0
       },
-      "min_inclusive": {
-        "above_bottom": -16
+      "horizontal_radius_multiplier": {
+        "type": "minecraft:uniform",
+        "max_exclusive": 1.25,
+        "min_inclusive": 0.5
+      },
+      "lava_level": {
+        "above_bottom": -64
+      },
+      "probability": 0.3,
+      "replaceable": "#aether_ii:aether_carver_replaceables",
+      "vertical_radius_multiplier": {
+        "type": "minecraft:uniform",
+        "max_exclusive": 2.4,
+        "min_inclusive": 1.3
+      },
+      "y": {
+        "type": "minecraft:trapezoid",
+        "max_inclusive": {
+          "absolute": 72
+        },
+        "min_inclusive": {
+          "above_bottom": -16
+        }
+      },
+      "yScale": {
+        "type": "minecraft:uniform",
+        "max_exclusive": 0.9,
+        "min_inclusive": 0.4
       }
     },
-    "yScale": {
-      "type": "minecraft:uniform",
-      "max_exclusive": 0.9,
-      "min_inclusive": 0.4
-    }
+    "noise": "aether_ii:floor_dirt"
   }
 }

@@ -17,11 +17,16 @@ public class AetherIINoises {
     public static final ResourceKey<NormalNoise.NoiseParameters> CAVE_BIOMES = createKey("cave_biomes");
     public static final ResourceKey<NormalNoise.NoiseParameters> AMPLIFICATION = createKey("amplification");
     public static final ResourceKey<NormalNoise.NoiseParameters> RIDGES = createKey("ridges");
+    public static final ResourceKey<NormalNoise.NoiseParameters> RIDGES_SWAMP_MINUEND = createKey("ridges_swamp_minuend");
+    public static final ResourceKey<NormalNoise.NoiseParameters> RIDGES_SWAMP_SUBTRAHEND = createKey("ridges_swamp_subtrahend");
     public static final ResourceKey<NormalNoise.NoiseParameters> ELEVATION = createKey("elevation");
     public static final ResourceKey<NormalNoise.NoiseParameters> ELEVATION_SHATTERED = createKey("elevation_shattered");
     public static final ResourceKey<NormalNoise.NoiseParameters> ELEVATION_SUNKEN = createKey("elevation_sunken");
     public static final ResourceKey<NormalNoise.NoiseParameters> CAVES = createKey("caves");
     public static final ResourceKey<NormalNoise.NoiseParameters> CAVE_THICKNESS = createKey("cave_thickness");
+    public static final ResourceKey<NormalNoise.NoiseParameters> FLOOR_DIRT = createKey("floor_dirt");
+    public static final ResourceKey<NormalNoise.NoiseParameters> CEILING_DIRT = createKey("ceiling_dirt");
+    public static final ResourceKey<NormalNoise.NoiseParameters> MYCELIAL_DIRT = createKey("mycelial_dirt");
     public static final ResourceKey<NormalNoise.NoiseParameters> ARCTIC_SNOW = createKey("arctic_snow");
     public static final ResourceKey<NormalNoise.NoiseParameters> QUICKSOIL_IRRADIATED = createKey("quicksoil_irradiated");
 
@@ -39,11 +44,16 @@ public class AetherIINoises {
         register(context, CAVE_BIOMES, -8, 1.5D, 0.0D, 1.0D, 0.0D, 0.0D);
         register(context, AMPLIFICATION, -7, 1.0D, 2.0D, 1.0D, 0.0D, 0.0D, 0.0D, 0.0D);
         register(context, RIDGES, -9, 1.5D, 1.0D, 0.0D, 0.0D, 0.0D, 0.0D, 0.0D);
+        register(context, RIDGES_SWAMP_MINUEND, -5, 1.0D, 1.5D, 0.0D, 0.0D, 0.0D, 0.0D, 0.0D);
+        register(context, RIDGES_SWAMP_SUBTRAHEND, -7, 0.5D, 0.25D, 0.0D, 0.0D, 0.0D, 0.0D);
         register(context, ELEVATION, -8, 1.0D, 0.2D, 0.0D, 0.0D, 0.0D);
         register(context, ELEVATION_SHATTERED, -7, 1.0D, 0.75D, 0.0D, 0.0D, 0.0D);
         register(context, ELEVATION_SUNKEN, -7, 1.0D, 0.0D, 1.0D, 0.0D, 0.0D, 0.0D);
         register(context, CAVES, -6, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0);
         register(context, CAVE_THICKNESS, -7, 0.3, 0.0, 0.0);
+        register(context, FLOOR_DIRT, -2, -1.0, 1.0, 2.0);
+        register(context, CEILING_DIRT, -4, 0.5, -4.0, -4.0);
+        register(context, MYCELIAL_DIRT, -2, -2.0, 4.0, 1.0);
         register(context, ARCTIC_SNOW, -5, 1.0, 0.0, 0.5, 0.5, 0.0, 0.0);
         register(context, QUICKSOIL_IRRADIATED, -4, 1.0, 0.5, 0.0, 0.0, 0.0);
     }
