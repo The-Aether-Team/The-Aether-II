@@ -29,12 +29,13 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
     public HolyIslesWorldCarver(Codec<HolyIslesCarverConfiguration> configurationFactory) {
         super(configurationFactory);
         this.carverRules = Multimaps.newMultimap(new LinkedHashMap<>(), LinkedHashSet::new);
-        this.carverRules.put(1, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+        this.carverRules.put(1, (context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
             if (chunk.getBlockState(offsetPos).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
                 chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState()); //todo noise
             }
         });
-        this.carverRules.put(-1, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+        this.carverRules.put(-1, (context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+            NormalNoise surfaceNoise = context.randomState().getOrCreateNoise(configuration.noise);
             if (chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
                 if (offsetPos.getY() > 95) {
                     if ((chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, offsetPos.getX(), offsetPos.getZ()) == offsetPos.getY())) { //todo additional cave gen for grass and dirt
@@ -51,7 +52,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 }
             }
         });
-        this.carverRules.put(-2, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+        this.carverRules.put(-2, (context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
             if (hasGrass.isTrue() && chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
                 chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
             }
@@ -65,8 +66,6 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
     @Override
     public boolean carve(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, RandomSource random, Aquifer aquifer, ChunkPos sourceChunkPos, CarvingMask mask) {
-        NormalNoise surfaceNoise = context.randomState().getOrCreateNoise(configuration.noise);
-
         int maxDistance = SectionPos.sectionToBlockCoord(this.getRange() * 2 - 1);
         int caveCount = random.nextInt(random.nextInt(random.nextInt(this.getCaveBound()) + 1) + 1);
 
@@ -82,7 +81,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
             if (random.nextInt(4) == 0) {
                 double yScale = configuration.yScale.sample(random);
                 float thickness = 1.0F + random.nextFloat() * 6.0F;
-                this.createRoom(context, configuration, surfaceNoise, chunk, biomeGetter, aquifer, x, y, z, thickness, yScale, mask, skipChecker);
+                this.createRoom(context, configuration, chunk, biomeGetter, aquifer, x, y, z, thickness, yScale, mask, skipChecker);
                 tunnels += random.nextInt(4);
             }
             for (int i = 0; i < tunnels; ++i) {
@@ -91,19 +90,19 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 float thickness = this.getThickness(random);
                 int distance = maxDistance - random.nextInt(maxDistance / 4);
                 int initialStep = 0;
-                this.createTunnel(context, configuration, surfaceNoise, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, thickness, horizontalRotation, verticalRotation, initialStep, distance, this.getYScale(), mask, skipChecker);
+                this.createTunnel(context, configuration, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, thickness, horizontalRotation, verticalRotation, initialStep, distance, this.getYScale(), mask, skipChecker);
             }
         }
         return true;
     }
 
-    protected void createRoom(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, Aquifer aquifer, double x, double y, double z, float thickness, double yScale, CarvingMask mask, WorldCarver.CarveSkipChecker skipChecker) {
+    protected void createRoom(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, Aquifer aquifer, double x, double y, double z, float thickness, double yScale, CarvingMask mask, WorldCarver.CarveSkipChecker skipChecker) {
         double horizontalRadius = 1.5 + (Mth.sin(Mth.HALF_PI) * thickness);
         double verticalRadius = horizontalRadius * yScale;
-        this.carveEllipsoid(context, configuration, surfaceNoise, chunk, biomeGetter, aquifer, x + 1.0, y, z, horizontalRadius, verticalRadius, mask, skipChecker);
+        this.carveEllipsoid(context, configuration, chunk, biomeGetter, aquifer, x + 1.0, y, z, horizontalRadius, verticalRadius, mask, skipChecker);
     }
 
-    protected void createTunnel(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, long tunnelSeed, Aquifer aquifer, double x, double y, double z, double horizontalRadiusMultiplier, double verticalRadiusMultiplier, float thickness, float horizontalRotation, float verticalRotation, int step, int dist, double yScale, CarvingMask mask, WorldCarver.CarveSkipChecker skipChecker) {
+    protected void createTunnel(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, long tunnelSeed, Aquifer aquifer, double x, double y, double z, double horizontalRadiusMultiplier, double verticalRadiusMultiplier, float thickness, float horizontalRotation, float verticalRotation, int step, int dist, double yScale, CarvingMask mask, WorldCarver.CarveSkipChecker skipChecker) {
         RandomSource random = RandomSource.createThreadLocalInstance(tunnelSeed);
         int splitPoint = random.nextInt(dist / 2) + dist / 4;
         boolean steep = random.nextInt(6) == 0;
@@ -125,8 +124,8 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
             xRota += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 2.0F;
             yRota += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 4.0F;
             if (currentStep == splitPoint && thickness > 1.0F) {
-                this.createTunnel(context, configuration, surfaceNoise, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, random.nextFloat() * 0.5F + 0.5F, horizontalRotation - Mth.HALF_PI, verticalRotation / 3.0F, currentStep, dist, 1.0F, mask, skipChecker);
-                this.createTunnel(context, configuration, surfaceNoise, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, random.nextFloat() * 0.5F + 0.5F, horizontalRotation + Mth.HALF_PI, verticalRotation / 3.0F, currentStep, dist, 1.0F, mask, skipChecker);
+                this.createTunnel(context, configuration, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, random.nextFloat() * 0.5F + 0.5F, horizontalRotation - Mth.HALF_PI, verticalRotation / 3.0F, currentStep, dist, 1.0F, mask, skipChecker);
+                this.createTunnel(context, configuration, chunk, biomeGetter, random.nextLong(), aquifer, x, y, z, horizontalRadiusMultiplier, verticalRadiusMultiplier, random.nextFloat() * 0.5F + 0.5F, horizontalRotation + Mth.HALF_PI, verticalRotation / 3.0F, currentStep, dist, 1.0F, mask, skipChecker);
                 return;
             }
 
@@ -134,12 +133,13 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 if (!canReach(chunk.getPos(), x, z, currentStep, dist, thickness)) {
                     return;
                 }
-                this.carveEllipsoid(context, configuration, surfaceNoise, chunk, biomeGetter, aquifer, x, y, z, horizontalRadius * horizontalRadiusMultiplier, verticalRadius * verticalRadiusMultiplier, mask, skipChecker);
+                this.carveEllipsoid(context, configuration, chunk, biomeGetter, aquifer, x, y, z, horizontalRadius * horizontalRadiusMultiplier, verticalRadius * verticalRadiusMultiplier, mask, skipChecker);
             }
         }
     }
 
-    protected boolean carveEllipsoid(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, Aquifer aquifer, double x, double y, double z, double horizontalRadius, double verticalRadius, CarvingMask mask, CarveSkipChecker skipChecker) {
+    @Override
+    protected boolean carveEllipsoid(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, Aquifer aquifer, double x, double y, double z, double horizontalRadius, double verticalRadius, CarvingMask mask, CarveSkipChecker skipChecker) {
         ChunkPos chunkPos = chunk.getPos();
         double centerX = chunkPos.getMiddleBlockX();
         double centerZ = chunkPos.getMiddleBlockZ();
@@ -174,7 +174,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
                                 mask.set(xIndex, worldY, zIndex);
                                 blockPos.set(worldX, worldY, worldZ);
-                                carved |= this.carveBlock(context, configuration, surfaceNoise, chunk, biomeGetter, mask, blockPos, helperPos, aquifer, hasGrass);
+                                carved |= this.carveBlock(context, configuration, chunk, biomeGetter, mask, blockPos, helperPos, aquifer, hasGrass);
 
                                 for (Map.Entry<Integer, Collection<CarverRule>> carverRuleEntry : this.carverRules.asMap().entrySet()) {
                                     int yOffset = carverRuleEntry.getKey();
@@ -183,7 +183,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                                         int offsetWorldY = worldY + yOffset;
                                         double offsetYd = (offsetWorldY - 0.5 - y) / verticalRadius;
                                         if (skipChecker.shouldSkip(context, xd, offsetYd, zd, offsetWorldY) || (mask.get(xIndex, offsetWorldY, zIndex) && !isDebugEnabled(configuration))) {
-                                            carverRule.carve(context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass);
+                                            carverRule.carve(context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass);
                                         }
                                     }
                                 }
@@ -198,7 +198,8 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
         }
     }
 
-    protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
+    @Override
+    protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
         BlockState blockState = chunk.getBlockState(blockPos);
         if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration)) {
             return false;

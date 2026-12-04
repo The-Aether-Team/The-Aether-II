@@ -14,5 +14,5 @@ import java.util.function.Function;
 
 @FunctionalInterface
 public interface CarverRule {
-    void carve(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos blockPos, Aquifer aquifer, MutableBoolean hasGrass);
+    void carve(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos blockPos, Aquifer aquifer, MutableBoolean hasGrass);
 }
