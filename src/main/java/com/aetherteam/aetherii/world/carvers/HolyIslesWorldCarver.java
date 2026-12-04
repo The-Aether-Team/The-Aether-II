@@ -1,6 +1,9 @@
 package com.aetherteam.aetherii.world.carvers;
 
+import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
+import com.google.common.collect.Multimap;
+import com.google.common.collect.Multimaps;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.*;
 import net.minecraft.util.Mth;
@@ -17,11 +20,42 @@ import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 
+import java.util.*;
 import java.util.function.Function;
 
 public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfiguration> {
+    private final Multimap<Integer, CarverRule> carverRules;
+
     public HolyIslesWorldCarver(Codec<HolyIslesCarverConfiguration> configurationFactory) {
         super(configurationFactory);
+        this.carverRules = Multimaps.newMultimap(new LinkedHashMap<>(), LinkedHashSet::new);
+        this.carverRules.put(1, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+            if (chunk.getBlockState(offsetPos).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
+                chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState()); //todo noise
+            }
+        });
+        this.carverRules.put(-1, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+            if (chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
+                if (offsetPos.getY() > 95) {
+                    if ((chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, offsetPos.getX(), offsetPos.getZ()) == offsetPos.getY())) { //todo additional cave gen for grass and dirt
+                        double noiseValue = surfaceNoise.getValue(offsetPos.getX(), 0, offsetPos.getZ());
+                        if (noiseValue < -0.325) {
+                            chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
+                        } else {
+                            context.topMaterial(biomeGetter, chunk, offsetPos, false).ifPresent((topMaterial) -> {
+                                chunk.setBlockState(offsetPos, topMaterial);
+                                hasGrass.setTrue();
+                            });
+                        }
+                    }
+                }
+            }
+        });
+        this.carverRules.put(-2, (context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass) -> {
+            if (hasGrass.isTrue() && chunk.getBlockState(offsetPos).is(configuration.replaceable)) {
+                chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
+            }
+        });
     }
 
     @Override
@@ -142,12 +176,15 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                                 blockPos.set(worldX, worldY, worldZ);
                                 carved |= this.carveBlock(context, configuration, surfaceNoise, chunk, biomeGetter, mask, blockPos, helperPos, aquifer, hasGrass);
 
-                                BlockPos belowHelperPos = helperPos.below();
-                                int belowWorldY = worldY - 1;
-                                double belowYd = (belowWorldY - 0.5 - y) / verticalRadius;
-                                if (hasGrass.isTrue() && chunk.getBlockState(belowHelperPos).is(configuration.replaceable)) {
-                                    if (skipChecker.shouldSkip(context, xd, belowYd, zd, belowWorldY) || (mask.get(xIndex, belowWorldY, zIndex) && !isDebugEnabled(configuration))) {
-                                        chunk.setBlockState(belowHelperPos, AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
+                                for (Map.Entry<Integer, Collection<CarverRule>> carverRuleEntry : this.carverRules.asMap().entrySet()) {
+                                    int yOffset = carverRuleEntry.getKey();
+                                    for (CarverRule carverRule : carverRuleEntry.getValue()) {
+                                        BlockPos offsetPos = blockPos.offset(0, yOffset, 0);
+                                        int offsetWorldY = worldY + yOffset;
+                                        double offsetYd = (offsetWorldY - 0.5 - y) / verticalRadius;
+                                        if (skipChecker.shouldSkip(context, xd, offsetYd, zd, offsetWorldY) || (mask.get(xIndex, offsetWorldY, zIndex) && !isDebugEnabled(configuration))) {
+                                            carverRule.carve(context, configuration, surfaceNoise, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass);
+                                        }
                                     }
                                 }
                             }
@@ -155,7 +192,6 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                     }
                 }
             }
-
             return carved;
         } else {
             return false;
@@ -164,7 +200,6 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
     protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, NormalNoise surfaceNoise, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
         BlockState blockState = chunk.getBlockState(blockPos);
-
         if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration)) {
             return false;
         } else {
@@ -175,23 +210,6 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 chunk.setBlockState(blockPos, state);
                 if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
                     chunk.markPosForPostprocessing(blockPos);
-                }
-                helperPos.setWithOffset(blockPos, Direction.DOWN);
-                if (blockPos.getY() > 95) {
-                    if ((chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, helperPos.getX(), helperPos.getZ()) == helperPos.getY())) {
-                        double noiseValue = surfaceNoise.getValue(helperPos.getX(), 0, helperPos.getZ());
-                        if (noiseValue < -0.325) {
-                            chunk.setBlockState(helperPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
-                        } else {
-                            context.topMaterial(biomeGetter, chunk, helperPos, !state.getFluidState().isEmpty()).ifPresent((topMaterial) -> {
-                                chunk.setBlockState(helperPos, topMaterial);
-                                if (!topMaterial.getFluidState().isEmpty()) {
-                                    chunk.markPosForPostprocessing(helperPos);
-                                }
-                                hasGrass.setTrue();
-                            });
-                        }
-                    }
                 }
                 return true;
             }
