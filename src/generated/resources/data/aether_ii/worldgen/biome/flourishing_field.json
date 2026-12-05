@@ -12,7 +12,10 @@
     "minecraft:visual/sky_color": "#9cb4fd",
     "minecraft:visual/water_fog_color": "#55708a"
   },
-  "carvers": "aether_ii:holy_isles_cave",
+  "carvers": [
+    "aether_ii:holy_isles_cave",
+    "aether_ii:lake"
+  ],
   "creature_spawn_probability": 0.218,
   "downfall": 0.4,
   "effects": {
@@ -25,7 +28,6 @@
       "aether_ii:coarse_aether_dirt_floor",
       "aether_ii:coarse_aether_dirt_ceiling",
       "aether_ii:coarse_aether_dirt_overhang",
-      "aether_ii:noise_lake",
       "aether_ii:cloudbed"
     ],
     [
