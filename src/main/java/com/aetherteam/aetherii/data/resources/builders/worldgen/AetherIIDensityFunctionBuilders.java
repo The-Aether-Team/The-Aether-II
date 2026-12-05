@@ -31,9 +31,6 @@ public class AetherIIDensityFunctionBuilders {
     public static final ResourceKey<DensityFunction> CAVE_BIOMES_RARITY_MAPPER = createKey("holy_isles/cave_biomes_rarity_mapper");
     public static final ResourceKey<DensityFunction> AMPLIFICATION = createKey("holy_isles/amplification");
     public static final ResourceKey<DensityFunction> RIDGES = createKey("holy_isles/ridges");
-    public static final ResourceKey<DensityFunction> RIDGES_NOISE = createKey("holy_isles/ridges_noise");
-    public static final ResourceKey<DensityFunction> RIDGES_SWAMP = createKey("holy_isles/ridges_swamp");
-    public static final ResourceKey<DensityFunction> RIDGES_SWAMP_NOISE = createKey("holy_isles/ridges_swamp_noise");
     public static final ResourceKey<DensityFunction> BASE_3D_NOISE = createKey("holy_isles/base_3d_noise");
     public static final ResourceKey<DensityFunction> BASE_SUNKEN_3D_NOISE = createKey("holy_isles/base_sunken_3d_noise");
 
@@ -172,18 +169,6 @@ public class AetherIIDensityFunctionBuilders {
     public static DensityFunction buildElevationMapper(HolderGetter<DensityFunction> function) {
         return DensityFunctions.cacheOnce(DensityFunctions.rangeChoice(getFunction(function, EROSION), -1.5, MAGNETIC_START_VALUE,
                 DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, getFunction(function, ELEVATION), getFunction(function, ELEVATION_DENSE)), getFunction(function, ELEVATION_DENSE)));
-    }
-
-    public static DensityFunction buildRidgesSwamp(HolderGetter<DensityFunction> function) {
-        DensityFunctions.Spline.Coordinate y = new DensityFunctions.Spline.Coordinate(function.getOrThrow(RIDGES_SWAMP_NOISE));
-        return DensityFunctions.spline(ridgesSwamp(y));
-    }
-
-    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> ridgesSwamp(I y) {
-        return CubicSpline.builder(y)
-                .addPoint(0.3F, 0.4F)
-                .addPoint(0.8F, 0.0F)
-                .build();
     }
 
     // Terrain
@@ -635,19 +620,19 @@ public class AetherIIDensityFunctionBuilders {
     public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeYOffset(I elevation) {
         return CubicSpline.builder(elevation)
                 .addPoint(0.15F, 0)
-                .addPoint(0.151F, -8)
+                .addPoint(0.1525F, -8)
                 .addPoint(0.25F, -8)
-                .addPoint(0.251F, -16)
+                .addPoint(0.2525F, -16)
                 .addPoint(0.35F, -16)
-                .addPoint(0.351F, -32)
+                .addPoint(0.3525F, -32)
                 .addPoint(0.45F, -32)
-                .addPoint(0.451F, -48)
+                .addPoint(0.4525F, -48)
                 .addPoint(0.55F, -48)
-                .addPoint(0.551F, -64)
+                .addPoint(0.5525F, -64)
                 .addPoint(0.65F, -64)
-                .addPoint(0.651F, -80)
+                .addPoint(0.6525F, -80)
                 .addPoint(0.75F, -80)
-                .addPoint(0.751F, -96)
+                .addPoint(0.7525F, -96)
                 .build();
     }
 
@@ -659,23 +644,23 @@ public class AetherIIDensityFunctionBuilders {
     public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeYOffsetArctic(I elevation) {
         return CubicSpline.builder(elevation)
                 .addPoint(0.15F, 0)
-                .addPoint(0.151F, -8)
+                .addPoint(0.1525F, -8)
                 .addPoint(0.25F, -8)
-                .addPoint(0.251F, -16)
+                .addPoint(0.2525F, -16)
                 .addPoint(0.325F, -16)
-                .addPoint(0.3251F, -32)
+                .addPoint(0.32525F, -32)
                 .addPoint(0.4F, -32)
-                .addPoint(0.41F, -48)
+                .addPoint(0.425F, -48)
                 .addPoint(0.45F, -48)
-                .addPoint(0.451F, -64)
+                .addPoint(0.4525F, -64)
                 .addPoint(0.5F, -64)
-                .addPoint(0.51F, -80)
+                .addPoint(0.5025F, -80)
                 .addPoint(0.525F, -80)
-                .addPoint(0.5251F, -96)
+                .addPoint(0.52525F, -96)
                 .addPoint(0.55F, -96)
-                .addPoint(0.551F, -112)
+                .addPoint(0.5525F, -112)
                 .addPoint(0.575F, -112)
-                .addPoint(0.5751F, -128)
+                .addPoint(0.57525F, -128)
                 .build();
     }
 
