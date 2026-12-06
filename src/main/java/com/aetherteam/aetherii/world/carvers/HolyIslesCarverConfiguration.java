@@ -16,24 +16,30 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
 public class HolyIslesCarverConfiguration extends CaveCarverConfiguration {
     public static final Codec<HolyIslesCarverConfiguration> CODEC = RecordCodecBuilder.create((i) -> i.group(
             CaveCarverConfiguration.CODEC.fieldOf("carver").forGetter((c) -> c),
-            ResourceKey.codec(Registries.NOISE).fieldOf("dirt_floor_noise").forGetter((c) -> c.dirtFloorNoise),
+            Codec.INT.fieldOf("undercloud_limit").forGetter((c) -> c.undercloudLimit),
+            ResourceKey.codec(Registries.NOISE).fieldOf("surface_dirt_floor_noise").forGetter((c) -> c.surfaceDirtFloorNoise),
+            ResourceKey.codec(Registries.NOISE).fieldOf("underground_dirt_floor_noise").forGetter((c) -> c.surfaceDirtFloorNoise),
             ResourceKey.codec(Registries.NOISE).fieldOf("dirt_ceiling_noise").forGetter((c) -> c.dirtCeilingNoise)
     ).apply(i, HolyIslesCarverConfiguration::new));
 
-    public final ResourceKey<NormalNoise.NoiseParameters> dirtFloorNoise;
+    public final int undercloudLimit;
+    public final ResourceKey<NormalNoise.NoiseParameters> surfaceDirtFloorNoise;
+    public final ResourceKey<NormalNoise.NoiseParameters> undergroundDirtFloorNoise;
     public final ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise;
 
-    public HolyIslesCarverConfiguration(float probability, HeightProvider y, FloatProvider yScale, VerticalAnchor lavaLevel, CarverDebugSettings debugSettings, HolderSet<Block> replaceable, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider floorLevel, ResourceKey<NormalNoise.NoiseParameters> dirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise) {
+    public HolyIslesCarverConfiguration(float probability, HeightProvider y, FloatProvider yScale, VerticalAnchor lavaLevel, CarverDebugSettings debugSettings, HolderSet<Block> replaceable, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider floorLevel, int undercloudLimit, ResourceKey<NormalNoise.NoiseParameters> surfaceDirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> undergroundDirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise) {
         super(probability, y, yScale, lavaLevel, debugSettings, replaceable, horizontalRadiusMultiplier, verticalRadiusMultiplier, floorLevel);
-        this.dirtFloorNoise = dirtFloorNoise;
+        this.undercloudLimit = undercloudLimit;
+        this.surfaceDirtFloorNoise = surfaceDirtFloorNoise;
+        this.undergroundDirtFloorNoise = undergroundDirtFloorNoise;
         this.dirtCeilingNoise = dirtCeilingNoise;
     }
 
-    public HolyIslesCarverConfiguration(float probability, HeightProvider y, FloatProvider yScale, VerticalAnchor lavaLevel, HolderSet<Block> replaceable, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider floorLevel, ResourceKey<NormalNoise.NoiseParameters> dirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise) {
-        this(probability, y, yScale, lavaLevel, CarverDebugSettings.DEFAULT, replaceable, horizontalRadiusMultiplier, verticalRadiusMultiplier, floorLevel, dirtFloorNoise, dirtCeilingNoise);
+    public HolyIslesCarverConfiguration(float probability, HeightProvider y, FloatProvider yScale, VerticalAnchor lavaLevel, HolderSet<Block> replaceable, FloatProvider horizontalRadiusMultiplier, FloatProvider verticalRadiusMultiplier, FloatProvider floorLevel, int undercloudLimit, ResourceKey<NormalNoise.NoiseParameters> surfaceDirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise, ResourceKey<NormalNoise.NoiseParameters> undergroundDirtFloorNoise) {
+        this(probability, y, yScale, lavaLevel, CarverDebugSettings.DEFAULT, replaceable, horizontalRadiusMultiplier, verticalRadiusMultiplier, floorLevel, undercloudLimit, surfaceDirtFloorNoise, undergroundDirtFloorNoise, dirtCeilingNoise);
     }
 
-    public HolyIslesCarverConfiguration(CaveCarverConfiguration carver, ResourceKey<NormalNoise.NoiseParameters> dirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise) {
-        this(carver.probability, carver.y, carver.yScale, carver.lavaLevel, carver.debugSettings, carver.replaceable, carver.horizontalRadiusMultiplier, carver.verticalRadiusMultiplier, carver.floorLevel, dirtFloorNoise, dirtCeilingNoise);
+    public HolyIslesCarverConfiguration(CaveCarverConfiguration carver, int undercloudLimit, ResourceKey<NormalNoise.NoiseParameters> surfaceDirtFloorNoise, ResourceKey<NormalNoise.NoiseParameters> dirtCeilingNoise, ResourceKey<NormalNoise.NoiseParameters> undergroundDirtFloorNoise) {
+        this(carver.probability, carver.y, carver.yScale, carver.lavaLevel, carver.debugSettings, carver.replaceable, carver.horizontalRadiusMultiplier, carver.verticalRadiusMultiplier, carver.floorLevel, undercloudLimit, surfaceDirtFloorNoise, undergroundDirtFloorNoise, dirtCeilingNoise);
     }
 }

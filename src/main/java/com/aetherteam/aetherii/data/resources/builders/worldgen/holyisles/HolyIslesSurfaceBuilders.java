@@ -6,8 +6,10 @@ import com.aetherteam.aetherii.data.resources.registries.AetherIINoises;
 import com.aetherteam.aetherii.data.resources.registries.holyisles.HolyIslesBiomes;
 import com.aetherteam.aetherii.world.density.DensityTest;
 import com.aetherteam.aetherii.world.surfacerule.DensityFunctionRule;
+import com.aetherteam.aetherii.world.surfacerule.RandomDepthConditionSource;
 import com.aetherteam.aetherii.world.surfacerule.UnderHeightmapConditionSource;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -98,11 +100,16 @@ public class HolyIslesSurfaceBuilders {
                         SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("aether_dirt", VerticalAnchor.belowTop(272), VerticalAnchor.belowTop(272))),
                                 SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, AETHER_DIRT))),
 
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.SURFACE_CEILING_DIRT, -2.0, -0.75),
+                        SurfaceRules.ifTrue(new UnderHeightmapConditionSource(Heightmap.Types.OCEAN_FLOOR_WG),
+                                SurfaceRules.ifTrue(new RandomDepthConditionSource(Identifier.parse("surface_aether_coarse_dirt"), 0, false, 2, 3, CaveSurface.CEILING),
+                                        SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.steep()), COARSE_AETHER_DIRT)
+                                )
+                        )
+                ),
+
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.HESTVEIL_CAVERNS), ICHORITE.apply(function)),
 
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
                 SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
 
                 SurfaceRules.ifTrue(SurfaceRules.verticalGradient("undershale", VerticalAnchor.absolute(89), VerticalAnchor.absolute(101)), UNDERSHALE),
@@ -129,13 +136,7 @@ public class HolyIslesSurfaceBuilders {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.BATTLEGROUND_WASTES), IRRADIATED_HOLYSTONE.apply(function)),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.IRRADIATED_UNDERCLOUD), IRRADIATED_HOLYSTONE.apply(function)),
 
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA), AIR),
-
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.CEILING_DIRT, 1.0D, 3.0D), //todo see if possibly to apply upwards depth
-                        SurfaceRules.ifTrue(new UnderHeightmapConditionSource(Heightmap.Types.OCEAN_FLOOR_WG),
-                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, 2, CaveSurface.CEILING), COARSE_AETHER_DIRT) //todo this stone depth check doesnt work for upwards depth
-                        )
-                )
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA), AIR)
         );
     }
 }

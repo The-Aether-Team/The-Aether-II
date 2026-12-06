@@ -21,10 +21,6 @@
   "features": [
     [
       "aether_ii:coast_quicksoil_default",
-      "aether_ii:grass_and_dirt_floor",
-      "aether_ii:coarse_aether_dirt_floor",
-      "aether_ii:coarse_aether_dirt_ceiling",
-      "aether_ii:coarse_aether_dirt_overhang",
       "aether_ii:noise_lake",
       "aether_ii:cloudbed"
     ],
