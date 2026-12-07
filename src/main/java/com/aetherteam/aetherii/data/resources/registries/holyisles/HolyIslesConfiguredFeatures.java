@@ -232,14 +232,10 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> POINTED_ICHORITE = createKey("pointed_ichorite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GRASS_BLOCKS = createKey("grass_blocks");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ENCHANTED_GRASS_BLOCKS = createKey("enchanted_grass_blocks");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GRASS_AND_DIRT_FLOOR = createKey("grass_and_dirt_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ENCHANTED_GRASS_AND_DIRT_FLOOR = createKey("enchanted_grass_and_dirt_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_FLOOR = createKey("coarse_aether_dirt_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_CEILING = createKey("coarse_aether_dirt_ceiling");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_FROSTED_CEILING = createKey("coarse_aether_dirt_frosted_ceiling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_CEILING = createKey("ice_ceiling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_CARPET = createKey("bryalinn_moss_carpet");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_COVER = createKey("bryalinn_moss_cover");
@@ -1687,52 +1683,6 @@ public class HolyIslesConfiguredFeatures {
         register(context, ENCHANTED_GRASS_BLOCKS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK.get().defaultBlockState())));
         register(
                 context,
-                GRASS_AND_DIRT_FLOOR,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_BLOCKS),
-                                        CountPlacement.of(20),
-                                        RandomOffsetPlacement.ofTriangle(4, 4),
-                                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE), BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)))
-                                ), 0.25F)),
-                                placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH))),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        3,
-                        0.65F,
-                        UniformInt.of(2, 5),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                ENCHANTED_GRASS_AND_DIRT_FLOOR,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENCHANTED_GRASS_BLOCKS),
-                                        CountPlacement.of(20),
-                                        RandomOffsetPlacement.ofTriangle(4, 4),
-                                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE), BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)))
-                                ), 0.25F)),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(IRRADIATED_GRASS)))),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        3,
-                        0.9F,
-                        UniformInt.of(2, 5),
-                        0.75F
-                )
-        );
-        register(
-                context,
                 QUICKSOIL_FLOOR,
                 Feature.VEGETATION_PATCH,
                 new VegetationPatchConfiguration(
@@ -1814,48 +1764,6 @@ public class HolyIslesConfiguredFeatures {
                         0.1F,
                         3,
                         0.035F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                COARSE_AETHER_DIRT_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKY_ROOTS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.125F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                COARSE_AETHER_DIRT_FROSTED_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FROSTED_SKY_ROOTS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.125F,
                         UniformInt.of(1, 4),
                         0.75F
                 )

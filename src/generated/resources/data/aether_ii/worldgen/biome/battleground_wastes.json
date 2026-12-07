@@ -60,6 +60,7 @@
       "aether_ii:unstable_undershale"
     ],
     [
+      "aether_ii:sky_roots",
       "aether_ii:pointed_holystone",
       "aether_ii:undercloud_ambrelinn_moss_growth",
       "aether_ii:ambrelinn_moss_cover_patch"
@@ -75,6 +76,7 @@
       "aether_ii:valkyrie_sprout_patch_sparse",
       "aether_ii:aether_bush_patch_dense",
       "aether_ii:blueberry_bush_patch_sparse",
+      "aether_ii:irradiated_grass_patch",
       "aether_ii:brettl_patch_irradiated",
       "aether_ii:battleground_wastes_trees"
     ],

@@ -132,15 +132,12 @@ public class HolyIslesPlacedFeatures {
 
 
     // Underground
-    public static final ResourceKey<PlacedFeature> GRASS_AND_DIRT_FLOOR = createKey("grass_and_dirt_floor");
-    public static final ResourceKey<PlacedFeature> ENCHANTED_GRASS_AND_DIRT_FLOOR = createKey("enchanted_grass_and_dirt_floor");
     public static final ResourceKey<PlacedFeature> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<PlacedFeature> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<PlacedFeature> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
     public static final ResourceKey<PlacedFeature> COARSE_AETHER_DIRT_FLOOR = createKey("coarse_aether_dirt_floor");
-    public static final ResourceKey<PlacedFeature> COARSE_AETHER_DIRT_CEILING = createKey("coarse_aether_dirt_ceiling");
-    public static final ResourceKey<PlacedFeature> COARSE_AETHER_DIRT_FROSTED_CEILING = createKey("coarse_aether_dirt_frosted_ceiling");
-    public static final ResourceKey<PlacedFeature> COARSE_AETHER_DIRT_OVERHANG = createKey("coarse_aether_dirt_overhang");
+    public static final ResourceKey<PlacedFeature> SKY_ROOTS = createKey("sky_roots");
+    public static final ResourceKey<PlacedFeature> FROSTED_SKY_ROOTS = createKey("frosted_sky_roots");
     public static final ResourceKey<PlacedFeature> ICE_OVERHANG = createKey("ice_overhang");
     public static final ResourceKey<PlacedFeature> POINTED_HOLYSTONE = createKey("pointed_holystone");
     public static final ResourceKey<PlacedFeature> POINTED_ICHORITE = createKey("pointed_ichorite");
@@ -864,24 +861,6 @@ public class HolyIslesPlacedFeatures {
     public static void bootstrapUnderground(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
-        register(context, GRASS_AND_DIRT_FLOOR, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.GRASS_AND_DIRT_FLOOR),
-                CountPlacement.of(65),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 220)),
-                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, -32, 2),
-                BiomeFilter.biome()
-        );
-        register(context, ENCHANTED_GRASS_AND_DIRT_FLOOR, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ENCHANTED_GRASS_AND_DIRT_FLOOR),
-                CountPlacement.of(80),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(80), VerticalAnchor.top(), 250)),
-                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, -32, 2),
-                BiomeFilter.biome()
-        );
         register(context, QUICKSOIL_FLOOR, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.QUICKSOIL_FLOOR),
                 RarityFilter.onAverageOnceEvery(30),
                 HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
@@ -914,31 +893,26 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 BiomeFilter.biome()
         );
-        register(context, COARSE_AETHER_DIRT_CEILING, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_CEILING),
-                CountPlacement.of(90),
+        register(context, SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SKY_ROOTS),
+                CountPlacement.of(UniformInt.of(112, 148)),
                 InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 208)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                CountPlacement.of(UniformInt.of(4, 8)),
+                RandomOffsetPlacement.ofTriangle(6, 12),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.DOWN, BlockPredicate.solid(), 12)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
-        register(context, COARSE_AETHER_DIRT_FROSTED_CEILING, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_FROSTED_CEILING),
-                CountPlacement.of(90),
+        register(context, FROSTED_SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FROSTED_SKY_ROOTS),
+                CountPlacement.of(UniformInt.of(112, 148)),
                 InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 208)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                CountPlacement.of(UniformInt.of(4, 8)),
+                RandomOffsetPlacement.ofTriangle(6, 12),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.DOWN, BlockPredicate.solid(), 12)),
-                BiomeFilter.biome()
-        );
-        register(context, COARSE_AETHER_DIRT_OVERHANG, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_CEILING),
-                NoiseBasedCountPlacement.of(50, 10, 0.0),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 208)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                BlockPredicateFilter.forPredicate(new ScanPredicate(Direction.DOWN, BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
         register(context, ICE_OVERHANG, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICE_CEILING),
