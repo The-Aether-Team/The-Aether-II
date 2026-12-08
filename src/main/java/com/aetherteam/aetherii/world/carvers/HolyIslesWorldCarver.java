@@ -65,7 +65,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                         if (noiseValue < -0.325) {
                             chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
                         } else {
-                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
+                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState()); //todo need to support enchanted grass in the irradiated biome; find top level surface ruel block?
                             hasGrass.setTrue();
                         }
                     } else {

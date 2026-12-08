@@ -57,6 +57,8 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MEDIUM_GRASS_PATCH = createKey("medium_grass_patch");
     public static final ResourceKey<PlacedFeature> LARGE_GRASS_PATCH = createKey("large_grass_patch");
     public static final ResourceKey<PlacedFeature> IRRADIATED_GRASS_PATCH = createKey("irradiated_grass_patch");
+    public static final ResourceKey<PlacedFeature> UNDERGROUND_GRASS_PATCH = createKey("underground_grass_patch");
+    public static final ResourceKey<PlacedFeature> UNDERGROUND_IRRADIATED_GRASS_PATCH = createKey("underground_irradiated_grass_patch");
     public static final ResourceKey<PlacedFeature> VEGETATION_GRASS_PATCH = createKey("vegetation_grass_patch");
     public static final ResourceKey<PlacedFeature> VALKYRIE_SPROUT_PATCH_DEFAULT = createKey("valkyrie_sprout_patch_default");
     public static final ResourceKey<PlacedFeature> VALKYRIE_SPROUT_PATCH_SPARSE = createKey("valkyrie_sprout_patch_sparse");
@@ -451,6 +453,30 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(64),
                 RandomOffsetPlacement.ofTriangle(8, 4),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.ONLY_IN_AIR_PREDICATE))
+        );
+        register(context, UNDERGROUND_GRASS_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.LARGE_GRASS),
+                CountPlacement.of(UniformInt.of(160, 192)),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                CountPlacement.of(UniformInt.of(8, 16)),
+                RandomOffsetPlacement.ofTriangle(6, 0),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.alwaysTrue(), 8),
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                BiomeFilter.biome()
+        );
+        register(context, UNDERGROUND_IRRADIATED_GRASS_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.IRRADIATED_GRASS),
+                CountPlacement.of(UniformInt.of(160, 192)),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                CountPlacement.of(UniformInt.of(8, 16)),
+                RandomOffsetPlacement.ofTriangle(6, 0),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.alwaysTrue(), 8),
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                BiomeFilter.biome()
         );
         register(context, VEGETATION_GRASS_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MEDIUM_GRASS),
