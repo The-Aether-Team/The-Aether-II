@@ -75,7 +75,6 @@ public class HolyIslesConfiguredFeatures {
     // Surface
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_TWIGS = createKey("skyroot_twigs");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLYSTONE_ROCKS = createKey("holystone_rocks");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERWATER_HOLYSTONE_ROCKS = createKey("underwater_holystone_rocks");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MOSSY_HOLYSTONE_BOULDER = createKey("mossy_holystone_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERWATER_MOSSY_HOLYSTONE_BOULDER = createKey("underwater_mossy_holystone_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICESTONE_BOULDER = createKey("icestone_boulder");
@@ -391,16 +390,8 @@ public class HolyIslesConfiguredFeatures {
             }
         }
 
-        WeightedList.Builder<BlockState> underwaterRocks = new WeightedList.Builder<>();
-        for (Direction facing : RockBlock.FACING.getPossibleValues()) {
-            for (int amount : RockBlock.AMOUNT.getPossibleValues()) {
-                underwaterRocks.add(AetherIIBlocks.HOLYSTONE_ROCK.get().defaultBlockState().setValue(RockBlock.FACING, facing).setValue(RockBlock.AMOUNT, amount).setValue(RockBlock.WATERLOGGED, true), amount);
-            }
-        }
-
         register(context, SKYROOT_TWIGS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(twigs))));
-        register(context, HOLYSTONE_ROCKS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(rocks))));
-        register(context, UNDERWATER_HOLYSTONE_ROCKS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(underwaterRocks))));
+        register(context, HOLYSTONE_ROCKS, AetherIIFeatures.AETHER_BLOCK.get(), (new SimpleBlockConfiguration(new WeightedStateProvider(rocks))));
         register(context, MOSSY_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 new WeightedStateProvider(WeightedList.<BlockState>builder()
                         .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 4)
@@ -419,7 +410,7 @@ public class HolyIslesConfiguredFeatures {
                 UniformFloat.of(0.0F, 1.25F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                         List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_COVER), CountPlacement.of(ConstantInt.of(15)), RandomOffsetPlacement.ofTriangle(2, 1)), 0.35F)),
-                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_UNDERWATER)
+                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS)
                 ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
         register(context, ICESTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
@@ -437,7 +428,7 @@ public class HolyIslesConfiguredFeatures {
                 UniformFloat.of(0.0F, 1.25F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                         List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHAYELINN_MOSS_COVER), CountPlacement.of(ConstantInt.of(15)), RandomOffsetPlacement.ofTriangle(2, 1)), 0.35F)),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(UNDERWATER_HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 4)))
+                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 4)))
                 ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
         register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), 1.5F, 2, true));

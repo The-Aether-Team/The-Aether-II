@@ -29,7 +29,7 @@
       "feature": {
         "type": "minecraft:random_selector",
         "config": {
-          "default": "aether_ii:holystone_rocks_underwater",
+          "default": "aether_ii:holystone_rocks",
           "features": [
             {
               "chance": 0.35,
