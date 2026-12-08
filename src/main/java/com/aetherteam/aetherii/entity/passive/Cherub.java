@@ -38,7 +38,10 @@ import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.variant.SpawnContext;
 import net.minecraft.world.entity.variant.VariantUtils;
-import net.minecraft.world.level.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -99,7 +102,7 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
     }
 
     public static boolean checkCherubSpawnRules(EntityType<? extends Cherub> animal, LevelAccessor level, EntitySpawnReason spawnReason, BlockPos pos, RandomSource random) {
-        return level.getBrightness(LightLayer.SKY, pos) >= 12 && level.getRawBrightness(pos, 0) > 8 && level.getBlockState(pos.below()).is(AetherIITags.Blocks.AETHER_ANIMALS_SPAWNABLE_ON);
+        return level.getRawBrightness(pos, 0) > 8 && level.getBlockState(pos.below()).is(AetherIITags.Blocks.AETHER_ANIMALS_SPAWNABLE_ON);
     }
 
     @Override
@@ -107,11 +110,13 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
         BlockState belowState = level.getBlockState(pos.below());
         boolean canSitOn = belowState.getBlock() instanceof LeavesBlock || belowState.is(BlockTags.LOGS);
 
+        float f = level.getPathfindingCostFromLightLevels(pos);
+
         if (canSitOn) {
-            return 10.0F;
+            return 10.0F + f;
         }
 
-        return level.getBlockState(pos).isAir() ? 10.0F : 0.0F;
+        return level.getBlockState(pos).isAir() ? 10.0F + f : f;
     }
 
     @Override
