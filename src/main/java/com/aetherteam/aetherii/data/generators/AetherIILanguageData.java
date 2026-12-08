@@ -501,9 +501,12 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.AMBROSIUM_TORCH, "Ambrosium Torch");
         this.addBlock(AetherIIBlocks.SKYROOT_CRAFTING_TABLE, "Skyroot Crafting Table");
         this.addBlock(AetherIIBlocks.HOLYSTONE_FURNACE, "Holystone Furnace");
+        this.addBlock(AetherIIBlocks.HOLYSTONE_SMOKER, "Holystone Smoker");
+        this.addBlock(AetherIIBlocks.AMBER_HOURGLASS, "Amber Hourglass");
         this.addBlock(AetherIIBlocks.ALTAR, "Altar");
         this.addBlock(AetherIIBlocks.ARTISANS_BENCH, "Artisan's Bench");
         this.addBlock(AetherIIBlocks.ARKENIUM_FORGE, "Arkenium Forge");
+        this.addBlock(AetherIIBlocks.AMBROSIUM_CAMPFIRE, "Ambrosium Campfire");
         this.addBlock(AetherIIBlocks.SKYROOT_CHEST, "Skyroot Chest");
         this.addBlock(AetherIIBlocks.SKYROOT_LADDER, "Skyroot Ladder");
         this.addBlock(AetherIIBlocks.SKYROOT_BED, "Skyroot Bed");
@@ -1038,8 +1041,11 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         // Effects
         // Beneficial
         this.addEffect(AetherIIEffects.SATURATION_BOOST, "Saturation Boost");
+        this.addEffect(AetherIIEffects.NATURAL_CAMOUFLAGE, "Natural Camouflage");
+        this.addEffect(AetherIIEffects.HEALING_OVERFLOW, "Healing Overflow");
 
         // Harmful
+        this.addEffect(AetherIIEffects.VULNERABILITY, "Vulnerability");
         this.addEffect(AetherIIEffects.WOUND, "Wound");
         this.addEffect(AetherIIEffects.STUN, "Stun");
         this.addEffect(AetherIIEffects.FRACTURE, "Fracture");
@@ -1052,6 +1058,9 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addEffect(AetherIIEffects.FROSTBITE, "Frostbite");
         this.addEffect(AetherIIEffects.FUNGAL_ROT, "Fungal Rot");
         this.addEffect(AetherIIEffects.CRYSTALLIZED, "Crystallized");
+        this.addEffect(AetherIIEffects.ELECTRIC_SHOCK, "Electric Shock");
+        this.addEffect(AetherIIEffects.CARRION_TRAP, "Carrion Trap");
+        this.addEffect(AetherIIEffects.GRAVITATIONAL_PULL, "Gravitational Pull");
 
 
         // Creative Tabs
@@ -1068,6 +1077,8 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
 
         // Containers
         this.addContainerType(AetherIIMenuTypes.HOLYSTONE_FURNACE, "Holystone Furnace");
+        this.addContainerType(AetherIIMenuTypes.HOLYSTONE_SMOKER, "Holystone Smoker");
+        this.addContainerType(AetherIIMenuTypes.AMBER_HOURGLASS, "Amber Hourglass");
         this.addContainerType(AetherIIMenuTypes.ARTISANS_BENCH, "Artisan's Bench");
         this.addContainerType(AetherIIMenuTypes.ALTAR, "Altar");
         this.addContainerType(AetherIIMenuTypes.ARKENIUM_FORGE, "Arkenium Forge");
@@ -1076,6 +1087,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         // GUIs
         this.addGuiText("arkenium_forge.forge_button.tooltip", "Forge Item");
         this.addGuiText("recipebook.toggleRecipes.enchantable", "Showing Enchantable");
+        this.addGuiText("recipebook.toggleRecipes.restorable", "Showing Restorable");
         this.addGuiText("deathScreen.outpost_respawn", "Respawn at Outpost");
         this.addGuiText("guidebook.button.open", "Guidebook");
         this.addGuiText("guidebook.button.close", "Inventory");

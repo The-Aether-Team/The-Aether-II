@@ -1,6 +1,7 @@
 package com.aetherteam.aetherii.client;
 
 import com.aetherteam.aetherii.AetherII;
+import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.AetherIIFluids;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.client.event.listeners.*;
@@ -62,6 +63,7 @@ public class AetherIIClient {
 
             ItemBlockRenderTypes.setRenderLayer(AetherIIFluids.FLOWING_ACID.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(AetherIIFluids.ACID.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(AetherIIBlocks.AMBROSIUM_CAMPFIRE.get(), RenderType.cutout());
         });
 
         AetherIIRenderers.registerAccessoryRenderers();

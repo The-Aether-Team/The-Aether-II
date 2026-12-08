@@ -95,6 +95,7 @@ public class AetherIIParticleFactories {
             return rainParticle;
         });
         event.registerSpriteSet(AetherIIParticleTypes.IRRADIATION.get(), IrradiationParticle.Factory::new);
+        event.registerSpriteSet(AetherIIParticleTypes.GRAVITY_DUST.get(), GravityDustParticle.Provider::new);
 
         event.registerSpriteSet(AetherIIParticleTypes.SLASH_ATTACK.get(), DamageTypeParticle.Provider::new);
         event.registerSpriteSet(AetherIIParticleTypes.IMPACT_ATTACK.get(), DamageTypeParticle.Provider::new);

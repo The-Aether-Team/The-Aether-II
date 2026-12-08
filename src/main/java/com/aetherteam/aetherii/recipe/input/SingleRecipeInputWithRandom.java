@@ -5,14 +5,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
 public record SingleRecipeInputWithRandom(ItemStack item, RandomSource randomSource) implements RecipeInput {
-    public ItemStack getItem(int p_345528_) {
-        if (p_345528_ != 0) {
-            throw new IllegalArgumentException("No item for index " + p_345528_);
+    @Override
+    public ItemStack getItem(int index) {
+        if (index != 0) {
+            throw new IllegalArgumentException("No item for index " + index);
         } else {
             return this.item;
         }
     }
 
+    @Override
     public int size() {
         return 1;
     }

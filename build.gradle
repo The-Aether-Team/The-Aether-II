@@ -4,9 +4,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.neoforged.moddev' version "${moddevgradle_version}"
-    id 'io.github.0ffz.github-packages' version '[1,2)'
-    id 'com.matthewprenger.cursegradle' version '[1.4,1.5)'
-    id 'com.modrinth.minotaur' version '[2,3)'
+    id 'me.modmuss50.mod-publish-plugin' version "2.0.0-beta.1"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -47,9 +45,9 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
 
-        data {
-            data()
-            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('src/generated/resources/').getAbsolutePath(), '--existing-mod', 'nitrogen_internals', '--existing-mod', 'cumulus_menus'
+        clientData {
+            clientData()
+            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('src/generated/resources/').getAbsolutePath()
         }
     }
 
@@ -62,10 +60,7 @@ neoForge {
 
 sourceSets.main.resources {
     srcDir 'src/generated/resources'
-}
-
-processResources {
-    exclude '.cache/'
+    exclude("src/generated/**/.cache") // datagen cache files
 }
 
 configurations {
@@ -76,10 +71,6 @@ dependencies {
     implementation "com.aetherteam.nitrogen:nitrogen_internals:${project.nitrogen_version}"
     implementation "com.aetherteam.cumulus:cumulus_menus:${project.cumulus_version}"
     implementation "io.wispforest:accessories-neoforge:${project.accessories_version}+${project.minecraft_version}"
-
-//    compileOnly "mezz.jei:jei-${project.mc_version}-common-api:${project.jei_version}"
-//    compileOnly "mezz.jei:jei-${project.mc_version}-neoforge-api:${project.jei_version}"
-//    runtimeOnly(fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}"))
 
     jarJar("com.aetherteam.nitrogen:nitrogen_internals:${project.nitrogen_version}") {
         version {
@@ -101,10 +92,6 @@ dependencies {
             prefer "${project.accessories_version}+${project.minecraft_version}"
         }
     }
-
-    runtimeOnly "io.github.flemmli97:debugutils:1.21-${project.debugutils_version}-neoforge"
-
-    //compileOnly fileTree(dir: 'libs', include: '*.jar')
 }
 
 repositories {
@@ -117,9 +104,11 @@ repositories {
     maven { url = "https://maven.wispforest.io/releases" }
     maven { url = "https://maven.shedaniel.me/" }
     maven { url = "https://maven.fabricmc.net" }
+    maven { url = "https://maven.caffeinemc.net/releases" }
     maven { url = "https://maven.su5ed.dev/releases" }
-    maven githubPackage.invoke("The-Aether-Team/Nitrogen")
-    maven githubPackage.invoke("The-Aether-Team/Cumulus")
+    maven { url = "https://packages.aether-mod.net/Nitrogen" }
+    maven { url = "https://packages.aether-mod.net/Cumulus" }
+    maven { url = "https://api.modrinth.com/maven" }
     mavenLocal()
 }
 
@@ -129,8 +118,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_version            : mod_version,
             mod_license            : mod_license,
-            mod_url                : mod_url,
             mod_update             : mod_update,
+            mod_url                : mod_url,
             mod_tracker            : mod_tracker,
             mod_credits            : mod_credits,
             mod_authors            : mod_authors,
@@ -150,7 +139,7 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    options.encoding = 'UTF-8'
     options.compilerArgs << "-Xmaxerrs" << "9000"
 }
 
@@ -166,10 +155,9 @@ compileJava {
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            artifactId project.archivesBaseName
-            artifact project.tasks.jar
-            artifact project.sourceJar
+        register('mavenJava', MavenPublication) {
+            artifactId mod_id
+            from components.java
         }
     }
     repositories {
@@ -184,45 +172,29 @@ publishing {
     }
 }
 
-curseforge {
-    project {
-        apiKey = System.getenv("CURSEFORGE_TOKEN")
-        id = "${curseforge_id}"
-        releaseType = "${version_type}"
-        changelog = file("$rootDir/docs/CHANGELOG.md")
-        changelogType = "markdown"
-        addGameVersion("${minecraft_version}")
-        addGameVersion("NeoForge")
-        mainArtifact(tasks.jarJar) {
-            displayName = "${mod_name} - ${version}"
-            relations {
-                requiredDependency "owo"
-                embeddedLibrary "accessories"
-                embeddedLibrary "cumulus"
-            }
-        }
-    }
-    options {
-        debug = true
-    }
-}
+publishMods {
+    file = jar.archiveFile
+    version = "${project.version}"
+    displayName = "${project.mod_name} - ${project.version}"
+    type = BETA
+    changelog = file("$rootDir/docs/CHANGELOG.md").text
+    modLoaders.add("neoforge")
 
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    projectId = "${modrinth_id}"
-    versionNumber = "${version}"
-    versionType = "${version_type}"
-    versionName = "${mod_name} - ${version}"
-    changelog = new File("$rootDir/docs/CHANGELOG.md").text
-    uploadFile = tasks.jarJar
-    gameVersions = ["${minecraft_version}"]
-    loaders = ["neoforge"]
-    dependencies {
-        required.project "owo"
-        embedded.version "accessories", "${project.accessories_version}+${project.minecraft_version}"
-        embedded.version "cumulus", "${project.cumulus_version}"
+    curseforge {
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+        projectId = "${project.curseforge_id}"
+        minecraftVersions.add("${project.minecraft_version}")
+        embeds("cumulus")
+        javaVersions.add(JavaVersion.VERSION_21)
+        clientRequired = true
+        serverRequired = true
     }
-    debugMode = true
+    modrinth {
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        projectId = "${project.modrinth_id}"
+        minecraftVersions.add("${project.minecraft_version}")
+        embeds("cumulus")
+    }
 }
 
 idea {

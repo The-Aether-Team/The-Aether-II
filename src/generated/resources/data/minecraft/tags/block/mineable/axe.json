@@ -91,6 +91,8 @@
     "aether_ii:wisproot_sign",
     "aether_ii:wisproot_wall_sign",
     "aether_ii:wisproot_hanging_sign",
-    "aether_ii:wisproot_wall_hanging_sign"
+    "aether_ii:wisproot_wall_hanging_sign",
+    "aether_ii:ambrosium_campfire",
+    "aether_ii:amber_hourglass"
   ]
 }

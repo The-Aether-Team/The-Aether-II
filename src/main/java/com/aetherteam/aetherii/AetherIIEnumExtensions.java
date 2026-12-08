@@ -62,6 +62,27 @@ public class AetherIIEnumExtensions {
         });
     }
 
+    public static Object hourglassSearchIcon(int idx, Class<?> type) {
+        return type.cast(switch (idx) {
+            case 0 -> (Supplier<List<ItemStack>>) () -> List.of(new ItemStack(Items.COMPASS));
+            default -> throw new IllegalArgumentException("Unexpected parameter index: " + idx);
+        });
+    }
+
+    public static Object hourglassRestorationIcon(int idx, Class<?> type) {
+        return type.cast(switch (idx) {
+            case 0 -> (Supplier<List<ItemStack>>) () -> List.of(new ItemStack(AetherIIItems.ZANITE_GEMSTONE.get()));
+            default -> throw new IllegalArgumentException("Unexpected parameter index: " + idx);
+        });
+    }
+
+    public static Object hourglassUncraftingIcon(int idx, Class<?> type) {
+        return type.cast(switch (idx) {
+            case 0 -> (Supplier<List<ItemStack>>) () -> List.of(new ItemStack(AetherIIItems.SKYROOT_PICKAXE.get()));
+            default -> throw new IllegalArgumentException("Unexpected parameter index: " + idx);
+        });
+    }
+
     private static String prefix(String id) {
         return AetherII.MODID + ":" + id;
     }
