@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -153,14 +154,18 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         }
 
         for (BlockPos pos : blockPositions) {
-            if (level.getBlockState(pos).canBeReplaced()) {
-                this.setBlock(level, pos, state);
-            }
-            if (random.nextInt(3) == 0) {
-                BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
-                if (level.getBlockState(offsetPos).canBeReplaced()) {
-                    this.setBlock(level, offsetPos, state);
+            if (ChunkPos.containing(origin).getChessboardDistance(ChunkPos.containing(pos)) <= 1) {
+                if (level.getBlockState(pos).canBeReplaced()) {
+                    this.setBlock(level, pos, state);
                 }
+                if (random.nextInt(3) == 0) {
+                    BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
+                    if (level.getBlockState(offsetPos).canBeReplaced()) {
+                        this.setBlock(level, offsetPos, state);
+                    }
+                }
+            } else {
+                break;
             }
         }
 
