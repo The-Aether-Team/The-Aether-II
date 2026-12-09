@@ -234,7 +234,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_FLOOR = createKey("coarse_aether_dirt_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_CEILING = createKey("ice_ceiling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_CARPET = createKey("bryalinn_moss_carpet");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_COVER = createKey("bryalinn_moss_cover");
@@ -1739,23 +1738,6 @@ public class HolyIslesConfiguredFeatures {
                         3,
                         0.1F,
                         UniformInt.of(2, 5),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                COARSE_AETHER_DIRT_FLOOR,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_FLOOR),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.035F,
-                        UniformInt.of(1, 4),
                         0.75F
                 )
         );

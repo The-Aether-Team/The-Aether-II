@@ -39,6 +39,7 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS = createKey("holystone_rocks");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_FLOOR = createKey("holystone_rocks_floor");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_TUNDRA = createKey("holystone_rocks_tundra");
+    public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_UNDERGROUND = createKey("holystone_rocks_underground");
     public static final ResourceKey<PlacedFeature> MOSSY_HOLYSTONE_BOULDER = createKey("mossy_holystone_boulder");
     public static final ResourceKey<PlacedFeature> MOSSY_HOLYSTONE_BOULDER_TUNDRA = createKey("mossy_holystone_boulder_tundra");
     public static final ResourceKey<PlacedFeature> UNDERWATER_MOSSY_HOLYSTONE_BOULDER = createKey("underwater_mossy_holystone_boulder");
@@ -136,7 +137,6 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<PlacedFeature> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<PlacedFeature> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
-    public static final ResourceKey<PlacedFeature> COARSE_AETHER_DIRT_FLOOR = createKey("coarse_aether_dirt_floor");
     public static final ResourceKey<PlacedFeature> SKY_ROOTS = createKey("sky_roots");
     public static final ResourceKey<PlacedFeature> FROSTED_SKY_ROOTS = createKey("frosted_sky_roots");
     public static final ResourceKey<PlacedFeature> ICE_OVERHANG = createKey("ice_overhang");
@@ -301,6 +301,19 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(4),
                 RandomOffsetPlacement.ofTriangle(2, 2),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_HOLYSTONE_ROCK), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE))
+        );
+        register(context, HOLYSTONE_ROCKS_UNDERGROUND,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS),
+                CountPlacement.of(UniformInt.of(256, 512)),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesBlocks(AetherIIBlocks.COARSE_AETHER_DIRT.get()), BlockPredicate.alwaysTrue(), 8),
+                CountPlacement.of(UniformInt.of(4, 8)),
+                RandomOffsetPlacement.ofTriangle(4, 2),
+                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_HOLYSTONE_ROCK), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                BiomeFilter.biome()
         );
         register(
                 context,
@@ -902,14 +915,6 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, -96, -4),
-                BiomeFilter.biome()
-        );
-        register(context, COARSE_AETHER_DIRT_FLOOR, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_FLOOR),
-                CountPlacement.of(45),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(96), VerticalAnchor.top(), 240)),
-                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 BiomeFilter.biome()
         );
         register(context, SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SKY_ROOTS),
