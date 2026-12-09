@@ -280,8 +280,6 @@ public class HolyIslesConfiguredFeatures {
 
 
     // Worldgen
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_SURFACE = createKey("coarse_aether_dirt_surface");
-
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_QUICKSOIL = createKey("coast_quicksoil");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_FERROSITE_SAND = createKey("coast_ferrosite_sand");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_ARCTIC_SPIKE = createKey("coast_arctic_spike");
@@ -2050,24 +2048,6 @@ public class HolyIslesConfiguredFeatures {
     private static void bootstrapWorldgen(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         HolderGetter<DensityFunction> function = context.lookup(Registries.DENSITY_FUNCTION);
-
-        register(
-                context,
-                COARSE_AETHER_DIRT_SURFACE,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        2,
-                        0.0F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
 
         register(context, COAST_QUICKSOIL, AetherIIFeatures.QUICKSOIL_COAST.get(), new CoastConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.QUICKSOIL.get()),

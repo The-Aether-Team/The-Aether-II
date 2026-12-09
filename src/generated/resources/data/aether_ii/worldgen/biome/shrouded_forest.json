@@ -20,7 +20,6 @@
   },
   "features": [
     [
-      "aether_ii:coarse_aether_dirt_surface",
       "aether_ii:coast_quicksoil_forest",
       "aether_ii:noise_lake",
       "aether_ii:cloudbed"
@@ -32,7 +31,7 @@
     ],
     [
       "aether_ii:skyroot_twigs",
-      "aether_ii:holystone_rocks",
+      "aether_ii:holystone_rocks_shrouded_forest",
       "aether_ii:mossy_holystone_boulder",
       "aether_ii:overhang_mossy_holystone_boulder"
     ],
