@@ -234,7 +234,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_CEILING = createKey("ice_ceiling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_CARPET = createKey("bryalinn_moss_carpet");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_COVER = createKey("bryalinn_moss_cover");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_FLOWERS = createKey("bryalinn_moss_flowers");
@@ -1738,27 +1737,6 @@ public class HolyIslesConfiguredFeatures {
                         3,
                         0.1F,
                         UniformInt.of(2, 5),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                ICE_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.ARCTIC_ICE_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.ARCTIC_PACKED_ICE.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ICE_CRYSTALS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_ICE_CRYSTAL), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.35F,
-                        3,
-                        0.35F,
-                        UniformInt.of(1, 3),
                         0.75F
                 )
         );

@@ -21,7 +21,6 @@
   "features": [
     [
       "aether_ii:quicksoil_floor",
-      "aether_ii:ice_overhang",
       "aether_ii:coast_arctic_spike",
       "aether_ii:arctic_spike",
       "aether_ii:noise_lake_arctic",
@@ -59,6 +58,7 @@
       "aether_ii:frosted_sky_roots",
       "aether_ii:underground_grass_patch",
       "aether_ii:holystone_rocks_underground",
+      "aether_ii:ice_crystals",
       "aether_ii:pointed_holystone",
       "aether_ii:undercloud_shayelinn_moss_growth",
       "aether_ii:shayelinn_moss_cover_patch"

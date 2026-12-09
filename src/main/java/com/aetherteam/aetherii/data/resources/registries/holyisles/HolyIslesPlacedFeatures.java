@@ -7,9 +7,7 @@ import com.aetherteam.aetherii.data.resources.builders.worldgen.holyisles.HolyIs
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunctions;
 import com.aetherteam.aetherii.world.feature.modifier.*;
 import com.aetherteam.aetherii.world.feature.predicate.MossyPredicate;
-import com.aetherteam.aetherii.world.feature.predicate.ScanPredicate;
 import com.aetherteam.aetherii.world.feature.predicate.SearchPredicate;
-import com.aetherteam.nitrogen.data.resources.builders.NitrogenPlacedFeatureBuilders;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -139,7 +137,7 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
     public static final ResourceKey<PlacedFeature> SKY_ROOTS = createKey("sky_roots");
     public static final ResourceKey<PlacedFeature> FROSTED_SKY_ROOTS = createKey("frosted_sky_roots");
-    public static final ResourceKey<PlacedFeature> ICE_OVERHANG = createKey("ice_overhang");
+    public static final ResourceKey<PlacedFeature> ICE_CRYSTALS = createKey("ice_crystals");
     public static final ResourceKey<PlacedFeature> POINTED_HOLYSTONE = createKey("pointed_holystone");
     public static final ResourceKey<PlacedFeature> POINTED_ICHORITE = createKey("pointed_ichorite");
     public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_CARPET_PATCH = createKey("bryalinn_moss_carpet_patch");
@@ -930,7 +928,6 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
-                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(context, FROSTED_SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FROSTED_SKY_ROOTS),
@@ -942,17 +939,17 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
-                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
-        register(context, ICE_OVERHANG, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICE_CEILING),
-                CountPlacement.of(4),
-                RarityFilter.onAverageOnceEvery(2),
+        register(context, ICE_CRYSTALS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICE_CRYSTALS),
+                CountPlacement.of(UniformInt.of(128, 196)),
                 InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 208)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32))),
+                CountPlacement.of(UniformInt.of(4, 8)),
+                RandomOffsetPlacement.ofTriangle(6, 12),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_ICE_CRYSTAL), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                BlockPredicateFilter.forPredicate(new ScanPredicate(Direction.DOWN, BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
         register(context, POINTED_HOLYSTONE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POINTED_HOLYSTONE),
