@@ -34,6 +34,8 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         BlockPos origin = context.origin();
         BlockState state = context.config().block().getState(level, random, origin);
 
+        ChunkPos originChunk = ChunkPos.containing(origin);
+
         int size = context.config().bounds();
 
         Map<Vector2i, Column> centerRadiLine = new LinkedHashMap<>();
@@ -114,6 +116,7 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
 
         Set<BlockPos> blockPositions = new LinkedHashSet<>();
 
+        boolean placed = true;
         for (Map.Entry<Vector2i, Column> entry : centerRadiLine.entrySet()) {
             Vector2i vec = entry.getKey();
             Column column = entry.getValue();
@@ -126,14 +129,16 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                 float radiusCurve = (float) Math.pow(i, 1.75F) / 10.0F;
                 float radiusCalc = Math.min(radius - radiusCurve, 3.5F);
                 if (radiusCalc > 1.0F) {
-                    this.planCircle(
+                    placed = placed && this.planCircle(
+                            originChunk,
                             BlockPos.containing(vec.x(), y, vec.y()),
                             radiusCalc,
                             blockPositions
                     );
                     float aboveRadiusCalc = Math.min((radius - radiusCurve) - 0.75F, 3.0F);
                     if (aboveRadiusCalc > 1.0F) {
-                        this.planCircle(
+                        placed = placed && this.planCircle(
+                                originChunk,
                                 BlockPos.containing(vec.x(), y + 1, vec.y()),
                                 aboveRadiusCalc,
                                 blockPositions
@@ -141,50 +146,61 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
                     }
                 }
             }
-            this.planCircle(
+            placed = placed && this.planCircle(
+                    originChunk,
                     BlockPos.containing(vec.x(), min, vec.y()),
                     1.25F,
                     blockPositions
             );
-            this.planCircle(
+            placed = placed && this.planCircle(
+                    originChunk,
                     BlockPos.containing(vec.x() + 1, min, vec.y()),
                     1.25F,
                     blockPositions
             );
         }
 
-        for (BlockPos pos : blockPositions) {
-            if (ChunkPos.containing(origin).getChessboardDistance(ChunkPos.containing(pos)) <= 1) {
+        if (placed) {
+            for (BlockPos pos : blockPositions) {
                 if (level.getBlockState(pos).canBeReplaced()) {
                     this.setBlock(level, pos, state);
                 }
                 if (random.nextInt(3) == 0) {
                     BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
-                    if (level.getBlockState(offsetPos).canBeReplaced()) {
-                        this.setBlock(level, offsetPos, state);
+                    if (ChunkPos.containing(origin).getChessboardDistance(ChunkPos.containing(offsetPos)) <= 1) {
+                        if (level.getBlockState(offsetPos).canBeReplaced()) {
+                            this.setBlock(level, offsetPos, state);
+                        }
                     }
                 }
-            } else {
-                break;
             }
+            return true;
+        } else {
+            return false;
         }
-
-        return true;
     }
 
-    public void planCircle(BlockPos center, float radius, Set<BlockPos> positions) {
+    public boolean planCircle(ChunkPos originChunk, BlockPos center, float radius, Set<BlockPos> positions) {
         float radiusSq = radius * radius;
-
-        positions.add(center);
+        boolean placed = this.prepareBlock(originChunk, center, positions);
         for (int z = 0; z < radius; z++) {
             for (int x = 0; x < radius; x++) {
                 if (x * x + z * z > radiusSq) continue;
-                positions.add(center.offset(x, 0, z));
-                positions.add(center.offset(-x, 0, -z));
-                positions.add(center.offset(-z, 0, x));
-                positions.add(center.offset(z, 0, -x));
+                placed = placed && this.prepareBlock(originChunk, center.offset(x, 0, z), positions);
+                placed = placed && this.prepareBlock(originChunk, center.offset(-x, 0, -z), positions);
+                placed = placed && this.prepareBlock(originChunk, center.offset(-z, 0, x), positions);
+                placed = placed && this.prepareBlock(originChunk, center.offset(z, 0, -x), positions);
             }
         }
+        return placed;
+    }
+
+    protected boolean prepareBlock(ChunkPos originChunk, BlockPos pos, Set<BlockPos> positions) {
+        if (originChunk.getChessboardDistance(ChunkPos.containing(pos)) <= 1) {
+            positions.add(pos);
+            return true;
+        }
+        return false;
     }
 
     public record Column(int bottomY, int topY, float radius) { }
