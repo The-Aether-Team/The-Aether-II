@@ -65,8 +65,10 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                         if (noiseValue < -0.325) {
                             chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
                         } else {
-                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState()); //todo need to support enchanted grass in the irradiated biome; find top level surface ruel block?
-                            hasGrass.setTrue();
+                            context.topMaterial(biomeGetter, chunk, offsetPos, false).ifPresent((topMaterial) -> {
+                                chunk.setBlockState(offsetPos, topMaterial);
+                                hasGrass.setTrue();
+                            });
                         }
                     } else {
                         double yRange = chunk.getMaxY() - configuration.undercloudLimit;
@@ -74,8 +76,10 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                         double noiseValue = undergroundNoise.getValue(offsetPos.getX(), 0, offsetPos.getZ()) - yMultiplier;
 
                         if (noiseValue <= -1.0) {
-                            chunk.setBlockState(offsetPos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
-                            hasGrass.setTrue();
+                            context.topMaterial(biomeGetter, chunk, offsetPos.atY(chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, offsetPos.getX(), offsetPos.getZ())), false).ifPresent((topMaterial) -> {
+                                chunk.setBlockState(offsetPos, topMaterial);
+                                hasGrass.setTrue();
+                            });
                         } else if (noiseValue <= -0.75) {
                             chunk.setBlockState(offsetPos, AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
                         }
