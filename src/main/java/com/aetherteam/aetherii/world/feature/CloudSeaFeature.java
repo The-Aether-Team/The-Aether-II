@@ -1,26 +1,30 @@
 package com.aetherteam.aetherii.world.feature;
 
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
-import com.aetherteam.aetherii.world.feature.configuration.CloudbedConfiguration;
+import com.aetherteam.aetherii.world.feature.configuration.CloudSeaConfiguration;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
-public class CloudbedFeature extends Feature<CloudbedConfiguration> {
+import java.util.HashSet;
+import java.util.Set;
 
-    public CloudbedFeature(Codec<CloudbedConfiguration> codec) {
+public class CloudSeaFeature extends Feature<CloudSeaConfiguration> {
+    public CloudSeaFeature(Codec<CloudSeaConfiguration> codec) {
         super(codec);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<CloudbedConfiguration> context) {
-        CloudbedConfiguration config = context.config();
+    public boolean place(FeaturePlaceContext<CloudSeaConfiguration> context) {
+        CloudSeaConfiguration config = context.config();
         WorldGenLevel level = context.level();
+        RandomSource random = context.random();
 
         DensityFunction cloudNoise = config.cloudNoise();
         DensityFunction yOffsetNoise = config.yOffset();
@@ -29,6 +33,8 @@ public class CloudbedFeature extends Feature<CloudbedConfiguration> {
 
         cloudNoise.mapAll(visitor);
         yOffsetNoise.mapAll(visitor);
+
+        Set<BlockPos> positions = new HashSet<>();
 
         // This should be placed, once per chunk
         int chunkX = context.origin().getX() - (context.origin().getX() % 16);
@@ -53,14 +59,23 @@ public class CloudbedFeature extends Feature<CloudbedConfiguration> {
                     // Calculate how many blocks down from the main y offset plane should be generated
                     float blocksDown = Mth.lerp(realCloud, 0F, (float) config.cloudRadius() - 1F) - realOffset;
                     // Floor these values and then place the blocks
-                    BlockState state = config.block().getState(level, context.random(), new BlockPos(xCoord, config.yLevel(), zCoord));
                     for (int i = Mth.floor(-blocksDown); i <= Mth.floor(blocksUp); i++) {
                         int y = Mth.clamp(config.yLevel() + i, context.level().getMinY(), context.level().getMaxY());
                         BlockPos pos = new BlockPos(xCoord, y, zCoord);
                         if (config.predicate().test(context.level(), pos)) {
-                            this.setBlock(context.level(), pos, state);
+                            positions.add(pos);
                         }
                     }
+                }
+            }
+        }
+        for (BlockPos pos : positions) {
+            BlockState state = config.block().getState(level, context.random(), pos);
+            this.setBlock(context.level(), pos, state);
+            if (random.nextInt(3) == 0) {
+                BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
+                if (!positions.contains(offsetPos) && config.predicate().test(context.level(), offsetPos)) {
+                    this.setBlock(context.level(), offsetPos, state);
                 }
             }
         }

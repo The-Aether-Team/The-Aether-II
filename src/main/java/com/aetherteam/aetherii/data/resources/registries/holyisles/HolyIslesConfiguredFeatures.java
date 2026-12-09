@@ -2497,8 +2497,8 @@ public class HolyIslesConfiguredFeatures {
                 )
         );
 
-        register(context, CLOUDBED, AetherIIFeatures.CLOUDBED.get(),
-                new CloudbedConfiguration(
+        register(context, CLOUDBED, AetherIIFeatures.CLOUD_SEA.get(),
+                new CloudSeaConfiguration(
                         new NoiseProvider(
                                 2345L,
                                 new NormalNoise.NoiseParameters(-7, 1.25, -0.25, 1.0, 0.5, 1.25),
