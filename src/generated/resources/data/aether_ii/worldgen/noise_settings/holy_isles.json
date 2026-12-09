@@ -45,268 +45,37 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "aether_ii:magnetic_scar"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.0,
-                "min_threshold": -3.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:mycelial_aether_dirt"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.5,
-                "min_threshold": 0.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:coarse_aether_dirt"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:turquoise_forest"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.0,
-                "min_threshold": -3.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:mycelial_aether_dirt"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.5,
-                "min_threshold": 0.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:coarse_aether_dirt"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:violet_highwoods"
-          ]
-        },
-        "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.0,
-                "min_threshold": -3.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:mycelial_aether_dirt"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.5,
-                "min_threshold": 0.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
-                  "type": "minecraft:condition",
-                  "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
-                  },
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": {
-                      "Name": "aether_ii:coarse_aether_dirt"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
+            "aether_ii:magnetic_scar",
+            "aether_ii:turquoise_forest",
+            "aether_ii:violet_highwoods",
             "aether_ii:glistening_swamp"
           ]
         },
         "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.0,
-                "min_threshold": -3.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
-                },
-                "then_run": {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "aether_ii:under_heightmap_condition",
+            "heightmap": "OCEAN_FLOOR_WG"
+          },
+          "then_run": {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:stone_depth",
+              "add_surface_depth": false,
+              "offset": 0,
+              "secondary_depth_range": 0,
+              "surface_type": "floor"
+            },
+            "then_run": {
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
+                    "type": "minecraft:noise_threshold",
+                    "max_threshold": 0.0,
+                    "min_threshold": -3.0,
+                    "noise": "aether_ii:mycelial_dirt"
                   },
                   "then_run": {
                     "type": "minecraft:block",
@@ -314,31 +83,14 @@
                       "Name": "aether_ii:mycelial_aether_dirt"
                     }
                   }
-                }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.5,
-                "min_threshold": 0.0,
-                "noise": "aether_ii:mycelial_dirt"
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "aether_ii:under_heightmap_condition",
-                  "heightmap": "OCEAN_FLOOR_WG"
                 },
-                "then_run": {
+                {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "minecraft:stone_depth",
-                    "add_surface_depth": false,
-                    "offset": 0,
-                    "secondary_depth_range": 0,
-                    "surface_type": "floor"
+                    "type": "minecraft:noise_threshold",
+                    "max_threshold": 0.5,
+                    "min_threshold": 0.0,
+                    "noise": "aether_ii:mycelial_dirt"
                   },
                   "then_run": {
                     "type": "minecraft:block",
@@ -347,9 +99,9 @@
                     }
                   }
                 }
-              }
+              ]
             }
-          ]
+          }
         }
       },
       {
@@ -361,17 +113,17 @@
           ]
         },
         "then_run": {
-          "type": "minecraft:sequence",
-          "sequence": [
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.35,
-                "min_threshold": -0.5,
-                "noise": "aether_ii:arctic_snow"
-              },
-              "then_run": {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:noise_threshold",
+            "max_threshold": 0.35,
+            "min_threshold": -0.5,
+            "noise": "aether_ii:arctic_snow"
+          },
+          "then_run": {
+            "type": "minecraft:sequence",
+            "sequence": [
+              {
                 "type": "minecraft:condition",
                 "if_true": {
                   "type": "minecraft:stone_depth",
@@ -386,17 +138,8 @@
                     "Name": "aether_ii:arctic_snow_block"
                   }
                 }
-              }
-            },
-            {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:noise_threshold",
-                "max_threshold": 0.35,
-                "min_threshold": -0.5,
-                "noise": "aether_ii:arctic_snow"
               },
-              "then_run": {
+              {
                 "type": "minecraft:condition",
                 "if_true": {
                   "type": "minecraft:stone_depth",
@@ -412,8 +155,8 @@
                   }
                 }
               }
-            }
-          ]
+            ]
+          }
         }
       },
       {
@@ -734,94 +477,10 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "aether_ii:flourishing_field"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/mossy_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:mossy_holystone"
-              },
-              "max": 0.0,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:verdant_woods"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/mossy_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:mossy_holystone"
-              },
-              "max": 0.0,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:shrouded_forest"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/mossy_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:mossy_holystone"
-              },
-              "max": 0.0,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:shimmering_basin"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/mossy_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:mossy_holystone"
-              },
-              "max": 0.0,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
+            "aether_ii:flourishing_field",
+            "aether_ii:verdant_woods",
+            "aether_ii:shrouded_forest",
+            "aether_ii:shimmering_basin",
             "aether_ii:highfields_undercloud"
           ]
         },
@@ -844,94 +503,10 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "aether_ii:frigid_sierra"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/arctic_packed_ice",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:arctic_packed_ice"
-              },
-              "max": 0.5,
-              "min": 0.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:enduring_woodland"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/arctic_packed_ice",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:arctic_packed_ice"
-              },
-              "max": 0.5,
-              "min": 0.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:frozen_lakes"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/arctic_packed_ice",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:arctic_packed_ice"
-              },
-              "max": 0.5,
-              "min": 0.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:sheer_tundra"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/arctic_packed_ice",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:arctic_packed_ice"
-              },
-              "max": 0.5,
-              "min": 0.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
+            "aether_ii:frigid_sierra",
+            "aether_ii:enduring_woodland",
+            "aether_ii:frozen_lakes",
+            "aether_ii:sheer_tundra",
             "aether_ii:arctic_undercloud"
           ]
         },
@@ -954,122 +529,10 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "aether_ii:magnetic_scar"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/ferrosite",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:ferrosite"
-              },
-              "max": 0.0,
-              "min": -0.2
-            },
-            {
-              "block": {
-                "Name": "aether_ii:rusted_ferrosite"
-              },
-              "max": -0.2,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:turquoise_forest"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/ferrosite",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:ferrosite"
-              },
-              "max": 0.0,
-              "min": -0.2
-            },
-            {
-              "block": {
-                "Name": "aether_ii:rusted_ferrosite"
-              },
-              "max": -0.2,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:glistening_swamp"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/ferrosite",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:ferrosite"
-              },
-              "max": 0.0,
-              "min": -0.2
-            },
-            {
-              "block": {
-                "Name": "aether_ii:rusted_ferrosite"
-              },
-              "max": -0.2,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:violet_highwoods"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/ferrosite",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:ferrosite"
-              },
-              "max": 0.0,
-              "min": -0.2
-            },
-            {
-              "block": {
-                "Name": "aether_ii:rusted_ferrosite"
-              },
-              "max": -0.2,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
+            "aether_ii:magnetic_scar",
+            "aether_ii:turquoise_forest",
+            "aether_ii:glistening_swamp",
+            "aether_ii:violet_highwoods",
             "aether_ii:magnetic_undercloud"
           ]
         },
@@ -1099,50 +562,8 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "aether_ii:contaminated_jungle"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/irradiated_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:irradiated_holystone"
-              },
-              "max": 0.25,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "aether_ii:battleground_wastes"
-          ]
-        },
-        "then_run": {
-          "type": "aether_ii:density_function_rule",
-          "function": "aether_ii:holy_isles/strata/irradiated_holystone",
-          "options": [
-            {
-              "block": {
-                "Name": "aether_ii:irradiated_holystone"
-              },
-              "max": 0.25,
-              "min": -1.0
-            }
-          ]
-        }
-      },
-      {
-        "type": "minecraft:condition",
-        "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
+            "aether_ii:contaminated_jungle",
+            "aether_ii:battleground_wastes",
             "aether_ii:irradiated_undercloud"
           ]
         },
