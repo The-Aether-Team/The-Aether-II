@@ -313,6 +313,7 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_HOLYSTONE_ROCK), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(
@@ -477,6 +478,7 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.alwaysTrue(), 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(context, UNDERGROUND_IRRADIATED_GRASS_PATCH,
@@ -489,6 +491,7 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.alwaysTrue(), 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(context, VEGETATION_GRASS_PATCH,
@@ -906,6 +909,7 @@ public class HolyIslesPlacedFeatures {
                 HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(80), VerticalAnchor.top(), 250)),
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
         register(context, BIG_MYCELIUM_FLOOR, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BIG_MYCELIUM_FLOOR),
@@ -914,7 +918,7 @@ public class HolyIslesPlacedFeatures {
                 HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(112), VerticalAnchor.top(), 208)),
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, -96, -4),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
         register(context, SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SKY_ROOTS),
@@ -926,6 +930,7 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(context, FROSTED_SKY_ROOTS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FROSTED_SKY_ROOTS),
@@ -937,6 +942,7 @@ public class HolyIslesPlacedFeatures {
                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new ElevationFilter(VerticalAnchor.absolute(90), VerticalAnchor.belowTop(32)),
                 BiomeFilter.biome()
         );
         register(context, ICE_OVERHANG, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICE_CEILING),

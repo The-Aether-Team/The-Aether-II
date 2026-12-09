@@ -97,6 +97,15 @@
       "max_inclusive": -4
     },
     {
+      "type": "aether_ii:elevation_filter",
+      "max": {
+        "below_top": 32
+      },
+      "min": {
+        "absolute": 90
+      }
+    },
+    {
       "type": "minecraft:biome"
     }
   ]
