@@ -16,6 +16,7 @@ public class AetherIIBlockStateProperties {
     public static final IntegerProperty ROCK_AMOUNT = IntegerProperty.create("rock_amount", 1, 3);
     public static final IntegerProperty SNOW_LAYERS = IntegerProperty.create("snow_layers", 0, 8);
     public static final IntegerProperty PURIFIER_LEVEL = IntegerProperty.create("purifier_level", 0, 4);
+    public static final BooleanProperty PERMANENT = BooleanProperty.create("permanent");
     public static final BooleanProperty BRETTL_GROWN = BooleanProperty.create("grown");
     public static final BooleanProperty EMPTY = BooleanProperty.create("empty");
     public static final BooleanProperty IGNITED = BooleanProperty.create("ignited");

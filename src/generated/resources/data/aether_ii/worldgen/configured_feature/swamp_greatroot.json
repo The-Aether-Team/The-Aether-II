@@ -227,7 +227,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "north",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "1"
                     }
                   },
@@ -238,7 +238,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "east",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "1"
                     }
                   },
@@ -249,7 +249,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "south",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "1"
                     }
                   },
@@ -260,7 +260,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "west",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "1"
                     }
                   },
@@ -271,7 +271,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "north",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "2"
                     }
                   },
@@ -282,7 +282,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "east",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "2"
                     }
                   },
@@ -293,7 +293,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "south",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "2"
                     }
                   },
@@ -304,7 +304,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "west",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "2"
                     }
                   },
@@ -315,7 +315,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "north",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "3"
                     }
                   },
@@ -326,7 +326,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "east",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "3"
                     }
                   },
@@ -337,7 +337,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "south",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "3"
                     }
                   },
@@ -348,7 +348,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "west",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "3"
                     }
                   },
@@ -359,7 +359,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "north",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "4"
                     }
                   },
@@ -370,7 +370,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "east",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "4"
                     }
                   },
@@ -381,7 +381,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "south",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "4"
                     }
                   },
@@ -392,7 +392,7 @@
                     "Name": "aether_ii:greatroot_leaf_litter",
                     "Properties": {
                       "facing": "west",
-                      "persistent": "true",
+                      "permanent": "true",
                       "segment_amount": "4"
                     }
                   },
