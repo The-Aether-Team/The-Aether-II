@@ -38,8 +38,8 @@ public class LoganRockFeature extends Feature<LoganRockConfiguration> {
         noise.mapAll(visitor);
         float radius = config.radius().sample(random);
 
-        ConfiguredFeature<?, ?> coarseDirt = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_SURFACE).orElse(null)).value();
-        coarseDirt.place(level, context.chunkGenerator(), random, pos);
+       // ConfiguredFeature<?, ?> coarseDirt = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.COARSE_AETHER_DIRT_SURFACE).orElse(null)).value();
+       // coarseDirt.place(level, context.chunkGenerator(), random, pos);
 
         this.placeRock(radius, level, new BlockPos(pos.getX() + random.nextIntBetweenInclusive(-2, 2), pos.getY() + random.nextIntBetweenInclusive(3, 5), pos.getZ() + random.nextIntBetweenInclusive(-2, 2)), context, config, noise, positions, true);
         this.placeRock(radius, level, new BlockPos(pos.getX() + random.nextIntBetweenInclusive(-2, 2), pos.getY() + 2, pos.getZ() + random.nextIntBetweenInclusive(-2, 2)), context, config, noise, positions, random.nextBoolean());
