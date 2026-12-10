@@ -29,6 +29,7 @@ import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
 import com.aetherteam.aetherii.entity.ai.brain.memory.AetherIIMemoryModuleTypes;
 import com.aetherteam.aetherii.entity.ai.brain.sensor.AetherIISensorTypes;
 import com.aetherteam.aetherii.entity.attributes.AetherIIAttributes;
+import com.aetherteam.aetherii.entity.variant.CherubVariant;
 import com.aetherteam.aetherii.entity.variant.GlitterwingVariant;
 import com.aetherteam.aetherii.entity.variant.ShroudwingVariant;
 import com.aetherteam.aetherii.entity.variant.SkyrootLizardVariant;
@@ -52,6 +53,7 @@ import com.aetherteam.aetherii.recipe.recipes.AetherIIRecipeTypes;
 import com.aetherteam.aetherii.recipe.set.AetherIIRecipePropertySets;
 import com.aetherteam.aetherii.world.AetherIIEnvironmentAttributes;
 import com.aetherteam.aetherii.world.AetherIIPoi;
+import com.aetherteam.aetherii.world.carvers.AetherIICarvers;
 import com.aetherteam.aetherii.world.density.AetherIIDensityFunctionTypes;
 import com.aetherteam.aetherii.world.feature.AetherIIFeatures;
 import com.aetherteam.aetherii.world.feature.modifier.AetherIIPlacementModifierTypes;
@@ -62,6 +64,7 @@ import com.aetherteam.aetherii.world.structure.piece.AetherIIStructurePieceTypes
 import com.aetherteam.aetherii.world.structure.pool.AetherIIPoolElementTypes;
 import com.aetherteam.aetherii.world.structure.processor.AetherIIStructureProcessorTypes;
 import com.aetherteam.aetherii.world.structure.type.AetherIIStructureTypes;
+import com.aetherteam.aetherii.world.surfacerule.AetherIIConditionSources;
 import com.aetherteam.aetherii.world.surfacerule.AetherIIRuleSources;
 import com.aetherteam.aetherii.world.tree.decorator.AetherIITreeDecoratorTypes;
 import com.aetherteam.aetherii.world.tree.foliage.AetherIIFoliagePlacerTypes;
@@ -142,7 +145,9 @@ public class AetherII {
                 AetherIILootConditions.LOOT_CONDITION_TYPES,
                 AetherIILootModifiers.GLOBAL_LOOT_MODIFIERS,
                 AetherIIPosRuleTests.POS_RULE_TESTS,
+                AetherIIConditionSources.CONDITION_SOURCES,
                 AetherIIRuleSources.RULE_SOURCES,
+                AetherIICarvers.CARVERS,
                 AetherIIBlockPredicateTypes.BLOCK_PREDICATE_TYPES,
                 AetherIIBlockStateProviderTypes.BLOCK_STATE_PROVIDER_TYPES,
                 AetherIIPlacementModifierTypes.PLACEMENT_MODIFIER_TYPES,
@@ -180,6 +185,7 @@ public class AetherII {
         event.dataPackRegistry(AetherIIRegistries.SKYROOT_LIZARD_VARIANT, SkyrootLizardVariant.DIRECT_CODEC, SkyrootLizardVariant.DIRECT_CODEC);
         event.dataPackRegistry(AetherIIRegistries.GLITTERWING_VARIANT, GlitterwingVariant.DIRECT_CODEC, GlitterwingVariant.DIRECT_CODEC);
         event.dataPackRegistry(AetherIIRegistries.SHROUDWING_VARIANT, ShroudwingVariant.DIRECT_CODEC, ShroudwingVariant.DIRECT_CODEC);
+        event.dataPackRegistry(AetherIIRegistries.CHERUB_VARIANT, CherubVariant.DIRECT_CODEC, CherubVariant.DIRECT_CODEC);
         event.dataPackRegistry(AetherIIRegistries.REWARD_WRAPPER, RewardWrapper.DIRECT_CODEC, RewardWrapper.DIRECT_CODEC);
     }
 
@@ -260,6 +266,7 @@ public class AetherII {
         registrar.playToServer(ForgeSlotCharmsPacket.TYPE, ForgeSlotCharmsPacket.STREAM_CODEC, ForgeSlotCharmsPacket::execute);
         registrar.playToServer(ForgeTriggerSoundPacket.TYPE, ForgeTriggerSoundPacket.STREAM_CODEC, ForgeTriggerSoundPacket::execute);
         registrar.playToServer(ForgeUpgradePacket.TYPE, ForgeUpgradePacket.STREAM_CODEC, ForgeUpgradePacket::execute);
+        registrar.playToServer(ItemUseHeldPacket.TYPE, ItemUseHeldPacket.STREAM_CODEC, ItemUseHeldPacket::execute);
         registrar.playToServer(MoaFlyModeChangePacket.TYPE, MoaFlyModeChangePacket.STREAM_CODEC, MoaFlyModeChangePacket::execute);
         registrar.playToServer(MountJumpedPacket.TYPE, MountJumpedPacket.STREAM_CODEC, MountJumpedPacket::execute);
         registrar.playToServer(MovementDataPacket.TYPE, MovementDataPacket.STREAM_CODEC, MovementDataPacket::execute);

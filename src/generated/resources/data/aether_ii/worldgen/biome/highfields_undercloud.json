@@ -19,12 +19,8 @@
   },
   "features": [
     [
-      "aether_ii:grass_and_dirt_floor",
-      "aether_ii:coarse_aether_dirt_floor",
       "aether_ii:noise_lake",
-      "aether_ii:cloudbed",
-      "aether_ii:crystal_island_highfields",
-      "aether_ii:crystal_island_void"
+      "aether_ii:cloud_sea"
     ],
     [
       "aether_ii:water_pond",
@@ -57,7 +53,12 @@
       "aether_ii:unstable_undershale"
     ],
     [
-      "aether_ii:pointed_holystone"
+      "aether_ii:sky_roots",
+      "aether_ii:underground_grass_patch",
+      "aether_ii:holystone_rocks_underground",
+      "aether_ii:pointed_holystone",
+      "aether_ii:undercloud_bryalinn_moss_growth",
+      "aether_ii:bryalinn_moss_cover_patch"
     ],
     [
       "aether_ii:water_spring"
@@ -66,10 +67,6 @@
       "aether_ii:small_grass_patch",
       "aether_ii:medium_grass_patch",
       "aether_ii:large_grass_patch",
-      "aether_ii:coarse_aether_dirt_ceiling",
-      "aether_ii:coarse_aether_dirt_overhang",
-      "aether_ii:undercloud_bryalinn_moss_growth",
-      "aether_ii:bryalinn_moss_cover_patch",
       "aether_ii:holy_isles_flower_patch",
       "aether_ii:short_arilum",
       "aether_ii:arilum",
@@ -78,6 +75,8 @@
       "aether_ii:pond_arilum"
     ],
     [
+      "aether_ii:crystal_island_highfields",
+      "aether_ii:crystal_island_void",
       "aether_ii:high_storm_aercloud",
       "aether_ii:high_green_aercloud",
       "aether_ii:high_purple_aercloud",
@@ -138,6 +137,12 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 1
+      },
+      {
+        "type": "aether_ii:cherub",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 3
       }
     ],
     "aether_ii:aether_blight_monster": [

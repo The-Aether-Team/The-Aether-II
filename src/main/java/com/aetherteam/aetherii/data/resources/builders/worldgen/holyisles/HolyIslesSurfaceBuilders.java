@@ -6,9 +6,13 @@ import com.aetherteam.aetherii.data.resources.registries.AetherIINoises;
 import com.aetherteam.aetherii.data.resources.registries.holyisles.HolyIslesBiomes;
 import com.aetherteam.aetherii.world.density.DensityTest;
 import com.aetherteam.aetherii.world.surfacerule.DensityFunctionRule;
+import com.aetherteam.aetherii.world.surfacerule.RandomDepthConditionSource;
+import com.aetherteam.aetherii.world.surfacerule.UnderHeightmapConditionSource;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
@@ -21,6 +25,8 @@ public class HolyIslesSurfaceBuilders {
     private static final SurfaceRules.RuleSource AETHER_GRASS_BLOCK = SurfaceRules.state(AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
     private static final SurfaceRules.RuleSource ENCHANTED_AETHER_GRASS_BLOCK = SurfaceRules.state(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK.get().defaultBlockState());
     private static final SurfaceRules.RuleSource AETHER_DIRT = SurfaceRules.state(AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
+    private static final SurfaceRules.RuleSource COARSE_AETHER_DIRT = SurfaceRules.state(AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState());
+    private static final SurfaceRules.RuleSource MYCELIAL_AETHER_DIRT = SurfaceRules.state(AetherIIBlocks.MYCELIAL_AETHER_DIRT.get().defaultBlockState());
     private static final SurfaceRules.RuleSource UNDERSHALE = SurfaceRules.state(AetherIIBlocks.UNDERSHALE.get().defaultBlockState());
     private static final SurfaceRules.RuleSource ARCTIC_SNOW_BLOCK = SurfaceRules.state(AetherIIBlocks.ARCTIC_SNOW_BLOCK.get().defaultBlockState());
     private static final SurfaceRules.RuleSource QUICKSOIL = SurfaceRules.state(AetherIIBlocks.QUICKSOIL.get().defaultBlockState());
@@ -39,59 +45,58 @@ public class HolyIslesSurfaceBuilders {
                 SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), AETHER_GRASS_BLOCK),
                 AETHER_DIRT);
         return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FRIGID_SIERRA),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.ARCTIC_SNOW, -0.5D, 0.35D),
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, ARCTIC_SNOW_BLOCK))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.SHROUDED_FOREST),
+                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.SURFACE_FLOOR_DIRT, 0.25, 2.0), COARSE_AETHER_DIRT)
+                        ))
+                ),
+
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.MAGNETIC_SCAR, HolyIslesBiomes.TURQUOISE_FOREST, HolyIslesBiomes.VIOLET_HIGHWOODS, HolyIslesBiomes.GLISTENING_SWAMP),
+                        SurfaceRules.ifTrue(new UnderHeightmapConditionSource(Heightmap.Types.OCEAN_FLOOR_WG),
+                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
+                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.MYCELIAL_DIRT, -3.0, 0.0), MYCELIAL_AETHER_DIRT),
+                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.MYCELIAL_DIRT, 0.0, 0.5), COARSE_AETHER_DIRT)
+                                ))
+                        )
+                ),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FRIGID_SIERRA),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.ARCTIC_SNOW, -0.5D, 0.35D),
-                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, ARCTIC_SNOW_BLOCK))),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.ARCTIC_SNOW, -0.5, 0.35), SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, ARCTIC_SNOW_BLOCK),
+                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, ARCTIC_SNOW_BLOCK)
+                        ))
+                ),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.BATTLEGROUND_WASTES, HolyIslesBiomes.CONTAMINATED_JUNGLE),
                         SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("aether_grass_block", VerticalAnchor.belowTop(276), VerticalAnchor.belowTop(272))),
-                                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.noiseCondition(AetherIINoises.QUICKSOIL_IRRADIATED, -0.5D, 0.5D)),
+                                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.noiseCondition(AetherIINoises.QUICKSOIL_IRRADIATED, -0.5, 0.5)),
                                         SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.steep()),
                                                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, 2, CaveSurface.FLOOR), QUICKSOIL))))),
 
-                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA)),
+                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA)), SurfaceRules.sequence(
                         SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("aether_grass_block", VerticalAnchor.belowTop(276), VerticalAnchor.belowTop(272))),
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, surface))),
-
-                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA)),
+                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, surface)),
                         SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.verticalGradient("aether_dirt", VerticalAnchor.belowTop(272), VerticalAnchor.belowTop(272))),
-                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, AETHER_DIRT))),
+                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, AETHER_DIRT))
+                )),
+
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(AetherIINoises.SURFACE_CEILING_DIRT, -2.0, -0.75),
+                        SurfaceRules.ifTrue(new UnderHeightmapConditionSource(Heightmap.Types.OCEAN_FLOOR_WG),
+                                SurfaceRules.ifTrue(new RandomDepthConditionSource(Identifier.parse("surface_aether_coarse_dirt"), 0, false, 2, 3, CaveSurface.CEILING),
+                                        SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.steep()), COARSE_AETHER_DIRT)
+                                )
+                        )
+                ),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.HESTVEIL_CAVERNS), ICHORITE.apply(function)),
 
                 SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.verticalGradient("agiosite", VerticalAnchor.absolute(79), VerticalAnchor.absolute(89)), AGIOSITE.apply(function)),
-
                 SurfaceRules.ifTrue(SurfaceRules.verticalGradient("undershale", VerticalAnchor.absolute(89), VerticalAnchor.absolute(101)), UNDERSHALE),
 
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FLOURISHING_FIELD), MOSSY_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.VERDANT_WOODS), MOSSY_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.SHROUDED_FOREST), MOSSY_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.SHIMMERING_BASIN), MOSSY_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.HIGHFIELDS_UNDERCLOUD), MOSSY_HOLYSTONE.apply(function)),
-
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FRIGID_SIERRA), ARCTIC_PACKED_ICE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.ENDURING_WOODLAND), ARCTIC_PACKED_ICE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FROZEN_LAKES), ARCTIC_PACKED_ICE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.SHEER_TUNDRA), ARCTIC_PACKED_ICE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.ARCTIC_UNDERCLOUD), ARCTIC_PACKED_ICE.apply(function)),
-
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.MAGNETIC_SCAR), FERROSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.TURQUOISE_FOREST), FERROSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.GLISTENING_SWAMP), FERROSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.VIOLET_HIGHWOODS), FERROSITE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.MAGNETIC_UNDERCLOUD), FERROSITE.apply(function)),
-
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.CONTAMINATED_JUNGLE), IRRADIATED_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.BATTLEGROUND_WASTES), IRRADIATED_HOLYSTONE.apply(function)),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.IRRADIATED_UNDERCLOUD), IRRADIATED_HOLYSTONE.apply(function)),
-
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FLOURISHING_FIELD, HolyIslesBiomes.VERDANT_WOODS, HolyIslesBiomes.SHROUDED_FOREST, HolyIslesBiomes.SHIMMERING_BASIN, HolyIslesBiomes.HIGHFIELDS_UNDERCLOUD), MOSSY_HOLYSTONE.apply(function)),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.FRIGID_SIERRA, HolyIslesBiomes.ENDURING_WOODLAND, HolyIslesBiomes.FROZEN_LAKES, HolyIslesBiomes.SHEER_TUNDRA, HolyIslesBiomes.ARCTIC_UNDERCLOUD), ARCTIC_PACKED_ICE.apply(function)),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.MAGNETIC_SCAR, HolyIslesBiomes.TURQUOISE_FOREST, HolyIslesBiomes.GLISTENING_SWAMP, HolyIslesBiomes.VIOLET_HIGHWOODS, HolyIslesBiomes.MAGNETIC_UNDERCLOUD), FERROSITE.apply(function)),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.CONTAMINATED_JUNGLE, HolyIslesBiomes.BATTLEGROUND_WASTES, HolyIslesBiomes.IRRADIATED_UNDERCLOUD), IRRADIATED_HOLYSTONE.apply(function)),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(HolyIslesBiomes.AERCLOUD_SEA), AIR)
         );
     }

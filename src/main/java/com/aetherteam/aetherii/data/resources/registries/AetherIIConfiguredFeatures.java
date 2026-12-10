@@ -25,7 +25,7 @@ public class AetherIIConfiguredFeatures {
         WeightedList.Builder<BlockState> segmentedBlockBuild = WeightedList.builder();
         for (int amount = minState; amount <= maxState; amount++) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
-                segmentedBlockBuild.add(block.defaultBlockState().setValue(amountProperty, amount).setValue(directionProperty, direction).setValue(AetherLeafLitterBlock.PERSISTENT, true), 1);
+                segmentedBlockBuild.add(block.defaultBlockState().setValue(amountProperty, amount).setValue(directionProperty, direction).setValue(AetherLeafLitterBlock.PERMANENT, true), 1);
             }
         }
         return segmentedBlockBuild;

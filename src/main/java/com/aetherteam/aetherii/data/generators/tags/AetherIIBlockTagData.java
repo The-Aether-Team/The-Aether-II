@@ -410,8 +410,9 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.AETHER_DIRT.get(),
                 AetherIIBlocks.COARSE_AETHER_DIRT.get()
         );
-        this.tag(AetherIITags.Blocks.MYCELIAL_AETHER_DIRT_REPLACEABLE).addTags(
-                AetherIITags.Blocks.AETHER_GROUND_BLOCKS
+        this.tag(AetherIITags.Blocks.MYCELIAL_AETHER_DIRT_REPLACEABLE).add(
+                AetherIIBlocks.COARSE_AETHER_DIRT.get(),
+                AetherIIBlocks.MYCELIAL_AETHER_DIRT.get()
         );
         this.tag(AetherIITags.Blocks.BRYALINN_MOSS_REPLACEABLE).add(
                 AetherIIBlocks.AETHER_DIRT.get(),

@@ -19,8 +19,7 @@
   },
   "features": [
     [
-      "aether_ii:cloudbed",
-      "aether_ii:crystal_island_void"
+      "aether_ii:cloud_sea"
     ],
     [
       "aether_ii:water_pond",
@@ -56,6 +55,7 @@
     ],
     [],
     [
+      "aether_ii:crystal_island_void",
       "aether_ii:high_storm_aercloud",
       "aether_ii:high_green_aercloud",
       "aether_ii:high_purple_aercloud",
