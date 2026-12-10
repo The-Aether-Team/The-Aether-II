@@ -90,8 +90,9 @@ public class AetherIIDensityFunctionBuilders {
     public static final ResourceKey<DensityFunction> STRATA_ARCTIC_PACKED_ICE = createKey("holy_isles/strata/arctic_packed_ice");
     public static final ResourceKey<DensityFunction> STRATA_IRRADIATED_HOLYSTONE = createKey("holy_isles/strata/irradiated_holystone");
 
-    public static final ResourceKey<DensityFunction> CLOUDBED_NOISE = createKey("holy_isles/cloudbed/noise");
-    public static final ResourceKey<DensityFunction> CLOUDBED_Y_OFFSET = createKey("holy_isles/cloudbed/y_offset");
+    public static final ResourceKey<DensityFunction> CLOUD_SEA_NOISE = createKey("holy_isles/cloud_sea/noise");
+    public static final ResourceKey<DensityFunction> CLOUD_SEA_Y_OFFSET = createKey("holy_isles/cloud_sea/y_offset");
+    public static final ResourceKey<DensityFunction> CLOUD_SEA_PATTERN = createKey("holy_isles/cloud_sea/pattern");
 
     public static final ResourceKey<DensityFunction> DUNGEONS_INFECTED_BLOCKS = createKey("holy_isles/dungeons/infected_blocks");
 

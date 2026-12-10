@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.world.feature;
 
+import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.CloudSeaConfiguration;
 import com.mojang.serialization.Codec;
@@ -74,7 +75,8 @@ public class CloudSeaFeature extends Feature<CloudSeaConfiguration> {
             this.setBlock(context.level(), pos, state);
             if (random.nextInt(3) == 0) {
                 BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
-                if (!positions.contains(offsetPos) && config.predicate().test(context.level(), offsetPos)) {
+                if ((!positions.contains(offsetPos) && config.predicate().test(context.level(), offsetPos))
+                        || (state.getBlock() != config.block().getState(level, context.random(), offsetPos).getBlock() && (config.predicate().test(context.level(), offsetPos) || level.getBlockState(offsetPos).is(AetherIITags.Blocks.AERCLOUDS)))) {
                     this.setBlock(context.level(), offsetPos, state);
                 }
             }

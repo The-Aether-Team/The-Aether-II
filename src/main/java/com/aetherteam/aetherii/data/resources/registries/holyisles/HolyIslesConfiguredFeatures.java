@@ -314,7 +314,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF = createKey("arctic_crystal_island_turf");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF_TOP = createKey("arctic_crystal_island_turf_top");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUDBED = createKey("cloudbed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_SEA = createKey("cloud_sea");
 
 
     // Dungeon
@@ -2497,36 +2497,21 @@ public class HolyIslesConfiguredFeatures {
                 )
         );
 
-        register(context, CLOUDBED, AetherIIFeatures.CLOUD_SEA.get(),
+        register(context, CLOUD_SEA, AetherIIFeatures.CLOUD_SEA.get(),
                 new CloudSeaConfiguration(
-                        new NoiseProvider(
-                                2345L,
-                                new NormalNoise.NoiseParameters(-7, 1.25, -0.25, 1.0, 0.5, 1.25),
-                                1.0F,
+                        new DensityFunctionProvider(
                                 List.of(
-                                        AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState()
-                                )
+                                        new DensityTest(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState(), -1.0, -0.3),
+                                        new DensityTest(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(), -0.3, 0.45),
+                                        new DensityTest(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(), 0.45, 1.0)
+                                ),
+                                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_PATTERN)
                         ),
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         96,
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUDBED_NOISE),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_NOISE),
                         10D,
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUDBED_Y_OFFSET),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_Y_OFFSET),
                         15D
                 ));
     }

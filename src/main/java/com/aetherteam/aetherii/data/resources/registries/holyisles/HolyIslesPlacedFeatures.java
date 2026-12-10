@@ -212,7 +212,7 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> CRYSTAL_ISLAND_ARCTIC = createKey("crystal_island_arctic");
     public static final ResourceKey<PlacedFeature> CRYSTAL_ISLAND_VOID = createKey("crystal_island_void");
 
-    public static final ResourceKey<PlacedFeature> CLOUDBED = createKey("cloudbed");
+    public static final ResourceKey<PlacedFeature> CLOUD_SEA = createKey("cloud_sea");
 
 
     // Dungeon
@@ -1324,7 +1324,7 @@ public class HolyIslesPlacedFeatures {
                 BiomeFilter.biome());
 
 
-        register(context, CLOUDBED, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CLOUDBED), BiomeFilter.biome());
+        register(context, CLOUD_SEA, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CLOUD_SEA), BiomeFilter.biome());
 
     }
 
