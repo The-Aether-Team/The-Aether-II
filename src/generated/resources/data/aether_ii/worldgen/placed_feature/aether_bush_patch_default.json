@@ -18,7 +18,7 @@
         "max_inclusive": 1,
         "min_inclusive": 0
       },
-      "heightmap": "MOTION_BLOCKING",
+      "heightmap": "OCEAN_FLOOR_WG",
       "verticalBounds": 4
     },
     {
