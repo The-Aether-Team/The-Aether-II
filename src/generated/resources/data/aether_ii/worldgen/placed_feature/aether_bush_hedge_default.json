@@ -8,14 +8,14 @@
       "noise_level": 0.25
     },
     {
-      "type": "minecraft:count",
-      "count": 2
+      "type": "minecraft:rarity_filter",
+      "chance": 2
     },
     {
       "type": "aether_ii:improved_layer_placement",
       "count": {
         "type": "minecraft:uniform",
-        "max_inclusive": 3,
+        "max_inclusive": 1,
         "min_inclusive": 0
       },
       "heightmap": "OCEAN_FLOOR_WG",
