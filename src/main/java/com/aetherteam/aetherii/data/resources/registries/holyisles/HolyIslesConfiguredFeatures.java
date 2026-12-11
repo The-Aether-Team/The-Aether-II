@@ -304,14 +304,8 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRATER = createKey("crater");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND = createKey("highfields_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF = createKey("highfields_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP = createKey("highfields_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND = createKey("magnetic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF = createKey("magnetic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF_TOP = createKey("magnetic_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND = createKey("arctic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF = createKey("arctic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF_TOP = createKey("arctic_crystal_island_turf_top");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_SEA = createKey("cloud_sea");
 
@@ -2373,125 +2367,56 @@ public class HolyIslesConfiguredFeatures {
 
         register(context, HIGHFIELDS_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
         register(context, MAGNETIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
         register(context, ARCTIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
 
