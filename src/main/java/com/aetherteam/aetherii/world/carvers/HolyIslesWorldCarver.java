@@ -245,19 +245,13 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 return false;
             } else {
                 if (state.getFluidState().isEmpty()) {
-                    double noiseValue = hestveilNoise.getValue(blockPos.getX(), blockPos.getY(), blockPos.getZ());
-                    if (noiseValue < -0.5) {
-                        state = AetherIIBlocks.HESTVEIL.get().defaultBlockState();
+                    if (blockPos.getY() <= chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, blockPos.getX(), blockPos.getZ() - 4)) {
+                        double yMultiplier = Math.max(0, (((double) (configuration.undercloudLimit + blockPos.getY()) / configuration.undercloudLimit) - 1) / 1.5);
+                        double noiseValue = hestveilNoise.getValue(blockPos.getX(), blockPos.getY(), blockPos.getZ()) + yMultiplier;
+                        if (noiseValue < 0.0) {
+                            state = AetherIIBlocks.HESTVEIL.get().defaultBlockState();
+                        }
                     }
-                    /* //todo elevation limiting; heightmap limiting
-
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-64), VerticalAnchor.aboveBottom(96))),
-                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
-                new StructureBlacklistFilter(AetherIITags.Structures.ALKAHEST_POOL_BLACKLIST_FILTER),
-                     */
                 }
                 chunk.setBlockState(blockPos, state);
                 if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
