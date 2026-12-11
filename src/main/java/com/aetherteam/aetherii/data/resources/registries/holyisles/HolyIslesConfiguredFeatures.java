@@ -2505,7 +2505,7 @@ public class HolyIslesConfiguredFeatures {
                                 ),
                                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_PATTERN)
                         ),
-                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.anyOf(BlockPredicate.matchesTag(BlockTags.AIR), BlockPredicate.matchesBlocks(AetherIIBlocks.HESTVEIL.get())),
                         96,
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_NOISE),
                         10D,
