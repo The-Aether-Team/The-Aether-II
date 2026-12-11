@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,48 +28,49 @@ public class TreeMossCoverFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        LevelSimulatedReader level = context.level();
+        WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
 
         int chunkX = origin.getX() - (origin.getX() % 16);
         int chunkZ = origin.getZ() - (origin.getZ() % 16);
 
-        if (level instanceof WorldGenLevel worldGenLevel) {
-            HolderGetter<DensityFunction> function = worldGenLevel.holderLookup(Registries.DENSITY_FUNCTION);
-            DensityFunction noise =  AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_TREE_MOSS);
-            DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(worldGenLevel.getSeed());
-            noise.mapAll(visitor);
+        HolderGetter<DensityFunction> function = level.holderLookup(Registries.DENSITY_FUNCTION);
+        DensityFunction noise =  AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_TREE_MOSS);
+        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        noise.mapAll(visitor);
 
-            for (int x = 0; x < 16; x++) {
-                for (int z = 0; z < 16; z++) {
-                    int xCoord = chunkX + x;
-                    int zCoord = chunkZ + z;
-                    int yCoord = worldGenLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, xCoord, zCoord);
-                    BlockPos groundPos = new BlockPos(xCoord, yCoord, zCoord).below();
-                    if (worldGenLevel.getBiome(groundPos).is(HolyIslesBiomes.SHROUDED_FOREST) && worldGenLevel.getBlockState(groundPos.above()).isAir()) {
-                        double calc = noise.compute(new DensityFunction.SinglePointContext(groundPos.getX(), groundPos.getY(), groundPos.getZ()));
-                        if (calc >= 0.05F) {
-                            if ((worldGenLevel.getBlockState(groundPos).is(AetherIIBlocks.SKYPLANE_LEAVES)) || worldGenLevel.getBlockState(groundPos).is(AetherIIBlocks.WOVEN_SKYROOT_STICKS)) {
-                                worldGenLevel.setBlock(groundPos, worldGenLevel.getBlockState(groundPos).setValue(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.BRYALINN), 2);
-                                for (Direction direction : Direction.Plane.HORIZONTAL) {
-                                    if (worldGenLevel.getRandom().nextBoolean()) {
-                                        BlockPos offsetPos = groundPos.relative(direction);
-                                        if (worldGenLevel.getBlockState(offsetPos).isAir()) {
-                                            BlockState blockState = AetherIIBlocks.BRYALINN_MOSS_VINES.get().defaultBlockState().setValue(VineBlock.getPropertyForFace(direction.getOpposite()), true).setValue(BottomedVineBlock.AGE, 25 - worldGenLevel.getRandom().nextInt(2));
-                                            addHangingVine(context, offsetPos, blockState);
-                                        } else if (worldGenLevel.getBlockState(offsetPos).is(AetherIIBlocks.BRYALINN_MOSS_VINES.get()) && !worldGenLevel.getBlockState(offsetPos.below()).is(AetherIIBlocks.BRYALINN_MOSS_VINES.get())) {
-                                            BlockState blockState = worldGenLevel.getBlockState(offsetPos).setValue(VineBlock.getPropertyForFace(direction.getOpposite()), true).setValue(BottomedVineBlock.AGE, 25 - worldGenLevel.getRandom().nextInt(2));
-                                            addHangingVine(context, offsetPos, blockState);
-                                        }
+        boolean success = false;
+
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                int xCoord = chunkX + x;
+                int zCoord = chunkZ + z;
+                int yCoord = level.getHeight(Heightmap.Types.MOTION_BLOCKING, xCoord, zCoord);
+                BlockPos groundPos = new BlockPos(xCoord, yCoord, zCoord).below();
+                if (level.getBiome(groundPos).is(HolyIslesBiomes.SHROUDED_FOREST) && level.getBlockState(groundPos.above()).isAir()) {
+                    double calc = noise.compute(new DensityFunction.SinglePointContext(groundPos.getX(), groundPos.getY(), groundPos.getZ()));
+                    if (calc >= 0.05F) {
+                        if ((level.getBlockState(groundPos).is(AetherIIBlocks.SKYPLANE_LEAVES)) || level.getBlockState(groundPos).is(AetherIIBlocks.WOVEN_SKYROOT_STICKS)) {
+                            level.setBlock(groundPos, level.getBlockState(groundPos).setValue(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.BRYALINN), 2);
+                            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                                if (level.getRandom().nextBoolean()) {
+                                    BlockPos offsetPos = groundPos.relative(direction);
+                                    if (level.getBlockState(offsetPos).isAir()) {
+                                        BlockState blockState = AetherIIBlocks.BRYALINN_MOSS_VINES.get().defaultBlockState().setValue(VineBlock.getPropertyForFace(direction.getOpposite()), true).setValue(BottomedVineBlock.AGE, 25 - level.getRandom().nextInt(2));
+                                        addHangingVine(context, offsetPos, blockState);
+                                    } else if (level.getBlockState(offsetPos).is(AetherIIBlocks.BRYALINN_MOSS_VINES.get()) && !level.getBlockState(offsetPos.below()).is(AetherIIBlocks.BRYALINN_MOSS_VINES.get())) {
+                                        BlockState blockState = level.getBlockState(offsetPos).setValue(VineBlock.getPropertyForFace(direction.getOpposite()), true).setValue(BottomedVineBlock.AGE, 25 - level.getRandom().nextInt(2));
+                                        addHangingVine(context, offsetPos, blockState);
                                     }
                                 }
                             }
+                            success = true;
                         }
                     }
                 }
             }
         }
-        return true;
+        return success;
     }
 
     public static void addHangingVine(FeaturePlaceContext<NoneFeatureConfiguration> context, BlockPos pos, BlockState blockState) {

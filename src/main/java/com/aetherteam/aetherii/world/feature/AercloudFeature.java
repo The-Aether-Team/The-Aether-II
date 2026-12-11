@@ -161,23 +161,25 @@ public class AercloudFeature extends Feature<AercloudConfiguration> {
         }
 
         if (placed) {
+            boolean success = false;
             for (BlockPos pos : blockPositions) {
                 if (level.getBlockState(pos).canBeReplaced()) {
                     this.setBlock(level, pos, state);
+                    success = true;
                 }
                 if (random.nextInt(3) == 0) {
                     BlockPos offsetPos = pos.offset(random.nextBoolean() ? 1 : -1, 0, 0);
                     if (ChunkPos.containing(origin).getChessboardDistance(ChunkPos.containing(offsetPos)) <= 1) {
                         if (level.getBlockState(offsetPos).canBeReplaced()) {
                             this.setBlock(level, offsetPos, state);
+                            success = true;
                         }
                     }
                 }
             }
-            return true;
-        } else {
-            return false;
+            return success;
         }
+        return false;
     }
 
     public boolean planCircle(ChunkPos originChunk, BlockPos center, float radius, Set<BlockPos> positions) {

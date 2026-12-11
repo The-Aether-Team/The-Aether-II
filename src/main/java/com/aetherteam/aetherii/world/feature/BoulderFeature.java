@@ -31,12 +31,10 @@ public class BoulderFeature extends Feature<BoulderConfiguration> {
         BoulderConfiguration config = context.config();
         float radius = config.radius() + config.variation().sample(random);
 
-        this.placeBoulder(level, generator, pos.relative(Direction.Plane.HORIZONTAL.getRandomDirection(random)), random, config, radius);
-
-        return true;
+        return this.placeBoulder(level, generator, pos.relative(Direction.Plane.HORIZONTAL.getRandomDirection(random)), random, config, radius);
     }
 
-    private void placeBoulder(WorldGenLevel level, ChunkGenerator generator, BlockPos pos, RandomSource random, BoulderConfiguration config, float radius) {
+    private boolean placeBoulder(WorldGenLevel level, ChunkGenerator generator, BlockPos pos, RandomSource random, BoulderConfiguration config, float radius) {
         ObjectArrayList<BlockPos> positions = new ObjectArrayList<>();
         ObjectArrayList<BlockPos> placements = new ObjectArrayList<>();
 
@@ -45,6 +43,7 @@ public class BoulderFeature extends Feature<BoulderConfiguration> {
         int limit = Math.round(radius);
 
         boolean canGenerate = true;
+        boolean success = false;
 
         for (int x = -limit; x < limit; x++) {
             for (int y = -limit; y < limit; y++) {
@@ -64,9 +63,7 @@ public class BoulderFeature extends Feature<BoulderConfiguration> {
         if (canGenerate) {
             positions.sort(Comparator.comparingInt(Vec3i::getY));
             for (BlockPos placementPos : positions) {
-                if (positions.contains(placementPos)) {
-                    placements.add(placementPos);
-                }
+                placements.add(placementPos);
                 if (random.nextInt(4) > 0) {
                     if (!positions.contains(placementPos.above()) && (level.getBlockState(placementPos.above()).is(AetherIITags.Blocks.SUPPORTS_BOULDER) || empty.test(placementPos.above()))) {
                         placements.add(placementPos.above());
@@ -79,13 +76,15 @@ public class BoulderFeature extends Feature<BoulderConfiguration> {
                 }
             }
 
-            placements.forEach((placementPos) -> {
+            for (BlockPos placementPos : placements) {
                 if (level.setBlock(placementPos, config.block().getState(level, random, placementPos), 3)) {
                     if (config.vegetationChance() > 0.0F && random.nextFloat() < config.vegetationChance()) {
                         config.vegetationFeature().ifPresent(placedFeatureHolder -> placedFeatureHolder.value().place(level, generator, random, placementPos.above()));
                     }
+                    success = true;
                 }
-            });
+            }
         }
+        return success;
     }
 }

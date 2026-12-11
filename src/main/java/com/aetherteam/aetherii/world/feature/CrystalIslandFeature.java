@@ -20,7 +20,7 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<CrystalIslandConfiguration> context) {
+    public boolean place(FeaturePlaceContext<CrystalIslandConfiguration> context) { //todo make turfs bigger by 1
         WorldGenLevel level = context.level();
         BlockPos pos = context.origin().below(2);
         CrystalIslandConfiguration config = context.config();
@@ -30,18 +30,22 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
         DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
         noise.mapAll(visitor);
 
+        boolean success = false;
+
         for (int i = config.height(); i > 0; --i) {
-            this.placeCrystalIsland(i, level, pos, context, config, noise, positions);
+            success = this.placeCrystalIsland(i, level, pos, context, config, noise, positions) || success;
         }
 
         config.treeFeature().value().place(level, context.chunkGenerator(), context.random(), pos);
         config.turfFeature().value().place(level, context.chunkGenerator(), context.random(), pos);
 
-        return true;
+        return success;
     }
 
-    public void placeCrystalIsland(int i, WorldGenLevel level, BlockPos pos, FeaturePlaceContext<CrystalIslandConfiguration> context, CrystalIslandConfiguration config, DensityFunction noise, Set<BlockPos> positions) {
-        this.placeDisk(level, new BlockPos(pos.getX(), pos.getY() - i, pos.getZ()), config.radius() - (float) (i / 2), positions);
+    public boolean placeCrystalIsland(int i, WorldGenLevel level, BlockPos pos, FeaturePlaceContext<CrystalIslandConfiguration> context, CrystalIslandConfiguration config, DensityFunction noise, Set<BlockPos> positions) {
+        boolean success = false;
+
+        this.planDisk(level, new BlockPos(pos.getX(), pos.getY() - i, pos.getZ()), config.radius() - (float) (i / 2), positions);
 
         for (BlockPos position : positions) {
             double density = noise.compute(new DensityFunction.SinglePointContext(position.getX(), position.getY(), position.getZ()));
@@ -53,26 +57,28 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
                     if (!oreState.isAir()) {
                         level.setBlock(position, oreState, 2);
                     }
+                    success = true;
                 }
             }
         }
+        return success;
     }
 
-    public void placeDisk(WorldGenLevel level, BlockPos center, float radius, Set<BlockPos> positions) {
+    public void planDisk(WorldGenLevel level, BlockPos center, float radius, Set<BlockPos> positions) {
         float radiusSq = radius * radius;
-        this.placeProvidedBlock(level, center, positions);
+        this.planProvidedBlock(level, center, positions);
         for (int z = 0; z < radius; z++) {
             for (int x = 0; x < radius; x++) {
                 if (x * x + z * z > radiusSq) continue;
-                this.placeProvidedBlock(level, center.offset(x, 0, z), positions);
-                this.placeProvidedBlock(level, center.offset(-x, 0, -z), positions);
-                this.placeProvidedBlock(level, center.offset(-z, 0, x), positions);
-                this.placeProvidedBlock(level, center.offset(z, 0, -x), positions);
+                this.planProvidedBlock(level, center.offset(x, 0, z), positions);
+                this.planProvidedBlock(level, center.offset(-x, 0, -z), positions);
+                this.planProvidedBlock(level, center.offset(-z, 0, x), positions);
+                this.planProvidedBlock(level, center.offset(z, 0, -x), positions);
             }
         }
     }
 
-    public void placeProvidedBlock(WorldGenLevel level, BlockPos pos, Set<BlockPos> positions) {
+    public void planProvidedBlock(WorldGenLevel level, BlockPos pos, Set<BlockPos> positions) {
         if (level.getBlockState(pos).isAir()) {
             positions.add(pos);
         }

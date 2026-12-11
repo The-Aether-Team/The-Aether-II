@@ -52,17 +52,17 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
         Set<BlockPos> sandPositions = new HashSet<>();
         Collection<BlockPos> pillarPositions = new HashSet<>();
 
-        this.placeCenterPillar(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, pillarPositions, sandPositions);
+        boolean success = this.placeCenterPillar(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, pillarPositions, sandPositions);
 
-        this.distributeSidePillars(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, 1, pillarPositions, sandPositions);
-        this.distributeSidePillars(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, -1, pillarPositions, sandPositions);
+        success = this.distributeSidePillars(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, 1, pillarPositions, sandPositions) || success;
+        success = this.distributeSidePillars(config, level, random, chunkGenerator, originChunk, pos, radius, baseHeight, additionalHeight, -1, pillarPositions, sandPositions) || success;
 
         this.placeSand(level, random, originChunk, pillarPositions, sandPositions);
 
-        return true;
+        return success;
     }
 
-    public void placeCenterPillar(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, float radius, int baseHeight, int additionalHeight, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
+    public boolean placeCenterPillar(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, float radius, int baseHeight, int additionalHeight, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
         Multimap<BlockPos, BlockPos> pillarDiscs = Multimaps.newMultimap(new HashMap<>(), HashSet::new);
 
         int height = random.nextInt(additionalHeight) + baseHeight;
@@ -77,7 +77,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                     radius + i * BlockPlacementUtil.shapeVariator(random, 0.05F)
             ));
             if (pillarDiscs.get(center).isEmpty()) {
-                return;
+                return false;
             }
         }
 
@@ -90,7 +90,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                     radius + i * 2F
             ));
             if (pillarDiscs.get(center).isEmpty()) {
-                return;
+                return false;
             }
         }
 
@@ -102,7 +102,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                 radius - 3
         ));
         if (pillarDiscs.get(center).isEmpty()) {
-            return;
+            return false;
         }
 
         pillarPositions.addAll(pillarDiscs.values());
@@ -110,20 +110,23 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
 
         ConfiguredFeature<?, ?> turf = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_CENTER_TURF).orElse(null)).value();
         turf.place(level, chunkGenerator, random, new BlockPos(pos.getX(), pos.getY() + height + (int) radius, pos.getZ()));
+
+        return true;
     }
 
-    public void distributeSidePillars(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, float radius, int baseHeight, int additionalHeight, int offsetMultiplier, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
-        this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions);
-        this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions);
+    public boolean distributeSidePillars(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, float radius, int baseHeight, int additionalHeight, int offsetMultiplier, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
+        boolean success = this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions);
+        success = this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions) || success;
         if (random.nextBoolean()) {
-            this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions);
+            success = this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions) || success;
         }
         if (random.nextBoolean()) {
-            this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions);
+            success = this.placeSidePillar(config, level, random, chunkGenerator, originChunk, new BlockPos(pos.getX() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier, pos.getY() + random.nextInt(additionalHeight + 2) + baseHeight, pos.getZ() + random.nextInt((int) (radius * 1.25F)) * offsetMultiplier), pillarPositions, sandPositions) || success;
         }
+        return success;
     }
 
-    public void placeSidePillar(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
+    public boolean placeSidePillar(FerrositePillarConfiguration config, WorldGenLevel level, RandomSource random, ChunkGenerator chunkGenerator, ChunkPos originChunk, BlockPos pos, Collection<BlockPos> pillarPositions, Set<BlockPos> sandPositions) {
         Multimap<BlockPos, BlockPos> pillarDiscs = Multimaps.newMultimap(new HashMap<>(), HashSet::new);
 
         float radius = random.nextInt(3) + 2.5F;
@@ -138,7 +141,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                     radius + i * BlockPlacementUtil.shapeVariator(random, 0.05F)
             ));
             if (pillarDiscs.get(center).isEmpty()) {
-                return;
+                return false;
             }
         }
 
@@ -151,7 +154,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                     radius + i * BlockPlacementUtil.shapeVariator(random, 2F)
             ));
             if (pillarDiscs.get(center).isEmpty()) {
-                return;
+                return false;
             }
         }
 
@@ -163,7 +166,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                 radius - 2
         ));
         if (pillarDiscs.get(center).isEmpty()) {
-            return;
+            return false;
         }
 
         pillarPositions.addAll(pillarDiscs.values());
@@ -171,6 +174,8 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
 
         ConfiguredFeature<?, ?> turf = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_SIDE_TURF).orElse(null)).value();
         turf.place(level, chunkGenerator, random, new BlockPos(pos.getX(), pos.getY() + (int) radius, pos.getZ()));
+
+        return true;
     }
 
     protected Set<BlockPos> prepareDisk(WorldGenLevel level, ChunkPos originChunk, BlockPos center, float radius) {

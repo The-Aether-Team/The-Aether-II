@@ -31,7 +31,9 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
         List<BlockPos> positions = new ArrayList<>(List.of(pos));
         Set<BlockPos> visited = new HashSet<>();
 
-        while (!positions.isEmpty()) {
+        boolean success = false;
+
+        while (!positions.isEmpty()) { //todo this while loop might be why this feature is performance intensive
             BlockPos storedPos = positions.removeLast();
             for (Direction direction : Direction.values()) {
                 BlockPos offsetPos = storedPos.relative(direction);
@@ -53,10 +55,10 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
             }
             if (level.getBlockState(storedPos).isAir()) {
                 level.setBlock(storedPos, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 3);
+                success = true;
             }
             visited.add(storedPos);
         }
-
-        return true;
+        return success;
     }
 }

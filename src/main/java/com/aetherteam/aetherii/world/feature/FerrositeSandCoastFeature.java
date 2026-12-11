@@ -40,67 +40,69 @@ public class FerrositeSandCoastFeature extends AbstractCoastFeature {
 
             this.prepareCoastDiscs(config, level, originChunk, coastPositions, coastDiscs, random);
 
-            this.generateBlocksAndVegetation(context, config, level, random, coastDiscs);
+            if (!coastDiscs.values().isEmpty()) {
+                this.generateBlocksAndVegetation(context, config, level, random, coastDiscs);
 
-            this.createFerrositeSandArcs(context, config, level, originChunk, origin, random, coastDiscs);
+                this.createFerrositeSandArcs(context, config, level, originChunk, origin, random, coastDiscs);
+
+                return true;
+            }
         }
-        return true;
+        return false;
     }
 
     public void createFerrositeSandArcs(FeaturePlaceContext<CoastConfiguration> context, CoastConfiguration config, WorldGenLevel level, ChunkPos originChunk, BlockPos originPos, RandomSource random, Multimap<BlockPos, BlockPos> coastDiscs) {
-        if (!coastDiscs.values().isEmpty()) {
-            BlockPos arcOrigin = null;
+        BlockPos arcOrigin = null;
 
-            for (BlockPos coastPos : coastDiscs.values()) {
-                if (coastPos.getY() == originPos.getY()
-                        && (!level.getBlockState(coastPos.north()).isSolid()
-                        || !level.getBlockState(coastPos.east()).isSolid()
-                        || !level.getBlockState(coastPos.south()).isSolid()
-                        || !level.getBlockState(coastPos.west()).isSolid())) {
-                    arcOrigin = coastPos;
-                    break;
-                }
+        for (BlockPos coastPos : coastDiscs.values()) {
+            if (coastPos.getY() == originPos.getY()
+                    && (!level.getBlockState(coastPos.north()).isSolid()
+                    || !level.getBlockState(coastPos.east()).isSolid()
+                    || !level.getBlockState(coastPos.south()).isSolid()
+                    || !level.getBlockState(coastPos.west()).isSolid())) {
+                arcOrigin = coastPos;
+                break;
+            }
+        }
+
+        if (arcOrigin != null && random.nextInt(8) != 0) {
+            LinkedHashSet<BlockPos> arcPositionSet = new LinkedHashSet<>(List.of(arcOrigin));
+
+            AbstractCoastFeature.planPath(level, originChunk, arcOrigin, arcPositionSet, arcPositionSet::add, config.avoidBlocks(), coastDiscs.keys().size() + 8);
+            AbstractCoastFeature.planPath(level, originChunk, arcOrigin, arcPositionSet, arcPositionSet::addFirst, config.avoidBlocks(), coastDiscs.keys().size() + 8);
+
+            List<BlockPos> arcPositionList = new ArrayList<>(arcPositionSet);
+            List<List<BlockPos>> segmentedArcPositions = new ArrayList<>();
+
+            int segmentCount = 1 + random.nextInt(3);
+            if (arcPositionList.size() > 30) {
+                segmentCount += 1;
             }
 
-            if (arcOrigin != null && random.nextInt(8) != 0) {
-                LinkedHashSet<BlockPos> arcPositionSet = new LinkedHashSet<>(List.of(arcOrigin));
-
-                AbstractCoastFeature.planPath(level, originChunk, arcOrigin, arcPositionSet, arcPositionSet::add, config.avoidBlocks(), coastDiscs.keys().size() + 8);
-                AbstractCoastFeature.planPath(level, originChunk, arcOrigin, arcPositionSet, arcPositionSet::addFirst, config.avoidBlocks(), coastDiscs.keys().size() + 8);
-
-                List<BlockPos> arcPositionList = new ArrayList<>(arcPositionSet);
-                List<List<BlockPos>> segmentedArcPositions = new ArrayList<>();
-
-                int segmentCount = 1 + random.nextInt(3);
-                if (arcPositionList.size() > 30) {
-                    segmentCount += 1;
+            int fromIndex = 0;
+            for (int i = 0; i < segmentCount; i++) {
+                int toIndex = fromIndex + random.nextInt(arcPositionList.size() - fromIndex);
+                if (toIndex == arcPositionList.size()) {
+                    toIndex -= random.nextInt(arcPositionList.size() / 4);
                 }
-
-                int fromIndex = 0;
-                for (int i = 0; i < segmentCount; i++) {
-                    int toIndex = fromIndex + random.nextInt(arcPositionList.size() - fromIndex);
-                    if (toIndex == arcPositionList.size()) {
-                        toIndex -= random.nextInt(arcPositionList.size() / 4);
-                    }
-                    if (i == segmentCount - 1) {
-                        toIndex = arcPositionList.size();
-                    }
-                    List<BlockPos> subList = arcPositionList.subList(fromIndex, toIndex);
-                    segmentedArcPositions.add(subList);
-                    fromIndex = toIndex;
+                if (i == segmentCount - 1) {
+                    toIndex = arcPositionList.size();
                 }
+                List<BlockPos> subList = arcPositionList.subList(fromIndex, toIndex);
+                segmentedArcPositions.add(subList);
+                fromIndex = toIndex;
+            }
 
-                if (segmentedArcPositions.size() > 1 && random.nextInt(6) == 0) {
-                    segmentedArcPositions.remove(random.nextInt(segmentedArcPositions.size()));
-                }
+            if (segmentedArcPositions.size() > 1 && random.nextInt(6) == 0) {
+                segmentedArcPositions.remove(random.nextInt(segmentedArcPositions.size()));
+            }
 
-                for (List<BlockPos> arcSegment : segmentedArcPositions) {
-                    Multimap<BlockPos, BlockPos> arcDiscs = Multimaps.newMultimap(new HashMap<>(), HashSet::new);
+            for (List<BlockPos> arcSegment : segmentedArcPositions) {
+                Multimap<BlockPos, BlockPos> arcDiscs = Multimaps.newMultimap(new HashMap<>(), HashSet::new);
 
-                    this.prepareArcDiscs(level, originChunk, arcSegment, arcDiscs);
+                this.prepareArcDiscs(level, originChunk, arcSegment, arcDiscs);
 
-                    this.generateBlocksAndVegetation(context, config, level, random, arcDiscs);
-                }
+                this.generateBlocksAndVegetation(context, config, level, random, arcDiscs);
             }
         }
     }

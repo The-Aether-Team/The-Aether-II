@@ -71,6 +71,8 @@ public class HedgeFeature extends Feature<HedgeConfiguration> {
         }
 
         if (basePositions.size() > 2) {
+            boolean success = false;
+
             for (int i = 0; i < basePositions.size(); i++) {
                 BlockPos basePos = basePositions.get(i);
                 int max = basePositions.size() - 1;
@@ -83,6 +85,7 @@ public class HedgeFeature extends Feature<HedgeConfiguration> {
                     BlockPos abovePos = basePos.above(above);
                     if (!level.getBlockState(abovePos).isSolid()) {
                         this.setBlock(level, abovePos, config.block().getState(level, random, abovePos));
+                        success = true;
                     }
                 }
 
@@ -96,17 +99,19 @@ public class HedgeFeature extends Feature<HedgeConfiguration> {
                                 BlockPos abovePos = offsetPos.above(above);
                                 if (!level.getBlockState(abovePos).isSolid()) {
                                     this.setBlock(level, abovePos, config.block().getState(level, random, abovePos));
+                                    success = true;
                                 }
                                 if (above == 0 && !level.getBlockState(offsetPos.below()).isSolid()) {
                                     BlockPos belowPos = offsetPos.below();
                                     this.setBlock(level, belowPos, config.block().getState(level, random, belowPos));
+                                    success = true;
                                 }
                             }
                         }
                     }
                 }
             }
-            return true;
+            return success;
         }
         return false;
     }

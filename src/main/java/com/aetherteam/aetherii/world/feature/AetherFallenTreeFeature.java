@@ -26,11 +26,10 @@ public class AetherFallenTreeFeature extends Feature<AetherFallenTreeConfigurati
     }
 
     public boolean place(FeaturePlaceContext<AetherFallenTreeConfiguration> context) {
-        this.placeFallenTree(context.config(), context.origin(), context.level(), context.random());
-        return true;
+        return this.placeFallenTree(context.config(), context.origin(), context.level(), context.random());
     }
 
-    private void placeFallenTree(AetherFallenTreeConfiguration config, BlockPos origin, WorldGenLevel level, RandomSource random) {
+    private boolean placeFallenTree(AetherFallenTreeConfiguration config, BlockPos origin, WorldGenLevel level, RandomSource random) {
         BlockPos.MutableBlockPos topPos = origin.mutable();
         this.placeStump(config, level, config.stumpHeight.sample(random), random, topPos);
         Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
@@ -53,8 +52,10 @@ public class AetherFallenTreeFeature extends Feature<AetherFallenTreeConfigurati
             this.setGroundHeightForFallenLogStartPos(level, logStartPos);
             if (this.canPlaceEntireFallenLog(level, logLength, logStartPos, direction)) {
                 this.placeFallenLog(config, level, random, logLength, logStartPos, direction);
+                return true;
             }
         }
+        return false;
     }
 
     private void setGroundHeightForFallenLogStartPos(WorldGenLevel level, BlockPos.MutableBlockPos logStartPos) {

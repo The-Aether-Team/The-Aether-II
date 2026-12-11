@@ -31,47 +31,51 @@ public class MoaNestFeature extends Feature<MoaNestConfiguration> {
         MoaNestConfiguration config = context.config();
         float radius = random.nextInt(config.additionalRadius()) + config.baseRadius();
 
-        placeNest(level, config.nestBlock(), pos.below(), radius, random);
-        placeNest(level, config.nestBlock(), pos, radius + 1.0F, random);
-        placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos, radius, random);
+        boolean success = placeNest(level, config.nestBlock(), pos.below(), radius, random);
+        success = placeNest(level, config.nestBlock(), pos, radius + 1.0F, random) || success;
+        success = placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos, radius, random) || success;
 
-        placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos.above(), radius + 1, random);
-        placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos.above(2), radius, random);
+        success = placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos.above(), radius + 1, random) || success;
+        success = placeNest(level, BlockStateProvider.simple(Blocks.AIR), pos.above(2), radius, random) || success;
 
-        Moa.KeratinColor keratinColor = Moa.KeratinColor.getRandom(random, false);
-        Moa.EyeColor eyeColor = Moa.EyeColor.getRandom(random, false);
-        Moa.FeatherColor featherColor = Moa.FeatherColor.getRandom(random, false);
-        Moa.FeatherShape featherShape = Moa.FeatherShape.getRandom(random, false);
-        this.setBlock(level, pos, AetherIIBlocks.MOA_EGG.get().defaultBlockState().setValue(MoaEggBlock.KERATIN, keratinColor).setValue(MoaEggBlock.EYES, eyeColor).setValue(MoaEggBlock.FEATHERS, featherColor).setValue(MoaEggBlock.FEATHER_SHAPE, featherShape).setValue(MoaEggBlock.WILD, true));
-        if (config.spawnMoas()) {
-            for (int i = 0; i < 1; i++) {
-                Moa moa = AetherIIEntityTypes.MOA.get().create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
-                assert moa != null;
-                moa.setPos(pos.getCenter().add(i, 0, i));
-                MoaAi.initMoaHomeMemories(moa, level.getRandom());
-                moa.setBaby(false);
-                moa.setKeratinColor(keratinColor);
-                moa.setEyeColor(eyeColor);
-                moa.setFeatherColor(featherColor);
-                moa.setFeatherShape(featherShape);
-                level.addFreshEntity(moa);
+        if (success) {
+            if (config.spawnMoas()) {
+                Moa.KeratinColor keratinColor = Moa.KeratinColor.getRandom(random, false);
+                Moa.EyeColor eyeColor = Moa.EyeColor.getRandom(random, false);
+                Moa.FeatherColor featherColor = Moa.FeatherColor.getRandom(random, false);
+                Moa.FeatherShape featherShape = Moa.FeatherShape.getRandom(random, false);
+                this.setBlock(level, pos, AetherIIBlocks.MOA_EGG.get().defaultBlockState().setValue(MoaEggBlock.KERATIN, keratinColor).setValue(MoaEggBlock.EYES, eyeColor).setValue(MoaEggBlock.FEATHERS, featherColor).setValue(MoaEggBlock.FEATHER_SHAPE, featherShape).setValue(MoaEggBlock.WILD, true));
+                for (int i = 0; i < 1; i++) {
+                    Moa moa = AetherIIEntityTypes.MOA.get().create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+                    assert moa != null;
+                    moa.setPos(pos.getCenter().add(i, 0, i));
+                    MoaAi.initMoaHomeMemories(moa, level.getRandom());
+                    moa.setBaby(false);
+                    moa.setKeratinColor(keratinColor);
+                    moa.setEyeColor(eyeColor);
+                    moa.setFeatherColor(featherColor);
+                    moa.setFeatherShape(featherShape);
+                    level.addFreshEntity(moa);
+                }
             }
+            return true;
         }
-        return true;
+        return success;
     }
 
-    public static void placeNest(WorldGenLevel level, BlockStateProvider blockProvider, BlockPos center, float radius, RandomSource random) {
+    public static boolean placeNest(WorldGenLevel level, BlockStateProvider blockProvider, BlockPos center, float radius, RandomSource random) {
         float radiusSq = radius * radius;
-        placeNestBlock(level, blockProvider, center, random);
+        boolean success = placeNestBlock(level, blockProvider, center, random);
         for (int z = 0; z < radius; z++) {
             for (int x = 0; x < radius; x++) {
                 if (x * x + z * z > radiusSq) continue;
-                placeNestBlock(level, blockProvider, center.offset(x, 0, z), random);
-                placeNestBlock(level, blockProvider, center.offset(-x, 0, -z), random);
-                placeNestBlock(level, blockProvider, center.offset(-z, 0, x), random);
-                placeNestBlock(level, blockProvider, center.offset(z, 0, -x), random);
+                success = placeNestBlock(level, blockProvider, center.offset(x, 0, z), random) || success;
+                success = placeNestBlock(level, blockProvider, center.offset(-x, 0, -z), random) || success;
+                success = placeNestBlock(level, blockProvider, center.offset(-z, 0, x), random) || success;
+                success = placeNestBlock(level, blockProvider, center.offset(z, 0, -x), random) || success;
             }
         }
+        return success;
     }
 
     @SuppressWarnings("UnusedReturnValue")
