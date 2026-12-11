@@ -275,7 +275,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GRAVITITE = createKey("ore_gravitite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_CORROBONITE = createKey("ore_corrobonite");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_OPEN = createKey("ore_hestveil_open");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_BURIED = createKey("ore_hestveil_buried");
 
 
@@ -2040,7 +2039,6 @@ public class HolyIslesConfiguredFeatures {
         register(context, ORE_GRAVITITE, Feature.ORE, new OreConfiguration(gravitite, 5));
         register(context, ORE_CORROBONITE, AetherIIFeatures.CORROBONITE_ORE.get(), new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.CORROBONITE_ORE.get().defaultBlockState(), 5));
 
-        register(context, ORE_HESTVEIL_OPEN, AetherIIFeatures.HESTVEIL.get());
         register(context, ORE_HESTVEIL_BURIED, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 16, 1.0F));
     }
 

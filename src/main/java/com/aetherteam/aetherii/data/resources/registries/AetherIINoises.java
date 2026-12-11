@@ -31,6 +31,7 @@ public class AetherIINoises {
     public static final ResourceKey<NormalNoise.NoiseParameters> MYCELIAL_DIRT = createKey("mycelial_dirt");
     public static final ResourceKey<NormalNoise.NoiseParameters> ARCTIC_SNOW = createKey("arctic_snow");
     public static final ResourceKey<NormalNoise.NoiseParameters> QUICKSOIL_IRRADIATED = createKey("quicksoil_irradiated");
+    public static final ResourceKey<NormalNoise.NoiseParameters> HESTVEIL = createKey("hestveil");
 
     private static ResourceKey<NormalNoise.NoiseParameters> createKey(String name) {
         return ResourceKey.create(Registries.NOISE, Identifier.fromNamespaceAndPath(AetherII.MODID, name));
@@ -60,6 +61,7 @@ public class AetherIINoises {
         register(context, MYCELIAL_DIRT, -2, -2.0, 4.0, 1.0);
         register(context, ARCTIC_SNOW, -5, 1.0, 0.0, 0.5, 0.5, 0.0, 0.0);
         register(context, QUICKSOIL_IRRADIATED, -4, 1.0, 0.5, 0.0, 0.0, 0.0);
+        register(context, HESTVEIL, -4, 2.0, 0.5);
     }
 
     public static void register(BootstrapContext<NormalNoise.NoiseParameters> context, ResourceKey<NormalNoise.NoiseParameters> key, int firstOctave, double firstAmplitude, double... amplitudes) {

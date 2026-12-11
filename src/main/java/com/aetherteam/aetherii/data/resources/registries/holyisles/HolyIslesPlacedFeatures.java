@@ -178,7 +178,6 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ORE_GRAVITITE = createKey("ore_gravitite");
     public static final ResourceKey<PlacedFeature> ORE_CORROBONITE = createKey("ore_corrobonite");
 
-    public static final ResourceKey<PlacedFeature> ORE_HESTVEIL_OPEN = createKey("ore_hestveil_open");
     public static final ResourceKey<PlacedFeature> ORE_HESTVEIL_BURIED = createKey("ore_hestveil_buried");
 
 
@@ -1162,17 +1161,6 @@ public class HolyIslesPlacedFeatures {
         register(context, ORE_CORROBONITE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_CORROBONITE),
                 HolyIslesPlacementBuilders.commonOrePlacement(3, HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-65), VerticalAnchor.aboveBottom(65), 35))));
 
-        register(context, ORE_HESTVEIL_OPEN, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_HESTVEIL_OPEN),
-                CountPlacement.of(16),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-64), VerticalAnchor.aboveBottom(96))),
-                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
-                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
-                new StructureBlacklistFilter(AetherIITags.Structures.ALKAHEST_POOL_BLACKLIST_FILTER),
-                BiomeFilter.biome()
-        );
         register(context, ORE_HESTVEIL_BURIED, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_HESTVEIL_BURIED),
                 CountPlacement.of(4),
                 InSquarePlacement.spread(),

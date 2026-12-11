@@ -235,6 +235,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
     @Override
     protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
+        NormalNoise hestveilNoise = context.randomState().getOrCreateNoise(configuration.hestveilNoise);
         BlockState blockState = chunk.getBlockState(blockPos);
         if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration)) {
             return false;
@@ -243,6 +244,21 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
             if (state == null) {
                 return false;
             } else {
+                if (state.getFluidState().isEmpty()) {
+                    double noiseValue = hestveilNoise.getValue(blockPos.getX(), blockPos.getY(), blockPos.getZ());
+                    if (noiseValue < -0.5) {
+                        state = AetherIIBlocks.HESTVEIL.get().defaultBlockState();
+                    }
+                    /* //todo elevation limiting; heightmap limiting
+
+                HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-64), VerticalAnchor.aboveBottom(96))),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
+                BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.DOWN, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 4)),
+                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
+                new StructureBlacklistFilter(AetherIITags.Structures.ALKAHEST_POOL_BLACKLIST_FILTER),
+                     */
+                }
                 chunk.setBlockState(blockPos, state);
                 if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
                     chunk.markPosForPostprocessing(blockPos);
