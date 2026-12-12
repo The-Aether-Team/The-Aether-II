@@ -10,6 +10,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -58,9 +59,8 @@ public class LakeWorldCarver extends WorldCarver<LakeCarverConfiguration> {
                 int xCoord = chunkX + x;
                 int zCoord = chunkZ + z;
 
-//                double yOffset = Objects.requireNonNull(chunk.getLevel().getServer().getLevel(AetherIIDimensions.AETHER_HOLY_ISLES_LEVEL)).getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
-   //             int height = (int) (config.height.minInclusive() + yOffset * -1); //todo
-                int height = config.height.minInclusive();
+                double yOffset = context.randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
+                int height = (int) (config.height.minInclusive() + yOffset * -1); //todo
                 BlockPos layerPos = new BlockPos(xCoord, height, zCoord);
 
                 if (!config.frozen) {
@@ -68,24 +68,26 @@ public class LakeWorldCarver extends WorldCarver<LakeCarverConfiguration> {
                 }
 
                 placeShoreLayer(config, chunk, layerPos, noiseStartValue, 1.0);
-                placeLakeLayer(config, chunk, layerPos.below(1), noiseStartValue + 0.025, 0.8);
-                placeLakeLayer(config, chunk, layerPos.below(2), noiseStartValue + 0.04, 0.75);
-                placeLakeLayer(config, chunk, layerPos.below(3), noiseStartValue + 0.045, 0.7);
-                placeLakeLayer(config, chunk, layerPos.below(4), noiseStartValue + 0.05, 0.625);
-                placeLakeLayer(config, chunk, layerPos.below(5), noiseStartValue + 0.055, 0.55);
-                placeLakeLayer(config, chunk, layerPos.below(6), noiseStartValue + 0.06, 0.475);
-                placeLakeLayer(config, chunk, layerPos.below(7), noiseStartValue + 0.065, 0.4);
-                placeLakeLayer(config, chunk, layerPos.below(8), noiseStartValue + 0.07, 0.3);
-                placeLakeLayer(config, chunk, layerPos.below(9), noiseStartValue + 0.075, 0.2);
-                placeLakeLayer(config, chunk, layerPos.below(10), noiseStartValue + 0.082, 0.1);
-                placeLakeLayer(config, chunk, layerPos.below(11), noiseStartValue + 0.05, 0.035);
+                placeLakeLayer(config, chunk, layerPos, 1, noiseStartValue + 0.025, 0.8);
+                placeLakeLayer(config, chunk, layerPos, 2, noiseStartValue + 0.04, 0.75);
+                placeLakeLayer(config, chunk, layerPos, 3, noiseStartValue + 0.045, 0.7);
+                placeLakeLayer(config, chunk, layerPos, 4, noiseStartValue + 0.05, 0.625);
+                placeLakeLayer(config, chunk, layerPos, 5, noiseStartValue + 0.055, 0.55);
+                placeLakeLayer(config, chunk, layerPos, 6, noiseStartValue + 0.06, 0.475);
+                placeLakeLayer(config, chunk, layerPos, 7, noiseStartValue + 0.065, 0.4);
+                placeLakeLayer(config, chunk, layerPos, 8, noiseStartValue + 0.07, 0.3);
+                placeLakeLayer(config, chunk, layerPos, 9, noiseStartValue + 0.075, 0.2);
+                placeLakeLayer(config, chunk, layerPos, 10, noiseStartValue + 0.082, 0.1);
+                placeLakeLayer(config, chunk, layerPos, 11, noiseStartValue + 0.05, 0.035);
             }
         }
         return true;
     }
 
     @SuppressWarnings("deprecation")
-    public void placeLakeLayer(LakeCarverConfiguration config, ChunkAccess chunk, BlockPos pos, double noiseValue, double floorNoiseValue) {
+    public void placeLakeLayer(LakeCarverConfiguration config, ChunkAccess chunk, BlockPos layerPos, int offset, double noiseValue, double floorNoiseValue) {
+        BlockPos pos = layerPos.below(offset);
+
         DensityFunction lakeNoise = config.lakeNoise;
         DensityFunction lakeFloorNoise = config.lakeFloorNoise;
         DensityFunction lakeBarrierNoise = config.lakeBarrierNoise;
@@ -99,7 +101,7 @@ public class LakeWorldCarver extends WorldCarver<LakeCarverConfiguration> {
         double density = lakeNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double floor = lakeFloorNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double barrier = lakeBarrierNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        int thickness = calculateThickness(barrier, pos.getY(), config.height.value());
+        int thickness = calculateThickness(barrier, pos.getY(), config.height.value()) + offset;
 
         // Determines the block to place at specific noise values
         if (density > noiseValue && density < 1.5) {
@@ -186,7 +188,7 @@ public class LakeWorldCarver extends WorldCarver<LakeCarverConfiguration> {
         DensityFunction lakeNoise = config.lakeNoise;
         DensityFunction shoreNoise = config.shoreNoise;
 
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(Objects.requireNonNull(Objects.requireNonNull(Objects.requireNonNull(chunk.getLevel()).getServer()).getLevel(AetherIIDimensions.AETHER_HOLY_ISLES_LEVEL)).getSeed()); //todo
+        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(0); //todo
 
         lakeNoise.mapAll(visitor);
         shoreNoise.mapAll(visitor);
