@@ -48,6 +48,11 @@
       }
     },
     {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR_WG",
+      "max_inclusive": 0
+    },
+    {
       "type": "minecraft:environment_scan",
       "direction_of_search": "down",
       "max_steps": 8,

@@ -22,6 +22,11 @@
       }
     },
     {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR_WG",
+      "max_inclusive": 0
+    },
+    {
       "type": "minecraft:environment_scan",
       "allowed_search_condition": {
         "type": "minecraft:matching_block_tag",
