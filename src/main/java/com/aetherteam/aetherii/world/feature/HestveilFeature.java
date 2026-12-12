@@ -38,13 +38,7 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
                     for (int z = -4; z < 4; z++) {
                         if (x * x + y * y + z * z < (2 + i) * (2 + j)) {
                             BlockPos pos = center.offset(x, y, z);
-                            if (level.getBlockState(pos).isSolid()
-                                    && level.getBlockState(pos.north()).isSolid()
-                                    && level.getBlockState(pos.south()).isSolid()
-                                    && level.getBlockState(pos.east()).isSolid()
-                                    && level.getBlockState(pos.west()).isSolid()
-                                    && level.getBlockState(pos.above()).isSolid()
-                                    && level.getBlockState(pos.below()).isSolid()) {
+                            if (level.getBlockState(pos).isSolid()) {
                                 hestveilPositions.add(pos);
                             }
                         }
@@ -58,13 +52,7 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
                 for (int z = -4; z < 4; z++) {
                     if (x * x + y * y + z * z < 3 * 3) {
                         BlockPos pos = origin.offset(x, y, z);
-                        if (level.getBlockState(pos).isSolid()
-                                && level.getBlockState(pos.north()).isSolid()
-                                && level.getBlockState(pos.south()).isSolid()
-                                && level.getBlockState(pos.east()).isSolid()
-                                && level.getBlockState(pos.west()).isSolid()
-                                && level.getBlockState(pos.above()).isSolid()
-                                && level.getBlockState(pos.below()).isSolid()) {
+                        if (level.getBlockState(pos).isSolid()) {
                             hestveilPositions.add(pos);
                         }
                     }
@@ -74,7 +62,14 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
 
         if (!hestveilPositions.isEmpty()) {
             for (BlockPos hestveilPos : hestveilPositions) {
-                level.setBlock(hestveilPos, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 1 | 2);
+                if ((hestveilPositions.contains(hestveilPos.north()) || level.getBlockState(hestveilPos.north()).isSolid())
+                        && (hestveilPositions.contains(hestveilPos.east()) || level.getBlockState(hestveilPos.east()).isSolid())
+                        && (hestveilPositions.contains(hestveilPos.south()) || level.getBlockState(hestveilPos.south()).isSolid())
+                        && (hestveilPositions.contains(hestveilPos.west()) || level.getBlockState(hestveilPos.west()).isSolid())
+                        && (hestveilPositions.contains(hestveilPos.above()) || level.getBlockState(hestveilPos.above()).isSolid())
+                        && (hestveilPositions.contains(hestveilPos.below()) || level.getBlockState(hestveilPos.below()).isSolid())) {
+                    level.setBlock(hestveilPos, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 2);
+                }
             }
             return true;
         }
