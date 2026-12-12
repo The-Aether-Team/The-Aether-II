@@ -47,8 +47,8 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                     placeShore(context, layerPos);
                 }
 
-                placeShoreLayer(context, layerPos, noiseStartValue, 1.0);
-                placeLakeLayer(context, layerPos.below(1), noiseStartValue + 0.025, 0.8);
+                placeShoreLayer(context, layerPos, noiseStartValue, 2.0);
+                placeLakeLayer(context, layerPos.below(1), noiseStartValue + 0.025, 2.0);
                 placeLakeLayer(context, layerPos.below(2), noiseStartValue + 0.04, 0.75);
                 placeLakeLayer(context, layerPos.below(3), noiseStartValue + 0.045, 0.7);
                 placeLakeLayer(context, layerPos.below(4), noiseStartValue + 0.05, 0.625);
@@ -186,7 +186,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         if (density > config.shoreStartValue() + shore) {
             if (level.getBlockState(pos.below()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS) && level.getBlockState(pos.above()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS)) {
                 this.setBlock(level, pos.below(), config.shoreBlock().getState(level, context.random(), pos.below()));
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < 5; i++) {
                     this.setBlock(level, new BlockPos(pos.getX(), pos.getY() + i, pos.getZ()), Blocks.AIR.defaultBlockState());
                 }
             }
