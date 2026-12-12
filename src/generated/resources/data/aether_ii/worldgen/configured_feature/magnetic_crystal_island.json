@@ -1,25 +1,11 @@
 {
   "type": "aether_ii:crystal_island",
   "config": {
-    "base_state": {
-      "type": "aether_ii:density_function_provider",
-      "function": "aether_ii:holy_isles/strata/ferrosite",
-      "options": [
-        {
-          "block": {
-            "Name": "aether_ii:ferrosite"
-          },
-          "max": 1.0,
-          "min": -0.1
-        },
-        {
-          "block": {
-            "Name": "aether_ii:rusted_ferrosite"
-          },
-          "max": -0.1,
-          "min": -1.0
-        }
-      ]
+    "dirt_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:aether_dirt"
+      }
     },
     "height": 8,
     "incline_factor": 0.15,
@@ -49,7 +35,67 @@
     },
     "radius": 6.0,
     "scatter_factor": 0.15,
+    "stone_state": {
+      "type": "aether_ii:density_function_provider",
+      "function": "aether_ii:holy_isles/strata/ferrosite",
+      "options": [
+        {
+          "block": {
+            "Name": "aether_ii:ferrosite"
+          },
+          "max": 1.0,
+          "min": -0.1
+        },
+        {
+          "block": {
+            "Name": "aether_ii:rusted_ferrosite"
+          },
+          "max": -0.1,
+          "min": -1.0
+        }
+      ]
+    },
+    "surface_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:aether_grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
     "tree_feature": "aether_ii:crystalroot",
-    "turf_feature": "aether_ii:magnetic_crystal_island_turf"
+    "vegetation_chance": 0.7,
+    "vegetation_feature": {
+      "feature": "aether_ii:magnetic_crystal_island_flower_patch",
+      "placement": [
+        {
+          "type": "minecraft:random_offset",
+          "xz_spread": 0,
+          "y_spread": 1
+        },
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ],
+                "tag": "aether_ii:supports_aether_plant"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "tag": "minecraft:air"
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 }

@@ -39,8 +39,12 @@ public class QuicksoilCoastFeature extends AbstractCoastFeature {
 
             this.prepareCoastDiscs(config, level, originChunk, coastPositions, coastDiscs, random);
 
-            this.generateBlocksAndVegetation(context, config, level, random, coastDiscs);
+            if (!coastDiscs.values().isEmpty()) {
+                this.generateBlocksAndVegetation(context, config, level, random, coastDiscs);
+
+                return true;
+            }
         }
-        return true;
+        return false;
     }
 }

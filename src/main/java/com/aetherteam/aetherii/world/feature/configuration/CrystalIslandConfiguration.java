@@ -9,13 +9,18 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-public record CrystalIslandConfiguration(BlockStateProvider baseState, BlockStateProvider oreState, DensityFunction noise, Holder<ConfiguredFeature<?, ?>> treeFeature, Holder<ConfiguredFeature<?, ?>> turfFeature, float radius, int height, float inclineFactor, float scatterFactor) implements FeatureConfiguration {
+import java.util.Optional;
+
+public record CrystalIslandConfiguration(BlockStateProvider surfaceState, BlockStateProvider dirtState, BlockStateProvider stoneState, BlockStateProvider oreState, DensityFunction noise, Holder<ConfiguredFeature<?, ?>> treeFeature, Optional<Holder<PlacedFeature>> vegetationFeature, float vegetationChance, float radius, int height, float inclineFactor, float scatterFactor) implements FeatureConfiguration {
     public static final Codec<CrystalIslandConfiguration> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
-            BlockStateProvider.CODEC.fieldOf("base_state").forGetter(CrystalIslandConfiguration::baseState),
+            BlockStateProvider.CODEC.fieldOf("surface_state").forGetter(CrystalIslandConfiguration::surfaceState),
+            BlockStateProvider.CODEC.fieldOf("dirt_state").forGetter(CrystalIslandConfiguration::dirtState),
+            BlockStateProvider.CODEC.fieldOf("stone_state").forGetter(CrystalIslandConfiguration::stoneState),
             BlockStateProvider.CODEC.fieldOf("ore_state").forGetter(CrystalIslandConfiguration::oreState),
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("noise").forGetter(CrystalIslandConfiguration::noise),
             ConfiguredFeature.CODEC.fieldOf("tree_feature").forGetter(CrystalIslandConfiguration::treeFeature),
-            ConfiguredFeature.CODEC.fieldOf("turf_feature").forGetter(CrystalIslandConfiguration::turfFeature),
+            PlacedFeature.CODEC.optionalFieldOf("vegetation_feature").forGetter(CrystalIslandConfiguration::vegetationFeature),
+            Codec.floatRange(0.0F, 1.0F).fieldOf("vegetation_chance").forGetter(CrystalIslandConfiguration::vegetationChance),
             Codec.FLOAT.fieldOf("radius").forGetter(CrystalIslandConfiguration::radius),
             Codec.INT.fieldOf("height").forGetter(CrystalIslandConfiguration::height),
             Codec.FLOAT.fieldOf("incline_factor").forGetter(CrystalIslandConfiguration::inclineFactor),

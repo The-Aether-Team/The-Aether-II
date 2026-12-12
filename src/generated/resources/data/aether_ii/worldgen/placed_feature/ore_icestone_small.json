@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 6
+      "count": 16
     },
     {
       "type": "minecraft:in_square"
@@ -19,6 +19,11 @@
           "above_bottom": 0
         }
       }
+    },
+    {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR_WG",
+      "max_inclusive": -2
     },
     {
       "type": "minecraft:biome"

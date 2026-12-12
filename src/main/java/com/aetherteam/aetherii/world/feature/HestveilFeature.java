@@ -1,21 +1,16 @@
 package com.aetherteam.aetherii.world.feature;
 
-import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import org.joml.Vector3i;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
     public HestveilFeature(Codec<NoneFeatureConfiguration> codec) {
@@ -24,39 +19,66 @@ public class HestveilFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        BlockPos pos = context.origin();
         WorldGenLevel level = context.level();
+        BlockPos origin = context.origin();
         RandomSource random = context.random();
 
-        List<BlockPos> positions = new ArrayList<>(List.of(pos));
-        Set<BlockPos> visited = new HashSet<>();
+        List<BlockPos> hestveilPositions = new ArrayList<>();
 
-        while (!positions.isEmpty()) {
-            BlockPos storedPos = positions.removeLast();
-            for (Direction direction : Direction.values()) {
-                BlockPos offsetPos = storedPos.relative(direction);
-                if (Vector3i.distance(pos.getX(), 0, pos.getZ(), offsetPos.getX(), 0, offsetPos.getZ()) <= 4 + random.nextInt(5) && level.getBlockState(offsetPos).isAir() && !visited.contains(offsetPos)) {
-                    boolean betweenCeiling = false;
-                    boolean betweenFloor = false;
-                    for (int y = 0; y < 8; y++) {
-                        if (level.getBlockState(offsetPos.above(y)).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
-                            betweenCeiling = true;
+        Iterable<BlockPos> randomPositions = random.nextInt(4) == 0
+                ? BlockPos.randomInCube(random, 15, origin, 2)
+                : BlockPos.randomInCube(random, 5, origin, 1);
+
+        randomPositions.forEach(center -> {
+            int i = random.nextInt(2);
+            int j = random.nextInt(2);
+
+            for (int x = -4; x < 4; x++) {
+                for (int y = -4; y < 4; y++) {
+                    for (int z = -4; z < 4; z++) {
+                        if (x * x + y * y + z * z < (2 + i) * (2 + j)) {
+                            BlockPos pos = center.offset(x, y, z);
+                            if (level.getBlockState(pos).isSolid()
+                                    && level.getBlockState(pos.north()).isSolid()
+                                    && level.getBlockState(pos.south()).isSolid()
+                                    && level.getBlockState(pos.east()).isSolid()
+                                    && level.getBlockState(pos.west()).isSolid()
+                                    && level.getBlockState(pos.above()).isSolid()
+                                    && level.getBlockState(pos.below()).isSolid()) {
+                                hestveilPositions.add(pos);
+                            }
                         }
-                        if (level.getBlockState(offsetPos.below(y)).is(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS)) {
-                            betweenFloor = true;
-                        }
-                    }
-                    if (betweenCeiling && betweenFloor) {
-                        positions.add(offsetPos);
                     }
                 }
             }
-            if (level.getBlockState(storedPos).isAir()) {
-                level.setBlock(storedPos, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 3);
+        });
+
+        for (int x = -4; x < 4; x++) {
+            for (int y = -4; y < 4; y++) {
+                for (int z = -4; z < 4; z++) {
+                    if (x * x + y * y + z * z < 3 * 3) {
+                        BlockPos pos = origin.offset(x, y, z);
+                        if (level.getBlockState(pos).isSolid()
+                                && level.getBlockState(pos.north()).isSolid()
+                                && level.getBlockState(pos.south()).isSolid()
+                                && level.getBlockState(pos.east()).isSolid()
+                                && level.getBlockState(pos.west()).isSolid()
+                                && level.getBlockState(pos.above()).isSolid()
+                                && level.getBlockState(pos.below()).isSolid()) {
+                            hestveilPositions.add(pos);
+                        }
+                    }
+                }
             }
-            visited.add(storedPos);
         }
 
-        return true;
+        if (!hestveilPositions.isEmpty()) {
+            for (BlockPos hestveilPos : hestveilPositions) {
+                level.setBlock(hestveilPos, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 1 | 2);
+            }
+            return true;
+        }
+
+        return false;
     }
 }
