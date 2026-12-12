@@ -12,14 +12,16 @@
     "minecraft:visual/sky_color": "#9cb4fd",
     "minecraft:visual/water_fog_color": "#55708a"
   },
-  "carvers": "aether_ii:holy_isles_cave",
+  "carvers": [
+    "aether_ii:holy_isles_cave",
+    "aether_ii:lake"
+  ],
   "downfall": 0.6,
   "effects": {
     "water_color": "#a2d5f2"
   },
   "features": [
     [
-      "aether_ii:noise_lake",
       "aether_ii:cloud_sea"
     ],
     [

@@ -12,7 +12,7 @@
     "minecraft:visual/sky_color": "#9cb4fd",
     "minecraft:visual/water_fog_color": "#55708a"
   },
-  "carvers": [],
+  "carvers": "aether_ii:lake",
   "creature_spawn_probability": 0.218,
   "downfall": 0.5,
   "effects": {
@@ -21,7 +21,6 @@
   "features": [
     [
       "aether_ii:coast_quicksoil_default",
-      "aether_ii:noise_lake",
       "aether_ii:cloud_sea"
     ],
     [
