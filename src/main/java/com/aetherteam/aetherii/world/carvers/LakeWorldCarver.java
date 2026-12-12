@@ -58,8 +58,9 @@ public class LakeWorldCarver extends WorldCarver<LakeCarverConfiguration> {
                 int xCoord = chunkX + x;
                 int zCoord = chunkZ + z;
 
-                double yOffset = Objects.requireNonNull(chunk.getLevel().getServer().getLevel(AetherIIDimensions.AETHER_HOLY_ISLES_LEVEL)).getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
-                int height = (int) (config.height.minInclusive() + yOffset * -1);
+//                double yOffset = Objects.requireNonNull(chunk.getLevel().getServer().getLevel(AetherIIDimensions.AETHER_HOLY_ISLES_LEVEL)).getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
+   //             int height = (int) (config.height.minInclusive() + yOffset * -1); //todo
+                int height = config.height.minInclusive();
                 BlockPos layerPos = new BlockPos(xCoord, height, zCoord);
 
                 if (!config.frozen) {
