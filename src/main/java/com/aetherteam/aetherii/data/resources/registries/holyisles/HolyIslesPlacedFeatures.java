@@ -1162,7 +1162,7 @@ public class HolyIslesPlacedFeatures {
                 HolyIslesPlacementBuilders.commonOrePlacement(3, HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-65), VerticalAnchor.aboveBottom(65), 35))));
 
         register(context, ORE_HESTVEIL_BURIED, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_HESTVEIL_BURIED),
-                CountPlacement.of(4),
+                CountPlacement.of(2),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.aboveBottom(-96), VerticalAnchor.aboveBottom(128))),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),

@@ -2033,7 +2033,7 @@ public class HolyIslesConfiguredFeatures {
         register(context, ORE_GRAVITITE, Feature.ORE, new OreConfiguration(gravitite, 5));
         register(context, ORE_CORROBONITE, AetherIIFeatures.CORROBONITE_ORE.get(), new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.CORROBONITE_ORE.get().defaultBlockState(), 5));
 
-        register(context, ORE_HESTVEIL_BURIED, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 16, 1.0F));
+        register(context, ORE_HESTVEIL_BURIED, AetherIIFeatures.HESTVEIL.get(), new NoneFeatureConfiguration());
     }
 
     @SuppressWarnings("deprecation")

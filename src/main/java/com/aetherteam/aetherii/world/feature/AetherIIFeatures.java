@@ -33,6 +33,7 @@ public class AetherIIFeatures {
     public static DeferredHolder<Feature<?>, Feature<CloudSeaConfiguration>> CLOUD_SEA = FEATURES.register("cloud_sea", () -> new CloudSeaFeature(CloudSeaConfiguration.CODEC));
     public static DeferredHolder<Feature<?>, Feature<ProcessorOreConfiguration>> PROCESSOR_ORE = FEATURES.register("processor_ore", () -> new ProcessorOreFeature(ProcessorOreConfiguration.CODEC));
     public static DeferredHolder<Feature<?>, Feature<OreConfiguration>> CORROBONITE_ORE = FEATURES.register("corrobonite_ore", () -> new CorroboniteOreFeature(OreConfiguration.CODEC));
+    public static DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> HESTVEIL = FEATURES.register("hestveil", () -> new HestveilFeature(NoneFeatureConfiguration.CODEC));
     public static DeferredHolder<Feature<?>, Feature<BoulderConfiguration>> BOULDER = FEATURES.register("boulder", () -> new BoulderFeature(BoulderConfiguration.CODEC));
     public static DeferredHolder<Feature<?>, Feature<MossVinesConfiguration>> MOSS_VINES = FEATURES.register("moss_vines", () -> new MossVinesFeature(MossVinesConfiguration.CODEC));
     public static DeferredHolder<Feature<?>, Feature<ArilumConfiguration>> ARILUM = FEATURES.register("arilum", () -> new ArilumFeature(ArilumConfiguration.CODEC));
