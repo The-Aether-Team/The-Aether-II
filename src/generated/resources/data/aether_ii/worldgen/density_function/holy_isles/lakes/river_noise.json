@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:spline",
+  "spline": {
+    "coordinate": "aether_ii:holy_isles/lakes/base_river_noise",
+    "points": [
+      {
+        "derivative": 0.0,
+        "location": 0.0,
+        "value": 0.305
+      },
+      {
+        "derivative": 0.0,
+        "location": 0.022,
+        "value": 0.3
+      },
+      {
+        "derivative": 0.0,
+        "location": 0.075,
+        "value": 0.0
+      }
+    ]
+  }
+}

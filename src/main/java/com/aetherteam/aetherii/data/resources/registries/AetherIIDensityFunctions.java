@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
+import static com.aetherteam.aetherii.data.resources.builders.worldgen.holyisles.HolyIslesBiomeSourceBuilders.ARCTIC_START_VALUE;
 import static com.aetherteam.aetherii.data.resources.builders.worldgen.holyisles.HolyIslesBiomeSourceBuilders.MAGNETIC_START_VALUE;
 
 public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
@@ -31,10 +32,7 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(CAVE_BIOMES, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.375, noise.getOrThrow(AetherIINoises.CAVE_BIOMES)).abs());
         context.register(CAVE_BIOMES_RARITY_MAPPER, buildCaveBiomesRarityMapper(function));
         context.register(AMPLIFICATION, DensityFunctions.cacheOnce(DensityFunctions.weirdScaledSampler(getFunction(function, AetherIIDensityFunctions.BASE_3D_NOISE), noise.getOrThrow(AetherIINoises.AMPLIFICATION), DensityFunctions.WeirdScaledSampler.RarityValueMapper.TYPE1)));
-        context.register(RIDGES, DensityFunctions.rangeChoice(getFunction(function, EROSION), 0.0, MAGNETIC_START_VALUE, getFunction(function, AetherIIDensityFunctions.RIDGES_SWAMP), getFunction(function, AetherIIDensityFunctions.RIDGES_NOISE)));
-        context.register(RIDGES_NOISE, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.85, noise.getOrThrow(AetherIINoises.RIDGES)).abs());
-        context.register(RIDGES_SWAMP, buildRidgesSwamp(function));
-        context.register(RIDGES_SWAMP_NOISE, DensityFunctions.add(DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 1, noise.getOrThrow(AetherIINoises.RIDGES_SWAMP_MINUEND)).abs(), DensityFunctions.mul(DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 1, noise.getOrThrow(AetherIINoises.RIDGES_SWAMP_SUBTRAHEND)).abs(), DensityFunctions.constant(-1))).clamp(0, 1.0));
+        context.register(RIDGES, DensityFunctions.shiftedNoise2d(shiftX, shiftZ, 0.85, noise.getOrThrow(AetherIINoises.RIDGES)).abs());
         context.register(BASE_3D_NOISE, DensityFunctions.cacheOnce(BlendedNoise.createUnseeded(
                 0.1D, // xz scale
                 0.02D, // y scale
@@ -81,15 +79,19 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(NOISE_CAVES, buildNoiseCaves(function, noise));
         context.register(UNDERGROUND_SHAPER, buildUndergroundShaper(function));
 
-        context.register(LAKES_NOISE, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-8, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 64), DensityFunctions.constant(0.1D)));
+        context.register(LAKES_NOISE, DensityFunctions.add(DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-8, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 64), getFunction(function, LAKES_RIVER_NOISE)), DensityFunctions.constant(0.1D)));
+        context.register(LAKES_BASE_RIVER_NOISE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-7, 1.0, 1.5, 0.0, 0.0, 0.0, 0.0), 0.5D, 0.0D, 64).abs());
+        context.register(LAKES_RIVER_NOISE, buildLakeRiverNoise(function));
         context.register(LAKES_NOISE_SWAMP,
                 DensityFunctions.cacheOnce(DensityFunctions.add(DensityFunctions.mul(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.2, 0.35, 0.0, 0.0), 1.0D, 0.0D, 99).abs(), DensityFunctions.constant(-1.0D)),
                 getFunction(function, LAKES_NOISE))));
         context.register(LAKES_FLOOR, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-6, 2.5, 1.5, 0.0, 0.0, 0.0, 0.0), 0.75D, 0.0D, 17).abs());
         context.register(LAKES_BARRIER, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 4.0, 2.0, 0.0, 0.0, 0.0), 0.5D, 0.0D, 38).abs(), DensityFunctions.constant(6.0D)));
         context.register(LAKES_SHORE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 0.15, 0.3, 0.0, 0.0, 0.0), 1.0D, 0.0D, 80).abs());
-        context.register(LAKES_WATERFALLS, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0, 1.0, 0.0, 0.0), 0.5D, 0.0D, 45).abs().clamp(0, 1));
+        context.register(LAKES_WATERFALLS, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0, 1.0, 0.0, 0.0), 1.0D, 0.0D, 45).abs().clamp(0, 1));
         context.register(LAKES_FACTOR, buildLakeFactor(function));
+        context.register(LAKE_Y_OFFSET, DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, buildLakeYOffset(function), getFunction(function, LAKE_Y_OFFSET_ARCTIC)));
+        context.register(LAKE_Y_OFFSET_ARCTIC, buildLakeYOffsetArctic(function));
 
         context.register(ENVIRONMENTAL_SNOW, DensityFunctions.mul(
                 DensityFunctions.add(
@@ -107,8 +109,10 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
                         DensityFunctions.constant(-1.0F)
                 )
         ));
-        context.register(ENVIRONMENTAL_CRYSTAL_ISLAND, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0), 1.0D, 1.0D, 2000), DensityFunctions.constant(0.25D)));
+        context.register(ENVIRONMENTAL_HOLYSTONE_FORMATION, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0, 0.0), 1.0D, 1.0D, 2000), DensityFunctions.constant(0.375D)));
+        context.register(ENVIRONMENTAL_LOGAN_STONE_DISTRIBUTION, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.5F, 0.75, 1.0, 0.0, 0.0), 1.0D, 1.0D, 2000).abs());
         context.register(ENVIRONMENTAL_MAGNETIC_FORMATION_CRACK, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0), 1.0D, 0.2D, 2000), DensityFunctions.constant(0.15D)));
+        context.register(ENVIRONMENTAL_CRYSTAL_ISLAND, DensityFunctions.add(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-3, 0.75F, 1.0, 0.75, 0.0, 0.0), 1.0D, 1.0D, 2000), DensityFunctions.constant(0.25D)));
 
         context.register(STRATA_ICHORITE, new PerlinNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0F, 1.0F, 1.0F, 1.0F), 1.0F, 3.0, 0));
         context.register(STRATA_AGIOSITE, DensityFunctions.mul(

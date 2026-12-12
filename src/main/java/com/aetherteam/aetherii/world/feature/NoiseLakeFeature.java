@@ -20,12 +20,17 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoiseLakeConfiguration> context) { //todo see if its possible to improve the lake coasts according to the changes to CoastFeature
+
         BlockPos pos = context.origin();
         NoiseLakeConfiguration config = context.config();
 
+        DensityFunction lakeYOffset = config.lakeYOffsetNoise();
+        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+        lakeYOffset.mapAll(visitor);
+
         int chunkX = pos.getX() - (pos.getX() % 16);
         int chunkZ = pos.getZ() - (pos.getZ() % 16);
-        int height = config.height().minInclusive();
+
         double noiseStartValue = config.noiseStartValue();
 
         // Generates this feature chunk-wise
@@ -34,6 +39,8 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                 int xCoord = chunkX + x;
                 int zCoord = chunkZ + z;
 
+                double yOffset = context.level().getLevel().getChunkSource().randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(xCoord, pos.getY(), zCoord));
+                int height = (int) (config.height().minInclusive() + yOffset * -1);
                 BlockPos layerPos = new BlockPos(xCoord, height, zCoord);
 
                 if (!config.frozen()) {
@@ -123,7 +130,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         double floor = lakeFloorNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double barrier = lakeBarrierNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double waterfalls = lakeWaterfallNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), config.height().value()) : calculateShoreThickness(barrier, waterfalls, pos.getY(), config.height().value());
+        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), config.height().value()) : calculateShoreThickness(barrier, waterfalls, pos.getY(), config.height().value(), pos.getY() > config.height().minInclusive());
 
         // Determines the block to place at specific noise values
         WorldGenLevel level = context.level();
@@ -148,9 +155,11 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                         }
                         this.setBlock(level, pos.below(2), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
 
-                        // Removes floating vegetation above lakes
-                        if (level.getBlockState(pos.above()).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES) || level.getBlockState(pos.above(2)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
-                            this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
+                        for (int j = 1; j < 4; j++) {
+                            // Removes floating vegetation above lakes
+                            if (level.getBlockState(pos.above(j)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
+                                this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
+                            }
                         }
                     }
                 }
@@ -209,7 +218,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         return (int) (y == height ? barrier / 2 : barrier);
     }
 
-    public int calculateShoreThickness(double barrier, double waterfalls, int y, int height) {
-        return waterfalls < 0.02 ? 0 : (int) (y == height ? barrier / 2 : barrier);
+    public int calculateShoreThickness(double barrier, double waterfalls, int y, int height, boolean elevated) {
+        return waterfalls > (elevated ? 0.225 : 0.275) ? 0 : (int) (y == height ? barrier / 2 : barrier);
     }
 }
