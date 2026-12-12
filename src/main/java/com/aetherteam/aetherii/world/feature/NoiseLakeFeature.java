@@ -48,25 +48,26 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                 }
 
                 placeShoreLayer(context, layerPos, noiseStartValue, 2.0);
-                placeLakeLayer(context, layerPos.below(1), noiseStartValue + 0.025, 2.0);
-                placeLakeLayer(context, layerPos.below(2), noiseStartValue + 0.04, 0.75);
-                placeLakeLayer(context, layerPos.below(3), noiseStartValue + 0.045, 0.7);
-                placeLakeLayer(context, layerPos.below(4), noiseStartValue + 0.05, 0.625);
-                placeLakeLayer(context, layerPos.below(5), noiseStartValue + 0.055, 0.55);
-                placeLakeLayer(context, layerPos.below(6), noiseStartValue + 0.06, 0.475);
-                placeLakeLayer(context, layerPos.below(7), noiseStartValue + 0.065, 0.4);
-                placeLakeLayer(context, layerPos.below(8), noiseStartValue + 0.07, 0.3);
-                placeLakeLayer(context, layerPos.below(9), noiseStartValue + 0.075, 0.2);
-                placeLakeLayer(context, layerPos.below(10), noiseStartValue + 0.082, 0.1);
-                placeLakeLayer(context, layerPos.below(11), noiseStartValue + 0.05, 0.035);
+                placeLakeLayer(context, layerPos, 1, noiseStartValue + 0.025, 2.0);
+                placeLakeLayer(context, layerPos, 2, noiseStartValue + 0.04, 0.75);
+                placeLakeLayer(context, layerPos, 3, noiseStartValue + 0.045, 0.7);
+                placeLakeLayer(context, layerPos, 4, noiseStartValue + 0.05, 0.625);
+                placeLakeLayer(context, layerPos, 5, noiseStartValue + 0.055, 0.55);
+                placeLakeLayer(context, layerPos, 6, noiseStartValue + 0.06, 0.475);
+                placeLakeLayer(context, layerPos, 7, noiseStartValue + 0.065, 0.4);
+                placeLakeLayer(context, layerPos, 8, noiseStartValue + 0.07, 0.3);
+                placeLakeLayer(context, layerPos, 9, noiseStartValue + 0.075, 0.2);
+                placeLakeLayer(context, layerPos, 10, noiseStartValue + 0.082, 0.1);
+                placeLakeLayer(context, layerPos, 11, noiseStartValue + 0.05, 0.035);
             }
         }
         return true;
     }
 
     @SuppressWarnings("deprecation")
-    public void placeLakeLayer(FeaturePlaceContext<NoiseLakeConfiguration> context, BlockPos pos, double noiseValue, double floorNoiseValue) {
+    public void placeLakeLayer(FeaturePlaceContext<NoiseLakeConfiguration> context, BlockPos layerPos, int offset, double noiseValue, double floorNoiseValue) {
         NoiseLakeConfiguration config = context.config();
+        BlockPos pos = layerPos.below(offset);
 
         DensityFunction lakeNoise = config.lakeNoise();
         DensityFunction lakeFloorNoise = config.lakeFloorNoise();
@@ -81,7 +82,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         double density = lakeNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double floor = lakeFloorNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double barrier = lakeBarrierNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        int thickness = calculateThickness(barrier, pos.getY(), config.height().value());
+        int thickness = calculateThickness(barrier, pos.getY(), config.height().value()) + offset;
 
         // Determines the block to place at specific noise values
         WorldGenLevel level = context.level();
@@ -193,6 +194,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         }
 
         // Blends the shores with the surrounding terrain
+        /*
         if (density > config.shoreStartValue() + shore - 0.005) {
             if (level.getBlockState(pos.above()).is(AetherIIBlocks.AETHER_GRASS_BLOCK)) {
                 this.setBlock(level, pos.below(), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
@@ -212,6 +214,9 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                 this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
             }
         }
+
+
+         */
     }
 
     public int calculateThickness(double barrier, int y, int height) {
