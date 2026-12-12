@@ -3,6 +3,7 @@ package com.aetherteam.aetherii.data.resources.registries;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.api.registries.AetherIIRegistries;
+import com.aetherteam.aetherii.data.resources.registries.holyisles.HolyIslesBiomes;
 import com.aetherteam.aetherii.entity.variant.ShroudwingVariant;
 import com.aetherteam.aetherii.entity.variant.spawning.RandomCheck;
 import net.minecraft.core.HolderSet;
@@ -32,10 +33,10 @@ public class AetherIIShroudwingVariants {
     public static void bootstrap(BootstrapContext<ShroudwingVariant> context) {
         register(context, SCARAB, SpawnPrioritySelectors.fallback(1));
         register(context, PURPLE, random(biomeCheck(context, AetherIITags.Biomes.HOLY_ISLES), 100, 75), random(biomeCheck(context, AetherIITags.Biomes.MAGNETIC), 100, 75), random(biomeCheck(context, AetherIITags.Biomes.ARCTIC), 100, 75));
-        register(context, FIRE, random(biomeCheck(context, AetherIITags.Biomes.HIGHFIELDS), 100, 50));
-        register(context, ORE, biomes(context, AetherIITags.Biomes.HOLY_ISLES));
+        register(context, FIRE, random(biomeCheck(context, AetherIITags.Biomes.UNDERCLOUD), 100, 75));
+        register(context, ORE, random(biomeCheck(context, AetherIITags.Biomes.UNDERCLOUD), 100, 50));
         register(context, ARCTIC, biomes(context, AetherIITags.Biomes.ARCTIC));
-        register(context, MOSS, random(biomeCheck(context, AetherIITags.Biomes.HOLY_ISLES), 100, 35), random(biomeCheck(context, AetherIITags.Biomes.MAGNETIC), 100, 35));
+        register(context, MOSS, random(biomeCheck(context, HolyIslesBiomes.HIGHFIELDS_UNDERCLOUD), 100, 35), random(biomeCheck(context, HolyIslesBiomes.MAGNETIC_UNDERCLOUD), 100, 35));
     }
 
     private static PriorityProvider.Selector<SpawnContext, SpawnCondition> random(SpawnCondition condition, int bound, int check) {
@@ -44,6 +45,11 @@ public class AetherIIShroudwingVariants {
 
     private static PriorityProvider.Selector<SpawnContext, SpawnCondition> biomes(BootstrapContext<ShroudwingVariant> context, TagKey<Biome> biomeTag) {
         return new PriorityProvider.Selector<>(biomeCheck(context, biomeTag), 1);
+    }
+
+    private static BiomeCheck biomeCheck(BootstrapContext<ShroudwingVariant> context, ResourceKey<Biome> resourceKey) {
+        HolderSet<Biome> biomes = HolderSet.direct(context.lookup(Registries.BIOME).getOrThrow(resourceKey));
+        return new BiomeCheck(biomes);
     }
 
     private static BiomeCheck biomeCheck(BootstrapContext<ShroudwingVariant> context, TagKey<Biome> biomeTag) {

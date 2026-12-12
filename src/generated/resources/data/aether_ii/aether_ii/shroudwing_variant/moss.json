@@ -8,7 +8,7 @@
           "check": 35,
           "condition": {
             "type": "minecraft:biome",
-            "biomes": "#aether_ii:holy_isles"
+            "biomes": "aether_ii:highfields_undercloud"
           }
         },
         "priority": 1
@@ -20,7 +20,7 @@
           "check": 35,
           "condition": {
             "type": "minecraft:biome",
-            "biomes": "#aether_ii:magnetic"
+            "biomes": "aether_ii:magnetic_undercloud"
           }
         },
         "priority": 1
