@@ -110,11 +110,13 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
         BlockState belowState = level.getBlockState(pos.below());
         boolean canSitOn = belowState.getBlock() instanceof LeavesBlock || belowState.is(BlockTags.LOGS);
 
+        float f = level.getPathfindingCostFromLightLevels(pos);
+
         if (canSitOn) {
-            return 10.0F;
+            return 10.0F + f;
         }
 
-        return level.getBlockState(pos).isAir() ? 10.0F : 0.0F;
+        return level.getBlockState(pos).isAir() ? 10.0F + f : f;
     }
 
     @Override
