@@ -5,9 +5,9 @@
   "min_inclusive": -1.5,
   "when_in_range": {
     "type": "minecraft:range_choice",
-    "input": "aether_ii:holy_isles/temperature",
+    "input": "aether_ii:holy_isles/erosion",
     "max_exclusive": 1.5,
-    "min_inclusive": -0.4000000059604645,
+    "min_inclusive": 0.48500001430511475,
     "when_in_range": {
       "type": "minecraft:range_choice",
       "input": {
@@ -26,18 +26,40 @@
     },
     "when_out_of_range": {
       "type": "minecraft:range_choice",
-      "input": {
-        "type": "minecraft:add",
-        "argument1": "minecraft:y",
-        "argument2": "aether_ii:holy_isles/lakes/y_offset_arctic"
+      "input": "aether_ii:holy_isles/temperature",
+      "max_exclusive": 1.5,
+      "min_inclusive": -0.4000000059604645,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:add",
+          "argument1": "minecraft:y",
+          "argument2": "aether_ii:holy_isles/lakes/y_offset"
+        },
+        "max_exclusive": 128.0,
+        "min_inclusive": -4064.0,
+        "when_in_range": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
+        "when_out_of_range": {
+          "type": "minecraft:mul",
+          "argument1": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
+          "argument2": "aether_ii:holy_isles/lakes/factor"
+        }
       },
-      "max_exclusive": 160.0,
-      "min_inclusive": -4064.0,
-      "when_in_range": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
       "when_out_of_range": {
-        "type": "minecraft:mul",
-        "argument1": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
-        "argument2": "aether_ii:holy_isles/lakes/factor"
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:add",
+          "argument1": "minecraft:y",
+          "argument2": "aether_ii:holy_isles/lakes/y_offset_arctic"
+        },
+        "max_exclusive": 160.0,
+        "min_inclusive": -4064.0,
+        "when_in_range": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
+        "when_out_of_range": {
+          "type": "minecraft:mul",
+          "argument1": "aether_ii:holy_isles/terrain/base/base_terrain_shaper",
+          "argument2": "aether_ii:holy_isles/lakes/factor"
+        }
       }
     }
   },

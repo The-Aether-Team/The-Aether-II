@@ -353,7 +353,7 @@ public class AetherIIDensityFunctionBuilders {
         DensityFunction base = getFunction(function, BASE_TERRAIN_SHAPER);
         DensityFunction density = base;
         density = DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKES_Y_OFFSET)), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
-        density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKES_Y_OFFSET_ARCTIC)), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR))));
+        density = DensityFunctions.rangeChoice(getFunction(function, EROSION), MAGNETIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKES_Y_OFFSET_ARCTIC)), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR)))));
         density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), -1.5, IRRADIATED_START_VALUE, density, base);
         return density;
     }
