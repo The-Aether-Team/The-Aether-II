@@ -291,10 +291,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> NOISE_LAKE_SWAMP = createKey("noise_lake_swamp");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR = createKey("ferrosite_pillar");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_CENTER_TURF_TOP = createKey("ferrosite_pillar_center_turf_top");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_CENTER_TURF = createKey("ferrosite_pillar_center_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_SIDE_TURF_TOP = createKey("ferrosite_pillar_side_turf_top");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_SIDE_TURF = createKey("ferrosite_pillar_side_turf");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE = createKey("ferrosite_spike");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE_SMALL = createKey("ferrosite_spike_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SPIKE = createKey("arctic_spike");
@@ -2230,6 +2226,8 @@ public class HolyIslesConfiguredFeatures {
                 ));
 
         register(context, FERROSITE_PILLAR, AetherIIFeatures.FERROSITE_PILLAR.get(), new FerrositePillarConfiguration(
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                 new NoiseProvider(
                         123L,
                         new NormalNoise.NoiseParameters(-2, 1, -1),
@@ -2257,68 +2255,17 @@ public class HolyIslesConfiguredFeatures {
                         )
                 ),
                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE),
+                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.GRASS_FIELD),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                0.5F,
+//                0.005F,
                 4.5F,
                 6,
                 64,
                 32,
                 AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON
         ));
-        register(context, FERROSITE_PILLAR_CENTER_TURF_TOP, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_FIELD)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.005F,
-                        ConstantInt.of(1),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_CENTER_TURF, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.FERROSITE_PILLAR_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_CENTER_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(12),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_SIDE_TURF_TOP, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_FIELD)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.005F,
-                        ConstantInt.of(1),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_SIDE_TURF, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.FERROSITE_PILLAR_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_SIDE_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
         register(context, FERROSITE_SPIKE, AetherIIFeatures.FERROSITE_SPIKE.get(), new FerrositeSpikeConfiguration(
                 new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                 UniformInt.of(4, 20),
