@@ -221,6 +221,6 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
     }
 
     public int calculateShoreThickness(double barrier, double waterfalls, int y, int height) {
-        return waterfalls < 0.22 ? 0 : (int) (y == height ? barrier / 2 : barrier);
+        return waterfalls < 0.18 ? 0 : (int) (y == height ? barrier / 2 : barrier);
     }
 }

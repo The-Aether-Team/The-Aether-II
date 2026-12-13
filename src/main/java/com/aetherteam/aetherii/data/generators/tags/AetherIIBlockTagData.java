@@ -435,16 +435,6 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         this.tag(AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE).add(
                 AetherIIBlocks.ARCTIC_SNOW_BLOCK.get()
         );
-        this.tag(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES).add(
-                AetherIIBlocks.BLUEBERRY_BUSH.get(),
-                AetherIIBlocks.AETHER_BUSH.get(),
-                AetherIIBlocks.HOLYSTONE_ROCK.get(),
-                AetherIIBlocks.SKYROOT_TWIG.get(),
-                AetherIIBlocks.VALKYRIE_SPROUT.get()
-        ).addTags(
-                BlockTags.REPLACEABLE,
-                BlockTags.REPLACEABLE_BY_TREES
-        );
         this.tag(AetherIITags.Blocks.HOLYSTONE_ORE_REPLACEABLE).addTags(
                 AetherIITags.Blocks.HOLYSTONE,
                 AetherIITags.Blocks.FERROSITE
