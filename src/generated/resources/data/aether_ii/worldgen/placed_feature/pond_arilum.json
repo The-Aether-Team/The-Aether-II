@@ -3,9 +3,9 @@
   "placement": [
     {
       "type": "minecraft:noise_based_count",
-      "noise_factor": 10.0,
+      "noise_factor": 25.0,
       "noise_offset": 0.5,
-      "noise_to_count_ratio": 25
+      "noise_to_count_ratio": 10
     },
     {
       "type": "minecraft:in_square"

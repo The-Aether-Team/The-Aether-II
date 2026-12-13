@@ -2,7 +2,8 @@
   "feature": "aether_ii:holystone_logan_rock",
   "placement": [
     {
-      "type": "aether_ii:lake_placement"
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
     },
     {
       "type": "minecraft:rarity_filter",

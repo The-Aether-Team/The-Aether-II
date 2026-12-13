@@ -2,11 +2,12 @@
   "feature": "aether_ii:short_arilum",
   "placement": [
     {
-      "type": "aether_ii:lake_placement"
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 4
+      "type": "minecraft:count",
+      "count": 36
     },
     {
       "type": "minecraft:block_predicate_filter",
