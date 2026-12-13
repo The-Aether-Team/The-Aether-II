@@ -1,0 +1,156 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "aether_ii:aether_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "aether_ii:short_aether_grass",
+                  "Properties": {
+                    "grass_type": "default",
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 12
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:medium_aether_grass",
+                  "Properties": {
+                    "grass_type": "default",
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 12
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:tall_aether_grass",
+                  "Properties": {
+                    "grass_type": "default",
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 12
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:poasprout",
+                  "Properties": {
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:lilichime",
+                  "Properties": {
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:pluracian",
+                  "Properties": {
+                    "facing": "north",
+                    "snow_layers": "0"
+                  }
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:aether_bush",
+                  "Properties": {
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "aether_ii:blueberry_bush",
+                  "Properties": {
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 3
+              }
+            ]
+          }
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.0065,
+        "feature": {
+          "feature": "aether_ii:wisptop",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "aether_ii:wisproot_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.003,
+        "feature": {
+          "feature": "aether_ii:trees_amberoot_sparse",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "aether_ii:amberoot_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.0085,
+        "feature": {
+          "feature": "aether_ii:skybirch",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "aether_ii:skybirch_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

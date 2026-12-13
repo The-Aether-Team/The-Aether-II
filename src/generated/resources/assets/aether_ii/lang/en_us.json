@@ -1025,6 +1025,8 @@
   "block.aether_ii.yellow_skyroot_bed": "Yellow Skyroot Bed",
   "block.aether_ii.zanite_block": "Block of Zanite",
   "block.aether_ii.zanite_ore": "Zanite Ore",
+  "config.aether_ii.client.visual.depth_darkness_scale": "Decreases brightness at low y-levels",
+  "config.aether_ii.client.visual.depth_darkness_scale.tooltip": "The decimal scale value for decreasing world brightness at lower y-levels, with higher scale correlating to lower brightness. The value must be above 1",
   "config.aether_ii.client.visual.disable_custom_clouds": "Disables custom clouds",
   "config.aether_ii.client.visual.disable_custom_clouds.tooltip": "Disables the custom cloud visuals used in the Aether dimension. This is useful in the event of shader conflicts",
   "config.aether_ii.client.visual.disable_custom_skybox": "Disables custom skybox",

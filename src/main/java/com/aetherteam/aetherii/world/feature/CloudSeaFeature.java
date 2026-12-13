@@ -81,7 +81,7 @@ public class CloudSeaFeature extends Feature<CloudSeaConfiguration> {
                 }
             }
         }
-        return false;
+        return true;
     }
     
     private static float cosineInterp(float progress, float start, float end) {

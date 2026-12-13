@@ -33,22 +33,25 @@ public class FerrositeSpikeFeature extends Feature<FerrositeSpikeConfiguration> 
         DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
         noise.mapAll(visitor);
         double radius = config.radius().sample(random);
+        boolean success = false;
 
         for (int i = 0; i < radius * 3; ++i) {
             double slopedRadius = radius - i * 0.33;
-            this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, false);
+            success = this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, false) || success;
         }
         for (int i = (int) (radius * 0.5); i > 0; --i) {
             double slopedRadius = radius - i * 2;
-            this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, true);
+            success = this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, true) || success;
         }
 
         return true;
     }
 
-    public void placeSpike(int i, float radius, WorldGenLevel level, BlockPos pos, FeaturePlaceContext<FerrositeSpikeConfiguration> context, FerrositeSpikeConfiguration config, DensityFunction noise, Set<BlockPos> positions, boolean underside) {
+    public boolean placeSpike(int i, float radius, WorldGenLevel level, BlockPos pos, FeaturePlaceContext<FerrositeSpikeConfiguration> context, FerrositeSpikeConfiguration config, DensityFunction noise, Set<BlockPos> positions, boolean underside) {
+        boolean success = false;
+
         int j = underside ? -1 : 1;
-        this.placeDisk(config, level, new BlockPos(pos.getX(), pos.getY() + i * j, pos.getZ()), radius, positions);
+        this.planDisk(config, level, new BlockPos(pos.getX(), pos.getY() + i * j, pos.getZ()), radius, positions);
 
         if (this.groundChecks(level, pos, positions)) {
             for (BlockPos position : positions) {
@@ -58,28 +61,30 @@ public class FerrositeSpikeFeature extends Feature<FerrositeSpikeConfiguration> 
                     if (densitySmoothed > 0) {
                         if (radius > 1) {
                             level.setBlock(position, config.state().getState(level, context.random(), position), 2);
+                            success = true;
                         }
                     }
                 }
             }
         }
+        return success;
     }
 
-    public void placeDisk(FerrositeSpikeConfiguration config, WorldGenLevel level, BlockPos center, float radius, Set<BlockPos> positions) {
+    public void planDisk(FerrositeSpikeConfiguration config, WorldGenLevel level, BlockPos center, float radius, Set<BlockPos> positions) {
         float radiusSq = radius * radius;
-        this.placeProvidedBlock(config, level, center, positions);
+        this.planProvidedBlock(config, level, center, positions);
         for (int z = 0; z < radius; z++) {
             for (int x = 0; x < radius; x++) {
                 if (x * x + z * z > radiusSq) continue;
-                this.placeProvidedBlock(config, level, center.offset(x, 0, z), positions);
-                this.placeProvidedBlock(config, level, center.offset(-x, 0, -z), positions);
-                this.placeProvidedBlock(config, level, center.offset(-z, 0, x), positions);
-                this.placeProvidedBlock(config, level, center.offset(z, 0, -x), positions);
+                this.planProvidedBlock(config, level, center.offset(x, 0, z), positions);
+                this.planProvidedBlock(config, level, center.offset(-x, 0, -z), positions);
+                this.planProvidedBlock(config, level, center.offset(-z, 0, x), positions);
+                this.planProvidedBlock(config, level, center.offset(z, 0, -x), positions);
             }
         }
     }
 
-    public void placeProvidedBlock(FerrositeSpikeConfiguration config, WorldGenLevel level, BlockPos pos, Set<BlockPos> positions) {
+    public void planProvidedBlock(FerrositeSpikeConfiguration config, WorldGenLevel level, BlockPos pos, Set<BlockPos> positions) {
         BlockState state = level.getBlockState(pos);
         if (!state.isSolid() || state.is(config.validBlocks())) {
             positions.add(pos);

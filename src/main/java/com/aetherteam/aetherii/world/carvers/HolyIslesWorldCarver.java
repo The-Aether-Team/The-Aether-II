@@ -235,6 +235,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
 
     @Override
     protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
+        NormalNoise hestveilNoise = context.randomState().getOrCreateNoise(configuration.hestveilNoise);
         BlockState blockState = chunk.getBlockState(blockPos);
         if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration)) {
             return false;
@@ -243,6 +244,15 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
             if (state == null) {
                 return false;
             } else {
+                if (state.getFluidState().isEmpty()) {
+                    if (blockPos.getY() <= chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, blockPos.getX(), blockPos.getZ() - 4)) {
+                        double yMultiplier = Math.max(0, (((double) (configuration.undercloudLimit + blockPos.getY()) / configuration.undercloudLimit) - 1) / 1.5);
+                        double noiseValue = hestveilNoise.getValue(blockPos.getX(), blockPos.getY(), blockPos.getZ()) + yMultiplier;
+                        if (noiseValue < 0.0) {
+                            state = AetherIIBlocks.HESTVEIL.get().defaultBlockState();
+                        }
+                    }
+                }
                 chunk.setBlockState(blockPos, state);
                 if (aquifer.shouldScheduleFluidUpdate() && !state.getFluidState().isEmpty()) {
                     chunk.markPosForPostprocessing(blockPos);

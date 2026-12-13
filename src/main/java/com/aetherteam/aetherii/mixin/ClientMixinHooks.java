@@ -18,18 +18,19 @@ public class ClientMixinHooks {
     public static SoundInstance LAST_MUSIC = null;
 
     private static float currentBrightness;
-    private static float targetBrightness;
 
-    public static void adjustLightmapBrightness(LightmapRenderState renderState) {
+    public static void adjustLightmapBrightness(LightmapRenderState renderState, float brightnessOption) {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
+            float targetBrightness;
             if (player.level().getBiome(BlockPos.containing(player.getEyePosition())).is(AetherIITags.Biomes.CAVE_DARKNESS)) {
                 float maxY = 90.0F;
                 float minY = 65.0F;
                 float range = maxY - minY;
                 float multiplier = 1 / range;
                 float heightModifier = (float) ((player.getEyeY() - minY) * multiplier);
-                targetBrightness = Math.max(renderState.brightness * Mth.clamp(heightModifier, -1.0F, 1.0F), -0.1F);
+//                targetBrightness = Math.max(renderState.brightness * Mth.clamp(heightModifier, -1.0F, 1.0F), brightnessOption / AetherIIConfig.CLIENT.depth_darkness_scale.get()); //todo
+                targetBrightness = Math.max(renderState.brightness * Mth.clamp(heightModifier, -1.0F, 1.0F), brightnessOption / 4.0F);
             } else {
                 targetBrightness = renderState.brightness;
             }

@@ -37,7 +37,7 @@
         "min_inclusive": 0.3
       }
     },
-    "dirt_ceiling_noise": "aether_ii:underground_floor_dirt",
+    "dirt_ceiling_noise": "aether_ii:hestveil",
     "surface_dirt_floor_noise": "aether_ii:surface_floor_dirt",
     "undercloud_limit": 85,
     "underground_dirt_floor_noise": "aether_ii:surface_floor_dirt"

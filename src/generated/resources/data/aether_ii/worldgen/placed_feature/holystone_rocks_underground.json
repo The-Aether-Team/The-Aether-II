@@ -25,6 +25,26 @@
       }
     },
     {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR_WG",
+      "max_inclusive": 8
+    },
+    {
+      "type": "aether_ii:carver_noise_filter",
+      "entries": [
+        {
+          "max_threshold": -0.325,
+          "min_threshold": -2.0,
+          "noise": "aether_ii:surface_floor_dirt"
+        },
+        {
+          "max_threshold": -0.75,
+          "min_threshold": -1.0,
+          "noise": "aether_ii:underground_floor_dirt"
+        }
+      ]
+    },
+    {
       "type": "minecraft:environment_scan",
       "direction_of_search": "down",
       "max_steps": 8,
@@ -62,6 +82,15 @@
       "y_spread": 1
     },
     {
+      "type": "aether_ii:elevation_filter",
+      "max": {
+        "below_top": 32
+      },
+      "min": {
+        "absolute": 90
+      }
+    },
+    {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:all_of",
@@ -89,20 +118,6 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "type": "minecraft:surface_relative_threshold_filter",
-      "heightmap": "OCEAN_FLOOR_WG",
-      "max_inclusive": -4
-    },
-    {
-      "type": "aether_ii:elevation_filter",
-      "max": {
-        "below_top": 32
-      },
-      "min": {
-        "absolute": 90
       }
     },
     {

@@ -38,7 +38,8 @@ public class AetherIIConfiguredCarvers {
                 85,
                 AetherIINoises.SURFACE_FLOOR_DIRT,
                 AetherIINoises.UNDERGROUND_FLOOR_DIRT,
-                AetherIINoises.UNDERGROUND_CEILING_DIRT)));
+                AetherIINoises.UNDERGROUND_CEILING_DIRT,
+                AetherIINoises.HESTVEIL)));
 
         context.register(HESTVEIL_CAVE, AetherIICarvers.HOLY_ISLES.get().configured(new HolyIslesCarverConfiguration(
                 0.3F,
@@ -52,6 +53,7 @@ public class AetherIIConfiguredCarvers {
                 85,
                 AetherIINoises.SURFACE_FLOOR_DIRT,
                 AetherIINoises.UNDERGROUND_FLOOR_DIRT,
-                AetherIINoises.UNDERGROUND_CEILING_DIRT)));
+                AetherIINoises.UNDERGROUND_CEILING_DIRT,
+                AetherIINoises.HESTVEIL)));
     }
 }

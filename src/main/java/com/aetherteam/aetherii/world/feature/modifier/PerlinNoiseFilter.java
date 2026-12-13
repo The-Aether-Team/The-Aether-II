@@ -1,6 +1,5 @@
 package com.aetherteam.aetherii.world.feature.modifier;
 
-import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -12,17 +11,17 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-public class NoiseRangeFilter extends PlacementFilter {
-    public static final MapCodec<NoiseRangeFilter> CODEC = RecordCodecBuilder.mapCodec((codec) -> codec.group(
+public class PerlinNoiseFilter extends PlacementFilter {
+    public static final MapCodec<PerlinNoiseFilter> CODEC = RecordCodecBuilder.mapCodec((codec) -> codec.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("noise").forGetter((modifier) -> modifier.noise),
             Codec.FLOAT.fieldOf("min").forGetter((modifier) -> modifier.min),
             Codec.FLOAT.fieldOf("max").forGetter((modifier) -> modifier.max)
-    ).apply(codec, NoiseRangeFilter::new));
+    ).apply(codec, PerlinNoiseFilter::new));
     private final DensityFunction noise;
     private final float min;
     private final float max;
 
-    public NoiseRangeFilter(DensityFunction noise, float min, float max) {
+    public PerlinNoiseFilter(DensityFunction noise, float min, float max) {
         this.noise = noise;
         this.min = min;
         this.max = max;
@@ -38,6 +37,6 @@ public class NoiseRangeFilter extends PlacementFilter {
 
     @Override
     public PlacementModifierType<?> type() {
-        return AetherIIPlacementModifierTypes.NOISE_RANGE_FILTER.get();
+        return AetherIIPlacementModifierTypes.PERLIN_NOISE_FILTER.get();
     }
 }

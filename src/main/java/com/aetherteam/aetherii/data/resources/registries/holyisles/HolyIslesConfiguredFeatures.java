@@ -110,6 +110,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_FLOWER_PATCH = createKey("bryalinn_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_VEGETATION_PATCH = createKey("ferrosite_pillar_vegetation_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("highfields_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("magnetic_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("arctic_crystal_island_flower_patch");
@@ -277,7 +278,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GRAVITITE = createKey("ore_gravitite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_CORROBONITE = createKey("ore_corrobonite");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_OPEN = createKey("ore_hestveil_open");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_BURIED = createKey("ore_hestveil_buried");
 
 
@@ -294,10 +294,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> NOISE_LAKE_SWAMP = createKey("noise_lake_swamp");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR = createKey("ferrosite_pillar");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_CENTER_TURF_TOP = createKey("ferrosite_pillar_center_turf_top");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_CENTER_TURF = createKey("ferrosite_pillar_center_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_SIDE_TURF_TOP = createKey("ferrosite_pillar_side_turf_top");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_SIDE_TURF = createKey("ferrosite_pillar_side_turf");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE = createKey("ferrosite_spike");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE_SMALL = createKey("ferrosite_spike_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SPIKE = createKey("arctic_spike");
@@ -307,14 +303,8 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRATER = createKey("crater");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND = createKey("highfields_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF = createKey("highfields_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP = createKey("highfields_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND = createKey("magnetic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF = createKey("magnetic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF_TOP = createKey("magnetic_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND = createKey("arctic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF = createKey("arctic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF_TOP = createKey("arctic_crystal_island_turf_top");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_SEA = createKey("cloud_sea");
 
@@ -636,6 +626,22 @@ public class HolyIslesConfiguredFeatures {
         );
         register(context, MAGNETIC_SHROOM_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM.get().defaultBlockState())));
         register(context, BRYALINN_FLOWER_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(bryallinMossFlowers)));
+        register(context, FERROSITE_PILLAR_VEGETATION_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.0065F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.003F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get())), 0.0085F)
+                ), PlacementUtils.inlinePlaced(AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                        .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.TALL_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.POASPROUT.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.LILICHIME.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.PLURACIAN.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState(), 3)
+                        .add(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), 3)
+                ))))
+        );
         register(context, HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 10)
@@ -2076,8 +2082,7 @@ public class HolyIslesConfiguredFeatures {
         register(context, ORE_GRAVITITE, Feature.ORE, new OreConfiguration(gravitite, 5));
         register(context, ORE_CORROBONITE, AetherIIFeatures.CORROBONITE_ORE.get(), new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.CORROBONITE_ORE.get().defaultBlockState(), 5));
 
-        register(context, ORE_HESTVEIL_OPEN, AetherIIFeatures.HESTVEIL.get());
-        register(context, ORE_HESTVEIL_BURIED, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 16, 1.0F));
+        register(context, ORE_HESTVEIL_BURIED, AetherIIFeatures.HESTVEIL.get(), new NoneFeatureConfiguration());
     }
 
     @SuppressWarnings("deprecation")
@@ -2277,6 +2282,8 @@ public class HolyIslesConfiguredFeatures {
                 ));
 
         register(context, FERROSITE_PILLAR, AetherIIFeatures.FERROSITE_PILLAR.get(), new FerrositePillarConfiguration(
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                 new NoiseProvider(
                         123L,
                         new NormalNoise.NoiseParameters(-2, 1, -1),
@@ -2304,68 +2311,17 @@ public class HolyIslesConfiguredFeatures {
                         )
                 ),
                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE),
+                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_VEGETATION_PATCH),
+                        RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                0.5F,
+//                0.005F,
                 4.5F,
                 6,
                 64,
                 32,
                 AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON
         ));
-        register(context, FERROSITE_PILLAR_CENTER_TURF_TOP, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_FIELD)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.005F,
-                        ConstantInt.of(1),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_CENTER_TURF, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.FERROSITE_PILLAR_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_CENTER_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(12),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_SIDE_TURF_TOP, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_FIELD)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.005F,
-                        ConstantInt.of(1),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_SIDE_TURF, AetherIIFeatures.AETHER_VEGETATION_PATCH.get(),
-                new AetherVegetationPatchConfiguration(
-                        AetherIITags.Blocks.FERROSITE_PILLAR_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_SIDE_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
         register(context, FERROSITE_SPIKE, AetherIIFeatures.FERROSITE_SPIKE.get(), new FerrositeSpikeConfiguration(
                 new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                 UniformInt.of(4, 20),
@@ -2414,125 +2370,56 @@ public class HolyIslesConfiguredFeatures {
 
         register(context, HIGHFIELDS_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
         register(context, MAGNETIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
         register(context, ARCTIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_TURF),
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH),
+                                RandomOffsetPlacement.vertical(ConstantInt.of(1)),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F,
                         6.0F,
                         8,
                         0.15F,
                         0.15F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
                 )
         );
 
@@ -2546,7 +2433,7 @@ public class HolyIslesConfiguredFeatures {
                                 ),
                                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_PATTERN)
                         ),
-                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.anyOf(BlockPredicate.matchesTag(BlockTags.AIR), BlockPredicate.matchesBlocks(AetherIIBlocks.HESTVEIL.get())),
                         96,
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_NOISE),
                         10D,

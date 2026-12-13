@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SegmentableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,18 +42,25 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 import net.neoforged.neoforge.common.ItemAbilities;
 
-public class AetherLeavesBlock extends LeavesBlock {
-    public static final MapCodec<AetherLeavesBlock> CODEC = RecordCodecBuilder.mapCodec((p_399854_) -> p_399854_.group(propertiesCodec(), ParticleTypes.CODEC.fieldOf("leaf_particle").forGetter((p_399817_) -> p_399817_.leavesParticle), BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("leaves_pile").forGetter(aetherLeavesBlock -> aetherLeavesBlock.leafLitter)).apply(p_399854_, AetherLeavesBlock::new));
+public class AetherLeavesBlock extends LeavesBlock implements BonemealableBlock {
+    public static final MapCodec<AetherLeavesBlock> CODEC = RecordCodecBuilder.mapCodec((p_399854_) -> p_399854_.group(
+            propertiesCodec(),
+            ParticleTypes.CODEC.fieldOf("leaf_particle").forGetter((p_399817_) -> p_399817_.leavesParticle),
+            BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("leaves_pile").forGetter(aetherLeavesBlock -> aetherLeavesBlock.leafLitter),
+            BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("hanging_leaves").forGetter(aetherLeavesBlock -> aetherLeavesBlock.hangingLeaves)
+    ).apply(p_399854_, AetherLeavesBlock::new));
 
     public static final BooleanProperty SNOWY = BlockStateProperties.SNOWY;
     public static final EnumProperty<AetherIIBlockStateProperties.Mossy> MOSSY = AetherIIBlockStateProperties.MOSSY;
     private final ParticleOptions leavesParticle;
     private final Holder<Block> leafLitter;
+    private final Holder<Block> hangingLeaves;
 
-    public AetherLeavesBlock(Properties properties, ParticleOptions leavesParticle, Holder<Block> leafLitter) {
+    public AetherLeavesBlock(Properties properties, ParticleOptions leavesParticle, Holder<Block> leafLitter, Holder<Block> hangingLeaves) {
         super(0.0F, properties);
         this.leavesParticle = leavesParticle;
         this.leafLitter = leafLitter;
+        this.hangingLeaves = hangingLeaves;
         this.registerDefaultState(this.stateDefinition.any().setValue(DISTANCE, 7).setValue(PERSISTENT, Boolean.FALSE).setValue(WATERLOGGED, Boolean.FALSE).setValue(SNOWY, Boolean.FALSE).setValue(MOSSY, AetherIIBlockStateProperties.Mossy.NONE));
     }
 
@@ -204,5 +212,20 @@ public class AetherLeavesBlock extends LeavesBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(DISTANCE, PERSISTENT, WATERLOGGED, SNOWY, MOSSY);
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return level.getBlockState(pos.below()).isAir();
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+        level.setBlock(pos.below(), this.hangingLeaves.value().defaultBlockState(), 1 | 2);
     }
 }
