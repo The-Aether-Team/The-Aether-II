@@ -109,6 +109,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_FLOWER_PATCH = createKey("bryalinn_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_VEGETATION_PATCH = createKey("ferrosite_pillar_vegetation_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("highfields_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("magnetic_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("arctic_crystal_island_flower_patch");
@@ -614,6 +615,22 @@ public class HolyIslesConfiguredFeatures {
         );
         register(context, MAGNETIC_SHROOM_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM.get().defaultBlockState())));
         register(context, BRYALINN_FLOWER_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(bryallinMossFlowers)));
+        register(context, FERROSITE_PILLAR_VEGETATION_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.0065F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.003F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get())), 0.0085F)
+                ), PlacementUtils.inlinePlaced(AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                        .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.TALL_AETHER_GRASS.get().defaultBlockState(), 12)
+                        .add(AetherIIBlocks.POASPROUT.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.LILICHIME.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.PLURACIAN.get().defaultBlockState(), 4)
+                        .add(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState(), 3)
+                        .add(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), 3)
+                ))))
+        );
         register(context, HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 10)
@@ -2255,7 +2272,7 @@ public class HolyIslesConfiguredFeatures {
                         )
                 ),
                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE),
-                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.GRASS_FIELD),
+                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_VEGETATION_PATCH),
                         RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                         BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
                 0.5F,

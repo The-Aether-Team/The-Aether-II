@@ -88,7 +88,7 @@
     "valid_blocks": "aether_ii:ferrosite_pillar_generates_on",
     "vegetation_chance": 0.5,
     "vegetation_feature": {
-      "feature": "aether_ii:grass_field",
+      "feature": "aether_ii:ferrosite_pillar_vegetation_patch",
       "placement": [
         {
           "type": "minecraft:random_offset",
