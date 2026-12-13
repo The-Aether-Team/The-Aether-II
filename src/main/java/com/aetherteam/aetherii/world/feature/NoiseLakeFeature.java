@@ -144,7 +144,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                             && !level.isEmptyBlock(pos.below().south(thickness))
                             && !level.isEmptyBlock(pos.below().west(thickness))
                             && !level.isEmptyBlock(pos.below().below(2))
-                            && !level.getBlockState(pos.above()).isSolid()
+                            && !level.getBlockState(pos.above(4)).isSolid()
                     ) {
                         this.setBlock(level, pos, Blocks.AIR.defaultBlockState());
                         if (thickness > 1) {
@@ -157,10 +157,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                         this.setBlock(level, pos.below(2), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
 
                         for (int j = 1; j < 4; j++) {
-                            // Removes floating vegetation above lakes
-                            if (level.getBlockState(pos.above(j)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
-                                this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
-                            }
+                            this.setBlock(level, pos.above(j), Blocks.AIR.defaultBlockState());
                         }
                     }
                 }
