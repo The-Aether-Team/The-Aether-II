@@ -831,26 +831,26 @@ public class HolyIslesPlacedFeatures {
 
         register(context, SHORT_ARILUM, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHORT_ARILUM),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                CountPlacement.of(36),
+                CountPlacement.of(180),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 BiomeFilter.biome());
         register(context, ARILUM, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARILUM),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                CountPlacement.of(12),
+                CountPlacement.of(150),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 BiomeFilter.biome());
         register(context, BLOOMING_ARILUM, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BLOOMING_ARILUM),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                CountPlacement.of(4),
+                CountPlacement.of(120),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 BiomeFilter.biome());
         register(context, MIXED_ARILUM, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MIXED_ARILUM),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                NoiseBasedCountPlacement.of(40, 30.0, 0.0),
+                NoiseBasedCountPlacement.of(120, 30.0, 0.0),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 BiomeFilter.biome());
         register(context, POND_ARILUM, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POND_ARILUM),
-                NoiseBasedCountPlacement.of(10, 25.0, 0.5),
+                NoiseBasedCountPlacement.of(25, 10.0, 0.5),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))),
@@ -1093,7 +1093,7 @@ public class HolyIslesPlacedFeatures {
         register(context, SWAMP_BRYALINN_MOSS_GROWTH, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_FLOOR_SWAMP),
                 NoiseThresholdCountPlacement.of(0.5, 256, 16),
                 InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 BlockPredicateFilter.forPredicate(BlockPredicate.anyOf(
                         BlockPredicate.allOf(BlockPredicate.matchesBlocks(Vec3i.ZERO.north(), Blocks.AIR), BlockPredicate.matchesBlocks(Vec3i.ZERO.north().below(), Blocks.AIR)),
