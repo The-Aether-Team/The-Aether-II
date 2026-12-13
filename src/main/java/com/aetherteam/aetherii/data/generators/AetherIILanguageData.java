@@ -2486,6 +2486,8 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addCommonConfig("gameplay.experimental_dungeon_content", "Enables experimental dungeon content");
         this.addCommonConfig("gameplay.experimental_dungeon_content.tooltip", "Enables currently disabled Infected Guardian Tree content. At the moment this only includes enabling the dungeon's blocks in the creative inventory");
 
+        this.addClientConfig("visual.depth_darkness_scale", "Decreases brightness at low y-levels");
+        this.addClientConfig("visual.depth_darkness_scale.tooltip", "The decimal scale value for decreasing world brightness at lower y-levels, with higher scale correlating to lower brightness. The value must be above 1");
         this.addClientConfig("visual.disable_custom_skybox", "Disables custom skybox");
         this.addClientConfig("visual.disable_custom_skybox.tooltip", "Disables the custom skybox visuals used in the Aether dimension. This is useful in the event of shader conflicts");
         this.addClientConfig("visual.disable_custom_clouds", "Disables custom clouds");

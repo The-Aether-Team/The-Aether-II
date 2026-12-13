@@ -64,11 +64,16 @@ public class AetherIIConfig {
     }
 
     public static class Client {
+        public final ConfigValue<Float> depth_darkness_scale;
         public final ConfigValue<Boolean> disable_custom_skybox;
         public final ConfigValue<Boolean> disable_custom_clouds;
 
         public Client(ModConfigSpec.Builder builder) {
             builder.push("Visual");
+            depth_darkness_scale = builder
+                    .comment("The decimal scale value for decreasing world brightness at lower y-levels, with higher scale correlating to lower brightness. The value must be above 1")
+                    .translation("config.aether_ii.client.visual.depth_darkness_scale")
+                    .define("Disables custom skybox", 4.0F, (value) -> (float) value >= 1.0F);
             disable_custom_skybox = builder
                     .comment("Disables the custom skybox visuals used in the Aether dimension. This is useful in the event of shader conflicts")
                     .translation("config.aether_ii.client.visual.disable_custom_skybox")
