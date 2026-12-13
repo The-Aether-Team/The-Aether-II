@@ -419,7 +419,7 @@ public class HolyIslesPlacedFeatures {
                 UNDERWATER_HOLYSTONE_LOGAN_ROCK,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_LOGAN_ROCK),
                 new LakePlacementModifier(),
-                RarityFilter.onAverageOnceEvery(75),
+                RarityFilter.onAverageOnceEvery(150),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BOULDER), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 RandomOffsetPlacement.vertical(UniformInt.of(0, 1)),
                 BiomeFilter.biome()

@@ -39,7 +39,7 @@ public class HolyIslesNoiseBuilders extends AetherIIDensityFunctionBuilders {
         DensityFunction erosion = getFunction(function, AetherIIDensityFunctions.EROSION);
         DensityFunction depth = getFunction(function, AetherIIDensityFunctions.CAVE_BIOMES_RARITY_MAPPER);
         DensityFunction ridges = getFunction(function, AetherIIDensityFunctions.LAKES_NOISE);
-        DensityFunction fluidLevelSpread = getFunction(function, AetherIIDensityFunctions.LAKE_Y_OFFSET);
+        DensityFunction fluidLevelSpread = getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET);
         return new NoiseRouter(
                 DensityFunctions.zero(), // barrier
                 DensityFunctions.zero(), // fluid level floodedness

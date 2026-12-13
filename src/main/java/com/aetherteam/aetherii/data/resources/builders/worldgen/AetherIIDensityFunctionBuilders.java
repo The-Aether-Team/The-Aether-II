@@ -70,8 +70,8 @@ public class AetherIIDensityFunctionBuilders {
     public static final ResourceKey<DensityFunction> LAKES_BASE_RIVER_NOISE = createKey("holy_isles/lakes/base_river_noise");
     public static final ResourceKey<DensityFunction> LAKES_RIVER_NOISE = createKey("holy_isles/lakes/river_noise");
     public static final ResourceKey<DensityFunction> LAKES_FACTOR = createKey("holy_isles/lakes/factor");
-    public static final ResourceKey<DensityFunction> LAKE_Y_OFFSET = createKey("holy_isles/lakes/y_offset");
-    public static final ResourceKey<DensityFunction> LAKE_Y_OFFSET_ARCTIC = createKey("holy_isles/lakes/y_offset_arctic");
+    public static final ResourceKey<DensityFunction> LAKES_Y_OFFSET = createKey("holy_isles/lakes/y_offset");
+    public static final ResourceKey<DensityFunction> LAKES_Y_OFFSET_ARCTIC = createKey("holy_isles/lakes/y_offset_arctic");
     public static final ResourceKey<DensityFunction> LAKES_FLOOR = createKey("holy_isles/lakes/lake_floor");
     public static final ResourceKey<DensityFunction> LAKES_BARRIER = createKey("holy_isles/lakes/lake_barrier");
     public static final ResourceKey<DensityFunction> LAKES_SHORE = createKey("holy_isles/lakes/lake_shore");
@@ -352,8 +352,8 @@ public class AetherIIDensityFunctionBuilders {
     public static DensityFunction buildTerrainShaper(HolderGetter<DensityFunction> function) {
         DensityFunction base = getFunction(function, BASE_TERRAIN_SHAPER);
         DensityFunction density = base;
-        density = DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKE_Y_OFFSET)), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
-        density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKE_Y_OFFSET_ARCTIC)), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR))));
+        density = DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKES_Y_OFFSET)), DimensionType.MIN_Y * 2, 128, density, DensityFunctions.mul(density, getFunction(function, LAKES_FACTOR)));
+        density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), ARCTIC_START_VALUE, 1.5, density, DensityFunctions.rangeChoice(DensityFunctions.add(getFunction(function, Y), getFunction(function, LAKES_Y_OFFSET_ARCTIC)), DimensionType.MIN_Y * 2, 160, base, DensityFunctions.mul(base, getFunction(function, LAKES_FACTOR))));
         density = DensityFunctions.rangeChoice(getFunction(function, TEMPERATURE), -1.5, IRRADIATED_START_VALUE, density, base);
         return density;
     }

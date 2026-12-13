@@ -6,7 +6,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 75
+      "chance": 150
     },
     {
       "type": "minecraft:block_predicate_filter",

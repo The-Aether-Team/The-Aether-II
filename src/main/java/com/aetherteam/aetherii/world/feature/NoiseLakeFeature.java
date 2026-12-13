@@ -131,7 +131,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         double floor = lakeFloorNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double barrier = lakeBarrierNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double waterfalls = lakeWaterfallNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), config.height().value()) : calculateShoreThickness(barrier, waterfalls, pos.getY(), config.height().value(), pos.getY() > config.height().minInclusive());
+        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), config.height().value()) : calculateShoreThickness(barrier, waterfalls, pos.getY(), config.height().value());
 
         // Determines the block to place at specific noise values
         WorldGenLevel level = context.level();
@@ -223,7 +223,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         return (int) (y == height ? barrier / 2 : barrier);
     }
 
-    public int calculateShoreThickness(double barrier, double waterfalls, int y, int height, boolean elevated) {
-        return waterfalls > (elevated ? 0.225 : 0.275) ? 0 : (int) (y == height ? barrier / 2 : barrier);
+    public int calculateShoreThickness(double barrier, double waterfalls, int y, int height) {
+        return waterfalls < 0.3 ? 0 : (int) (y == height ? barrier / 2 : barrier);
     }
 }
