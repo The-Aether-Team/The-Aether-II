@@ -520,6 +520,10 @@ public class AetherIIItemTagData extends ItemTagsProvider {
                 AetherIIItems.AMBROSIUM_TORCH_BOLT.get(),
                 AetherIIItems.BRETTL_ROPE_BOLT.get()
         );
+        this.tag(AetherIITags.Items.UTILITY_CROSSBOW_AMMO).add(
+                AetherIIItems.AMBROSIUM_TORCH_BOLT.get(),
+                AetherIIItems.BRETTL_ROPE_BOLT.get()
+        );
         this.tag(AetherIITags.Items.PLANT_DAMAGING_ITEMS).addTags(
                 AetherIITags.Items.TOOLS_TROWELS
         );
