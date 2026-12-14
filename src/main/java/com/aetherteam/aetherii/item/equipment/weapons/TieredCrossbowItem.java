@@ -25,6 +25,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -82,11 +83,11 @@ public class TieredCrossbowItem extends CrossbowItem {
         return 1.25F;
     }
 
-    public int getProjectileCount(ServerLevel level, ItemStack tool, Entity entity, int projectileCount) {
+    public int getProjectileCount(ServerLevel level, ItemStack tool, ItemStack projectile, Entity entity, int projectileCount) {
         return projectileCount;
     }
 
-    public float getProjectileSpread(ServerLevel level, ItemStack tool, Entity entity, float projectileSpread) {
+    public float getProjectileSpread(ServerLevel level, ItemStack tool, List<ItemStack> projectiles, Entity entity, float projectileSpread) {
         return projectileSpread;
     }
 
