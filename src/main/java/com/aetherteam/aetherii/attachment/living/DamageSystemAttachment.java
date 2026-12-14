@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.attachment.living;
 
+import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.client.particle.AetherIIParticleTypes;
@@ -116,6 +117,9 @@ public class DamageSystemAttachment {
     }
 
     public float getDamageTypeModifiedValue(LivingEntity target, DamageSource source, double damage) {
+        if (target instanceof Player player) {
+            AetherII.LOGGER.info(String.valueOf(damage));
+        }
         if (source.typeHolder().is(AetherIITags.DamageTypes.TYPED)) {
             Entity directEntity = source.getDirectEntity();
 
@@ -179,6 +183,9 @@ public class DamageSystemAttachment {
                     damage = Math.max(damage - defense, baseDamage);
                 }
             }
+        }
+        if (source.getEntity() instanceof Player player) {
+            AetherII.LOGGER.info(String.valueOf(damage));
         }
         return (float) damage;
     }

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import java.util.Set;
 
 public class ZanitePendantItem extends AccessoryItem {
-    private static final Identifier MINING_EFFICIENCY = Identifier.fromNamespaceAndPath(AetherII.MODID, "accessory.ability.zanite_pendant.mining_efficiency");
+    private static final Identifier BLOCK_BREAK_SPEED = Identifier.fromNamespaceAndPath(AetherII.MODID, "accessory.ability.zanite_pendant.block_break_speed");
 
     public ZanitePendantItem(Properties properties) {
         super(properties.durability(250).component(AetherIIDataComponents.ACCESSORY, new Accessory(AetherIIEquipmentAssets.ZANITE_PENDANT)), AccessoryContainer.SlotType.ACCESSORY);
@@ -33,7 +33,7 @@ public class ZanitePendantItem extends AccessoryItem {
     @Override
     public Set<ConditionalAttribute> gatherAttributes(Set<ConditionalAttribute> attributes) {
         attributes = super.gatherAttributes(attributes);
-        attributes.add(new ConditionalAttribute(Attributes.MINING_EFFICIENCY, new ConditionalModifier(MINING_EFFICIENCY, (stack) -> 0.25 + (1.75 * stack.getDamageValue() / (stack.getMaxDamage() + 0.5)), AttributeModifier.Operation.ADD_VALUE), (stack, wearer) -> true));
+        attributes.add(new ConditionalAttribute(Attributes.BLOCK_BREAK_SPEED, new ConditionalModifier(BLOCK_BREAK_SPEED, (stack) -> 0.25 + (Math.ceil((0.25 * ((double) stack.getDamageValue() / stack.getMaxDamage())) * 100.0) / 100.0), AttributeModifier.Operation.ADD_MULTIPLIED_BASE), (stack, wearer) -> true));
         return attributes;
     }
 
