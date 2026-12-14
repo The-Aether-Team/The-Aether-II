@@ -36,9 +36,9 @@ public class AetherIIDataMapData extends DataMapProvider {
         this.addCompost(compostables, AetherIIBlocks.BRYALINN_MOSS_VINES, 0.5F);
         this.addCompost(compostables, AetherIIBlocks.BRYALINN_MOSS_FLOWERS, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.MAGNETIC_SHROOM, 0.65F);
-        this.addCompost(compostables, AetherIIBlocks.MAGNETIC_SHROOM_BLOCK, 0.85F);
-        this.addCompost(compostables, AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK, 0.85F);
-        this.addCompost(compostables, AetherIIBlocks.MAGNETIC_SHROOM_STEM, 0.65F);
+        this.addCompost(compostables, AetherIIBlocks.MAGNETIC_SHROOM_CAP, 0.85F);
+//        this.addCompost(compostables, AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK, 0.85F);
+        this.addCompost(compostables, AetherIIBlocks.MAGNETIC_SHROOM_MARGIN, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.SHAYELINN_MOSS_BLOCK, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.SHAYELINN_MOSS_CARPET, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.SHAYELINN_MOSS_COVER, 0.5F);

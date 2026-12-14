@@ -380,7 +380,7 @@ public class AetherIIRenderers {
                 AetherIIBlocks.SENTRY_PILLAR,
                 AetherIIBlocks.BLOOMING_ARILUM,
                 AetherIIBlocks.BLOOMING_ARILUM_PLANT,
-                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK,
+                AetherIIBlocks.MAGNETIC_SHROOM_PATCHES,
                 AetherIIBlocks.LUCENT_GUARDIAN_ROOTS,
                 AetherIIBlocks.GUARDIAN_LAMP,
                 AetherIIBlocks.GLOWING_QUARTZ,

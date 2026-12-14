@@ -35,8 +35,7 @@
     "aether_ii:skyroot_twig",
     "aether_ii:holystone_rock",
     "aether_ii:magnetic_shroom",
-    "aether_ii:magnetic_shroom_block",
-    "aether_ii:spotted_magnetic_shroom_block",
+    "aether_ii:magnetic_shroom_cap",
     "#aether_ii:leaf_litter"
   ]
 }

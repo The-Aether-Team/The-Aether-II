@@ -70,10 +70,14 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         this.createTrivialCube(AetherIIBlocks.FERROSITE.get());
         this.createTrivialCube(AetherIIBlocks.RUSTED_FERROSITE.get());
         this.createMagneticShroom(AetherIIBlocks.MAGNETIC_SHROOM.get(), AetherIIBlocks.POTTED_MAGNETIC_SHROOM.get());
-        this.createMagneticShroomBlock(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get());
-        this.createMagneticShroomBlockEmissive(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get());
-        this.createMagneticShroomBlock(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get());
-        this.createMagneticShroomBlocksInside();
+        this.createMagneticShroomBlocks();
+//        this.createTrivialCube(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get());
+////        this.createMagneticShroomBlockEmissive(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get());
+//        this.createTrivialCube(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get());
+//        this.createTrivialCube(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get());
+//        this.createTrivialCube(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get());
+        //createMagneticShroomBlock
+//        this.createMagneticShroomBlocksInside();
 
         // Arctic
         this.createArcticSnowBlocks();
