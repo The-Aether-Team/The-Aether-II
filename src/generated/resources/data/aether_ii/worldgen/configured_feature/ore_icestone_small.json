@@ -1,18 +1,24 @@
 {
-  "type": "minecraft:ore",
+  "type": "aether_ii:processor_ore",
   "config": {
     "discard_chance_on_air_exposure": 0.0,
-    "size": 16,
-    "targets": [
+    "processor_rules": [
       {
-        "state": {
-          "Name": "aether_ii:icestone"
-        },
-        "target": {
+        "input_predicate": {
           "predicate_type": "minecraft:tag_match",
           "tag": "aether_ii:holystone_ore_replaceable"
+        },
+        "location_predicate": {
+          "predicate_type": "minecraft:always_true"
+        },
+        "output_state": {
+          "Name": "aether_ii:icestone"
+        },
+        "position_predicate": {
+          "predicate_type": "aether_ii:striped_test"
         }
       }
-    ]
+    ],
+    "size": 32
   }
 }

@@ -7,7 +7,6 @@ import com.aetherteam.aetherii.data.providers.AetherIIBlockLootSubProvider;
 import com.aetherteam.aetherii.item.AetherIIItems;
 import com.aetherteam.aetherii.item.components.AetherIIDataComponents;
 import com.aetherteam.aetherii.mixin.mixins.common.accessor.BlockLootAccessor;
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -16,17 +15,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -74,9 +69,9 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropSelf(AetherIIBlocks.MOSSY_HOLYSTONE.get());
         this.dropSelf(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get());
         this.dropSelf(AetherIIBlocks.BRYALINN_MOSS_CARPET.get());
+        this.add(AetherIIBlocks.BRYALINN_MOSS_COVER.get(), (block) -> this.createMultifaceBlockDrops(block, this.hasShears()));
         this.add(AetherIIBlocks.BRYALINN_MOSS_VINES.get(), this::createShearsOnlyDrop);
         this.add(AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get(), this.createSegmentedBlockDrops(AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get()));
-        this.dropSelf(AetherIIBlocks.TANGLED_BRANCHES.get());
 
         // Magnetic
         this.dropSelf(AetherIIBlocks.FERROSITE_SAND.get());
@@ -84,8 +79,10 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropSelf(AetherIIBlocks.FERROSITE.get());
         this.dropSelf(AetherIIBlocks.RUSTED_FERROSITE.get());
         this.dropSelf(AetherIIBlocks.MAGNETIC_SHROOM.get());
-        this.add(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
-        this.add(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
+        this.add(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
+        this.add(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
+        this.add(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
+        this.add(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
         this.add(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get(), block -> this.createMushroomBlockDrop(block, AetherIIBlocks.MAGNETIC_SHROOM.get()));
 
         // Arctic
@@ -100,6 +97,7 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropWhenSilkTouch(AetherIIBlocks.SMALL_ARCTIC_ICE_CRYSTAL.get());
         this.dropSelf(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get());
         this.dropSelf(AetherIIBlocks.SHAYELINN_MOSS_CARPET.get());
+        this.add(AetherIIBlocks.SHAYELINN_MOSS_COVER.get(), (block) -> this.createMultifaceBlockDrops(block, this.hasShears()));
         this.add(AetherIIBlocks.SHAYELINN_MOSS_VINES.get(), this::createShearsOnlyDrop);
 
         // Irradiated
@@ -107,6 +105,7 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.add(AetherIIBlocks.IRRADIATED_DUST_BLOCK.get(), this::droppingIrradiatedDustLoot);
         this.dropSelf(AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get());
         this.dropSelf(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get());
+        this.add(AetherIIBlocks.AMBRELINN_MOSS_COVER.get(), (block) -> this.createMultifaceBlockDrops(block, this.hasShears()));
         this.add(AetherIIBlocks.AMBRELINN_MOSS_VINES.get(), this::createShearsOnlyDrop);
         this.add(AetherIIBlocks.TARAHESP_FLOWERS.get(), this.createSegmentedBlockDrops(AetherIIBlocks.TARAHESP_FLOWERS.get()));
 
@@ -178,27 +177,21 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropSelf(AetherIIBlocks.CRYSTALROOT_TRUNK.get());
         this.dropSelf(AetherIIBlocks.STRIPPED_CRYSTALROOT_TRUNK.get());
 
-        // Leaf Pile
-        this.add(AetherIIBlocks.SKYROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.SKYROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.SKYPLANE_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.SKYPLANE_LEAVES.get()));
-        this.add(AetherIIBlocks.SKYBIRCH_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.SKYBIRCH_LEAVES.get()));
-        this.add(AetherIIBlocks.SKYPINE_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.SKYPINE_LEAVES.get()));
-        this.add(AetherIIBlocks.WISPROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.WISPROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.WISPTOP_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.WISPTOP_LEAVES.get()));
-        this.add(AetherIIBlocks.GREATROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.GREATROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.GREATOAK_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.GREATOAK_LEAVES.get()));
-        this.add(AetherIIBlocks.GREATBOA_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.GREATBOA_LEAVES.get()));
-        this.add(AetherIIBlocks.AMBEROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.AMBEROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.CRYSTALROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.CRYSTALROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_SKYROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_SKYROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_SKYPLANE_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_SKYPLANE_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_SKYBIRCH_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_SKYBIRCH_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_SKYPINE_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_SKYPINE_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_WISPROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_WISPROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_WISPTOP_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_WISPTOP_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_GREATROOT_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_GREATOAK_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES.get()));
-        this.add(AetherIIBlocks.IRRADIATED_GREATBOA_LEAF_PILE.get(), (block) -> this.droppingLeafPile(block, AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES.get()));
+        // Leaf Litter
+        this.add(AetherIIBlocks.SKYROOT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.SKYPLANE_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.SKYBIRCH_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.SKYPINE_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.WISPROOT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.WISPTOP_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.GREATROOT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.GREATOAK_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.GREATBOA_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.AMBEROOT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.CRYSTALROOT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.IRRADIATED_FLAT_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.IRRADIATED_SPIKED_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
+        this.add(AetherIIBlocks.IRRADIATED_NEEDLE_LEAF_LITTER.get(), this::createSegmentedBlockDrops);
 
         // Leaves
         this.add(AetherIIBlocks.SKYROOT_LEAVES.get(), (leaves) -> this.droppingWithChancesAndSkyrootSticksWithLizard(leaves, AetherIIBlocks.SKYROOT_SAPLING.get(), BlockLootAccessor.aether_ii$getNormalLeavesSaplingChances()));
@@ -221,6 +214,20 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.add(AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES.get(), (leaves) -> this.droppingWithChancesAndSkyrootSticks(leaves, AetherIIBlocks.GREATROOT_SAPLING.get(), BlockLootAccessor.aether_ii$getNormalLeavesSaplingChances()));
         this.add(AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES.get(), (leaves) -> this.droppingWithChancesAndSkyrootSticks(leaves, AetherIIBlocks.GREATOAK_SAPLING.get(), BlockLootAccessor.aether_ii$getNormalLeavesSaplingChances()));
         this.add(AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES.get(), (leaves) -> this.droppingWithChancesAndSkyrootSticks(leaves, AetherIIBlocks.GREATBOA_SAPLING.get(), BlockLootAccessor.aether_ii$getNormalLeavesSaplingChances()));
+
+        // Hanging Leaves
+        this.add(AetherIIBlocks.HANGING_SKYROOT_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_SKYPLANE_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_SKYBIRCH_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_SKYPINE_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_WISPROOT_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_WISPTOP_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_GREATROOT_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_GREATOAK_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_GREATBOA_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_AMBEROOT_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_CRYSTALROOT_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
+        this.add(AetherIIBlocks.HANGING_IRRADIATED_LEAVES.get(), this::createShearsOrSilkTouchOnlyDrop);
 
         // Saplings
         this.dropSelf(AetherIIBlocks.SKYROOT_SAPLING.get());

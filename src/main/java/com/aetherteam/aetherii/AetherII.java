@@ -19,7 +19,7 @@ import com.aetherteam.aetherii.client.particle.AetherIIParticleTypes;
 import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.command.AetherIICommands;
 import com.aetherteam.aetherii.data.AetherIIData;
-import com.aetherteam.aetherii.data.ReloadListeners;
+import com.aetherteam.aetherii.data.AetherIIServerReloadListeners;
 import com.aetherteam.aetherii.data.resources.AetherIIMobCategory;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDataMaps;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIMurals;
@@ -53,15 +53,18 @@ import com.aetherteam.aetherii.recipe.recipes.AetherIIRecipeTypes;
 import com.aetherteam.aetherii.recipe.set.AetherIIRecipePropertySets;
 import com.aetherteam.aetherii.world.AetherIIEnvironmentAttributes;
 import com.aetherteam.aetherii.world.AetherIIPoi;
+import com.aetherteam.aetherii.world.carvers.AetherIICarvers;
 import com.aetherteam.aetherii.world.density.AetherIIDensityFunctionTypes;
 import com.aetherteam.aetherii.world.feature.AetherIIFeatures;
 import com.aetherteam.aetherii.world.feature.modifier.AetherIIPlacementModifierTypes;
 import com.aetherteam.aetherii.world.feature.predicate.AetherIIBlockPredicateTypes;
 import com.aetherteam.aetherii.world.feature.stateprovider.AetherIIBlockStateProviderTypes;
+import com.aetherteam.aetherii.world.ruletest.AetherIIPosRuleTests;
 import com.aetherteam.aetherii.world.structure.piece.AetherIIStructurePieceTypes;
 import com.aetherteam.aetherii.world.structure.pool.AetherIIPoolElementTypes;
 import com.aetherteam.aetherii.world.structure.processor.AetherIIStructureProcessorTypes;
 import com.aetherteam.aetherii.world.structure.type.AetherIIStructureTypes;
+import com.aetherteam.aetherii.world.surfacerule.AetherIIConditionSources;
 import com.aetherteam.aetherii.world.surfacerule.AetherIIRuleSources;
 import com.aetherteam.aetherii.world.tree.decorator.AetherIITreeDecoratorTypes;
 import com.aetherteam.aetherii.world.tree.foliage.AetherIIFoliagePlacerTypes;
@@ -141,7 +144,10 @@ public class AetherII {
                 AetherIILootFunctions.LOOT_FUNCTION_TYPES,
                 AetherIILootConditions.LOOT_CONDITION_TYPES,
                 AetherIILootModifiers.GLOBAL_LOOT_MODIFIERS,
+                AetherIIPosRuleTests.POS_RULE_TESTS,
+                AetherIIConditionSources.CONDITION_SOURCES,
                 AetherIIRuleSources.RULE_SOURCES,
+                AetherIICarvers.CARVERS,
                 AetherIIBlockPredicateTypes.BLOCK_PREDICATE_TYPES,
                 AetherIIBlockStateProviderTypes.BLOCK_STATE_PROVIDER_TYPES,
                 AetherIIPlacementModifierTypes.PLACEMENT_MODIFIER_TYPES,
@@ -207,7 +213,7 @@ public class AetherII {
         AetherIIMobEffects.registerUniqueBehaviors(bus);
 
         bus.addListener(AetherIICommands::registerCommands);
-        bus.addListener(ReloadListeners::registerReloadListeners);
+        bus.addListener(AetherIIServerReloadListeners::registerReloadListeners);
         neoBus.addListener(AetherII::addAliases);
         neoBus.addListener(AetherIICapabilities::registerCapabilities);
         neoBus.addListener(AetherIIBlockEntityTypes::registerValidBlockEntityTypes);

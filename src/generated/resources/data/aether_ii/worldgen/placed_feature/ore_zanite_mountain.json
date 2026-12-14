@@ -21,6 +21,11 @@
       }
     },
     {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR_WG",
+      "max_inclusive": -2
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

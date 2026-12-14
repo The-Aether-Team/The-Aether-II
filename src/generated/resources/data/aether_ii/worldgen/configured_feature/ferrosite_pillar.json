@@ -1,30 +1,122 @@
 {
   "type": "aether_ii:ferrosite_pillar",
   "config": {
-    "additional_height": 24,
+    "additional_height": 32,
     "additional_radius": 6,
-    "base_height": 40,
+    "base_height": 64,
     "base_radius": 4.5,
-    "state": {
-      "type": "aether_ii:density_function_provider",
-      "function": "aether_ii:holy_isles/strata/ferrosite",
-      "options": [
+    "dirt_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:aether_dirt"
+      }
+    },
+    "stone_block": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          1.0,
+          -1.0
+        ],
+        "firstOctave": -2
+      },
+      "scale": 1.0,
+      "seed": 123,
+      "states": [
         {
-          "block": {
-            "Name": "aether_ii:ferrosite"
-          },
-          "max": 1.0,
-          "min": -0.1
+          "Name": "aether_ii:ferrosite"
         },
         {
-          "block": {
-            "Name": "aether_ii:rusted_ferrosite"
-          },
-          "max": -0.1,
-          "min": -1.0
+          "Name": "aether_ii:ferrosite"
+        },
+        {
+          "Name": "aether_ii:ferrosite"
+        },
+        {
+          "Name": "aether_ii:rusted_ferrosite"
+        },
+        {
+          "Name": "aether_ii:ferrosite_sand"
+        },
+        {
+          "Name": "aether_ii:ferrosite_sand"
         }
       ]
     },
-    "valid_blocks": "aether_ii:ferrosite_pillar_generates_on"
+    "strata_block": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          1.0,
+          -1.0
+        ],
+        "firstOctave": -2
+      },
+      "scale": 1.0,
+      "seed": 123,
+      "states": [
+        {
+          "Name": "aether_ii:rusted_ferrosite"
+        },
+        {
+          "Name": "aether_ii:rusted_ferrosite"
+        },
+        {
+          "Name": "aether_ii:rusted_ferrosite"
+        },
+        {
+          "Name": "aether_ii:rusted_ferrosite"
+        },
+        {
+          "Name": "aether_ii:ferrosite_sand"
+        },
+        {
+          "Name": "aether_ii:ferrosite_sand"
+        }
+      ]
+    },
+    "strata_noise": "aether_ii:holy_isles/strata/ferrosite",
+    "surface_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:aether_grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "valid_blocks": "aether_ii:ferrosite_pillar_generates_on",
+    "vegetation_chance": 0.5,
+    "vegetation_feature": {
+      "feature": "aether_ii:ferrosite_pillar_vegetation_patch",
+      "placement": [
+        {
+          "type": "minecraft:random_offset",
+          "xz_spread": 0,
+          "y_spread": 1
+        },
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_block_tag",
+                "offset": [
+                  0,
+                  -1,
+                  0
+                ],
+                "tag": "aether_ii:supports_aether_plant"
+              },
+              {
+                "type": "minecraft:matching_block_tag",
+                "tag": "minecraft:air"
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 }

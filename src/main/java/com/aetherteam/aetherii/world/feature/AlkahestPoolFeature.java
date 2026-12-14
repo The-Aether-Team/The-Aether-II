@@ -30,15 +30,18 @@ public class AlkahestPoolFeature extends Feature<AlkahestPoolConfiguration> {
         RandomSource random = context.random();
         AlkahestPoolConfiguration config = context.config();
 
+        boolean success = false;
+
         int count = config.count().sample(random);
         for (int i = 0; i < count; i++) {
-            this.placePool(pos.offset(config.offset().sample(random), 0, config.offset().sample(random)), level, random, config);
+            success = this.placePool(pos.offset(config.offset().sample(random), 0, config.offset().sample(random)), level, random, config) || success;
         }
 
-        return true;
+        return success;
     }
 
-    private void placePool(BlockPos pos, WorldGenLevel level, RandomSource random, AlkahestPoolConfiguration config) {
+    private boolean placePool(BlockPos pos, WorldGenLevel level, RandomSource random, AlkahestPoolConfiguration config) {
+        boolean success = false;
         int radius = config.radius().sample(random);
         for (int x = -radius; x < radius; x++) {
             for (int z = -radius; z < radius; z++) {
@@ -68,6 +71,7 @@ public class AlkahestPoolFeature extends Feature<AlkahestPoolConfiguration> {
                         } else {
                             level.setBlock(offsetPos, Blocks.CAVE_AIR.defaultBlockState(), 3);
                         }
+                        success = true;
                     }
                 }
                 for (int y = 0; y < HestveilBlock.MAX_VERTICAL_DISTANCE; y++) {
@@ -76,9 +80,11 @@ public class AlkahestPoolFeature extends Feature<AlkahestPoolConfiguration> {
                         BlockState hestveilState = HestveilBlock.updateDistance(AetherIIBlocks.HESTVEIL.get().defaultBlockState(), level, offsetPos);
                         if (hestveilState.getValue(HestveilBlock.HORIZONTAL_DISTANCE) < HestveilBlock.MAX_HORIZONTAL_DISTANCE && hestveilState.getValue(HestveilBlock.VERTICAL_DISTANCE) < HestveilBlock.MAX_VERTICAL_DISTANCE) {
                             level.setBlock(offsetPos, HestveilBlock.updateDistance(hestveilState, level, offsetPos), 3);
+                            success = true;
                         }
                         if (!level.getBlockState(offsetPos.above()).isAir()) {
                             level.scheduleTick(offsetPos, AetherIIBlocks.HESTVEIL.get(), 1);
+                            success = true;
                         }
                     } else {
                         break;
@@ -86,6 +92,7 @@ public class AlkahestPoolFeature extends Feature<AlkahestPoolConfiguration> {
                 }
             }
         }
+        return success;
     }
 
     protected static void growPointedIchorite(LevelAccessor level, BlockPos pos, Direction direction, int height, boolean mergeTip) {

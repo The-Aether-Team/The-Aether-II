@@ -95,11 +95,12 @@ public class ArcticSpikeCoastFeature extends AbstractArcticSpikeFeature {
                         if (!spikePoints.isEmpty()) {
                             this.placeSpike(config, level, random, spikePoints);
                             this.placeIcestoneSphere(config, level, random, spherePoints);
+                            return true;
                         }
                     }
                 }
             }
         }
-        return true;
+        return false;
     }
 }

@@ -1,5 +1,8 @@
 {
   "values": [
+    "aether_ii:bryalinn_moss_cover",
+    "aether_ii:shayelinn_moss_cover",
+    "aether_ii:ambrelinn_moss_cover",
     "aether_ii:skyroot_log",
     "aether_ii:stripped_skyroot_log",
     "aether_ii:greatroot_log",
@@ -194,8 +197,7 @@
     "aether_ii:guardian_donation_box",
     "aether_ii:fungal_cache",
     "aether_ii:sage_chest",
-    "aether_ii:magnetic_shroom_block",
-    "aether_ii:spotted_magnetic_shroom_block",
-    "aether_ii:magnetic_shroom_stem"
+    "aether_ii:magnetic_shroom_cap",
+    "aether_ii:magnetic_shroom_margin"
   ]
 }

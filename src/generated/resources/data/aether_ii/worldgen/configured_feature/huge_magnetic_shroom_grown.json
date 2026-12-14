@@ -4,7 +4,7 @@
     "bottom_cap_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "aether_ii:spotted_magnetic_shroom_block",
+        "Name": "aether_ii:magnetic_shroom_cap",
         "Properties": {
           "down": "false",
           "east": "false",
@@ -18,7 +18,7 @@
     "cap_provider": {
       "type": "minecraft:noise_threshold_provider",
       "default_state": {
-        "Name": "aether_ii:magnetic_shroom_block",
+        "Name": "aether_ii:magnetic_shroom_cap",
         "Properties": {
           "down": "true",
           "east": "true",
@@ -31,7 +31,7 @@
       "high_chance": 1.0,
       "high_states": [
         {
-          "Name": "aether_ii:spotted_magnetic_shroom_block",
+          "Name": "aether_ii:magnetic_shroom_cap",
           "Properties": {
             "down": "true",
             "east": "true",
@@ -44,7 +44,7 @@
       ],
       "low_states": [
         {
-          "Name": "aether_ii:magnetic_shroom_block",
+          "Name": "aether_ii:magnetic_shroom_cap",
           "Properties": {
             "down": "true",
             "east": "true",
@@ -92,10 +92,11 @@
     "stem_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "aether_ii:magnetic_shroom_stem",
+        "Name": "aether_ii:magnetic_shroom_margin",
         "Properties": {
           "down": "true",
           "east": "true",
+          "facing": "north",
           "north": "true",
           "south": "true",
           "up": "true",

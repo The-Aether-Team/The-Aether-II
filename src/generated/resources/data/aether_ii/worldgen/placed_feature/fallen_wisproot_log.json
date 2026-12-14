@@ -1,12 +1,12 @@
 {
-  "feature": "aether_ii:fallen_wisproot_log",
+  "feature": "aether_ii:fallen_wisproot_tree",
   "placement": [
     {
       "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
+      "heightmap": "OCEAN_FLOOR_WG"
     },
     {
       "type": "minecraft:block_predicate_filter",
