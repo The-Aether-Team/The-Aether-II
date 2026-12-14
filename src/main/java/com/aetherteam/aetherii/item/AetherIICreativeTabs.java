@@ -614,6 +614,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIBlocks.LILICHIME.get());
                 output.accept(AetherIIBlocks.PLURACIAN.get());
                 output.accept(AetherIIBlocks.SATIVAL_SHOOT.get());
+                output.accept(AetherIIBlocks.PHYGTAIL.get());
                 output.accept(AetherIIBlocks.BRETTL_FLOWER.get());
                 output.accept(AetherIIBlocks.HOLPUPEA.get());
                 output.accept(AetherIIBlocks.AECHOR_CUTTING.get());

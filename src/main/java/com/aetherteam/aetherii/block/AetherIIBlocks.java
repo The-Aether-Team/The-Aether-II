@@ -352,6 +352,9 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     // Valkyrie Sprout
     public static final DeferredBlock<Block> VALKYRIE_SPROUT = register("valkyrie_sprout", ValkyrieSproutBlock::new, () -> Block.Properties.of().mapColor(MapColor.GRASS).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS).noCollision().strength(0.65F).offsetType(Block.OffsetType.XZ).dynamicShape().requiresCorrectToolForDrops());
 
+    // Phygtail
+    public static final DeferredBlock<Block> PHYGTAIL = register("phygtail", DoublePlantBlock::new, () -> Block.Properties.ofFullCopy(Blocks.PEONY).randomTicks().dynamicShape());
+
     // Brettl
     public static final DeferredBlock<Block> BRETTL_PLANT = registerWithoutItem("brettl_plant", BrettlPlantBlock::new, () -> Block.Properties.of().noCollision().strength(0.65F).randomTicks().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> BRETTL_PLANT_TIP = registerWithoutItem("brettl_plant_tip", BrettlPlantTipBlock::new, () -> Block.Properties.of().noCollision().strength(0.65F).randomTicks().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops());
@@ -1229,6 +1232,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.BLUEBERRY_BUSH_STEM.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.ORANGE_TREE.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.VALKYRIE_SPROUT.get(), 60, 100);
+        fireBlockAccessor.callSetFlammable(AetherIIBlocks.PHYGTAIL.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.BRETTL_PLANT.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.BRETTL_PLANT_TIP.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.BRETTL_FLOWER.get(), 60, 100);

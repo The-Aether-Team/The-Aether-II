@@ -225,6 +225,9 @@
     "aether_ii:orange_tree": {
       "chance": 0.5
     },
+    "aether_ii:phygtail": {
+      "chance": 0.5
+    },
     "aether_ii:pluracian": {
       "chance": 0.65
     },

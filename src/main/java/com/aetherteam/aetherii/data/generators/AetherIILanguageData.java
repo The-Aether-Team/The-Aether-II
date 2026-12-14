@@ -350,6 +350,9 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         // Valkyrie Sprout
         this.addBlock(AetherIIBlocks.VALKYRIE_SPROUT, "Valkyrie Sprout");
 
+        // Phygtail
+        this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
+
         // Brettl
         this.addBlock(AetherIIBlocks.BRETTL_PLANT, "Brettl Plant");
         this.addBlock(AetherIIBlocks.BRETTL_PLANT_TIP, "Brettl Plant Tip");
