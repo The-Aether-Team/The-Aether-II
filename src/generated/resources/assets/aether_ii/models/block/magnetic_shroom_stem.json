@@ -1,12 +1,6 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/template_single_face",
   "textures": {
-    "down": "aether_ii:block/magnetic_shroom_base_inside",
-    "east": "aether_ii:block/magnetic_shroom_stem",
-    "north": "aether_ii:block/magnetic_shroom_stem",
-    "particle": "aether_ii:block/magnetic_shroom_stem",
-    "south": "aether_ii:block/magnetic_shroom_stem",
-    "up": "aether_ii:block/magnetic_shroom_base_inside",
-    "west": "aether_ii:block/magnetic_shroom_stem"
+    "texture": "aether_ii:block/magnetic_shroom_stem"
   }
 }

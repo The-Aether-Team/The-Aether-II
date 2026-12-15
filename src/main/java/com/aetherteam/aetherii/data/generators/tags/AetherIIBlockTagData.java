@@ -312,9 +312,9 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.BRETTL_PLANT.get(),
                 AetherIIBlocks.BRETTL_PLANT_TIP.get(),
                 AetherIIBlocks.BRETTL_FLOWER.get(),
-                AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(),
-                AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(),
-//                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM_STEM.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get(),
                 AetherIIBlocks.POINTED_HOLYSTONE.get(),
                 AetherIIBlocks.POINTED_ICHORITE.get()
         ).addTags(
@@ -990,9 +990,9 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.GUARDIAN_DONATION_BOX.get(),
                 AetherIIBlocks.FUNGAL_CACHE.get(),
                 AetherIIBlocks.SAGE_CHEST.get(),
-                AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(),
-//                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get(),
-                AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()
+                AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()
         );
         this.tag(BlockTags.MINEABLE_WITH_HOE).add(
                 AetherIIBlocks.COLD_AERCLOUD.get(),
@@ -1490,8 +1490,8 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SKYROOT_TWIG.get(),
                 AetherIIBlocks.HOLYSTONE_ROCK.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
-                AetherIIBlocks.MAGNETIC_SHROOM_CAP.get()//,
-//                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get()
+                AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get()
         ).addTags(
                 AetherIITags.Blocks.LEAF_LITTER
         );

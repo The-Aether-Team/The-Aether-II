@@ -4,7 +4,7 @@
     "bottom_cap_provider": {
       "type": "minecraft:noise_threshold_provider",
       "default_state": {
-        "Name": "aether_ii:magnetic_shroom_cap",
+        "Name": "aether_ii:magnetic_shroom_block",
         "Properties": {
           "down": "false",
           "east": "true",
@@ -17,7 +17,7 @@
       "high_chance": 1.0,
       "high_states": [
         {
-          "Name": "aether_ii:magnetic_shroom_cap",
+          "Name": "aether_ii:spotted_magnetic_shroom_block",
           "Properties": {
             "down": "false",
             "east": "true",
@@ -30,7 +30,7 @@
       ],
       "low_states": [
         {
-          "Name": "aether_ii:magnetic_shroom_cap",
+          "Name": "aether_ii:magnetic_shroom_block",
           "Properties": {
             "down": "false",
             "east": "true",
@@ -54,7 +54,7 @@
     "cap_provider": {
       "type": "minecraft:noise_threshold_provider",
       "default_state": {
-        "Name": "aether_ii:magnetic_shroom_cap",
+        "Name": "aether_ii:magnetic_shroom_block",
         "Properties": {
           "down": "true",
           "east": "true",
@@ -67,7 +67,7 @@
       "high_chance": 1.0,
       "high_states": [
         {
-          "Name": "aether_ii:magnetic_shroom_cap",
+          "Name": "aether_ii:spotted_magnetic_shroom_block",
           "Properties": {
             "down": "true",
             "east": "true",
@@ -80,7 +80,7 @@
       ],
       "low_states": [
         {
-          "Name": "aether_ii:magnetic_shroom_cap",
+          "Name": "aether_ii:magnetic_shroom_block",
           "Properties": {
             "down": "true",
             "east": "true",
@@ -111,11 +111,10 @@
     "stem_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "aether_ii:magnetic_shroom_margin",
+        "Name": "aether_ii:magnetic_shroom_stem",
         "Properties": {
           "down": "true",
           "east": "true",
-          "facing": "north",
           "north": "true",
           "south": "true",
           "up": "true",

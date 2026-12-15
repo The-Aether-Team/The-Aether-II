@@ -1261,22 +1261,22 @@ public class HolyIslesConfiguredFeatures {
                         1.0F,
                         -0.15F,
                         1.0F,
-                        AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState(),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState())),
+                        AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState(),
+                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()),
+                        List.of(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState())),
                 new NoiseThresholdProvider(
                         2345L,
                         new NormalNoise.NoiseParameters(0, 1.0),
                         1.0F,
                         -0.15F,
                         1.0F,
-                        AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                                 .setValue(HugeMushroomBlock.DOWN, false),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                                 .setValue(HugeMushroomBlock.DOWN, false)),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        List.of(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                                 .setValue(HugeMushroomBlock.DOWN, false))),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 false
@@ -1288,17 +1288,17 @@ public class HolyIslesConfiguredFeatures {
                         1.0F,
                         -0.15F,
                         1.0F,
-                        AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState(),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState())),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState(),
+                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()),
+                        List.of(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState())),
+                BlockStateProvider.simple(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                         .setValue(HugeMushroomBlock.NORTH, false)
                         .setValue(HugeMushroomBlock.EAST, false)
                         .setValue(HugeMushroomBlock.SOUTH, false)
                         .setValue(HugeMushroomBlock.WEST, false)
                         .setValue(HugeMushroomBlock.UP, false)
                         .setValue(HugeMushroomBlock.DOWN, false)),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 false
@@ -1310,17 +1310,17 @@ public class HolyIslesConfiguredFeatures {
                         1.0F,
                         -0.15F,
                         1.0F,
-                        AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState(),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState())),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState(),
+                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()),
+                        List.of(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState())),
+                BlockStateProvider.simple(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                         .setValue(HugeMushroomBlock.NORTH, false)
                         .setValue(HugeMushroomBlock.EAST, false)
                         .setValue(HugeMushroomBlock.SOUTH, false)
                         .setValue(HugeMushroomBlock.WEST, false)
                         .setValue(HugeMushroomBlock.UP, false)
                         .setValue(HugeMushroomBlock.DOWN, false)),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 true
@@ -1574,17 +1574,17 @@ public class HolyIslesConfiguredFeatures {
                         1.0F,
                         -0.15F,
                         1.0F,
-                        AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState(),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()),
-                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState())),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
+                        AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState(),
+                        List.of(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()),
+                        List.of(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState())),
+                BlockStateProvider.simple(AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get().defaultBlockState()
                         .setValue(HugeMushroomBlock.NORTH, false)
                         .setValue(HugeMushroomBlock.EAST, false)
                         .setValue(HugeMushroomBlock.SOUTH, false)
                         .setValue(HugeMushroomBlock.WEST, false)
                         .setValue(HugeMushroomBlock.UP, false)
                         .setValue(HugeMushroomBlock.DOWN, false)),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.of(new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState(), 10).add(AetherIIBlocks.MYCELIAL_AETHER_DIRT.get().defaultBlockState(), 15).build())),
                 new TwoLayersFeatureSize(1, 0, 1),
                 false

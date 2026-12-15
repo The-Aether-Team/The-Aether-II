@@ -1099,123 +1099,9 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
         this.blockStateOutput.accept(createSimpleBlock(potted, potModel));
     }
 
-    public void createMagneticShroomBlocks() {
-        Identifier capInsideLocation = Identifier.fromNamespaceAndPath(AetherII.MODID, "block/magnetic_shroom_cap_inside");
-        Identifier baseInsideLocation = Identifier.fromNamespaceAndPath(AetherII.MODID, "block/magnetic_shroom_base_inside");
-
-        MultiVariant capInsideModel = plainVariant(ModelTemplates.SINGLE_FACE.create(capInsideLocation, TextureMapping.defaultTexture(new Material(capInsideLocation)), this.modelOutput));
-        MultiVariant baseInsideModel = plainVariant(ModelTemplates.SINGLE_FACE.create(baseInsideLocation, TextureMapping.defaultTexture(new Material(baseInsideLocation)), this.modelOutput));
-
-        TextureMapping capTexture = TextureMapping.defaultTexture(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get());
-        MultiVariant capModel = plainVariant(ModelTemplates.SINGLE_FACE.create(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), capTexture, this.modelOutput));
-        TextureMapping patchesTexture = TextureMapping.defaultTexture(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get());
-        MultiVariant patchesModel = plainVariant(ModelTemplates.SINGLE_FACE.create(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get(), patchesTexture, this.modelOutput));
-        TextureMapping marginTexture = TextureMapping.defaultTexture(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get());
-        MultiVariant marginModel = plainVariant(ModelTemplates.SINGLE_FACE.create(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), marginTexture, this.modelOutput));
-        TextureMapping gillsTexture = TextureMapping.defaultTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get());
-        MultiVariant gillsModel = plainVariant(ModelTemplates.SINGLE_FACE.createWithSuffix(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get(), "_bottom", gillsTexture, this.modelOutput));
-
-        MultiPartGenerator capGenerator = MultiPartGenerator.multiPart(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get())
-                .with(condition().term(BlockStateProperties.NORTH, true), capModel)
-                .with(condition().term(BlockStateProperties.EAST, true), capModel.with(Y_ROT_90).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.SOUTH, true), capModel.with(Y_ROT_180).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.WEST, true), capModel.with(Y_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.UP, true), capModel.with(X_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.DOWN, true), capModel.with(X_ROT_90).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.NORTH, false), capInsideModel)
-                .with(condition().term(BlockStateProperties.EAST, false), capInsideModel.with(Y_ROT_90))
-                .with(condition().term(BlockStateProperties.SOUTH, false), capInsideModel.with(Y_ROT_180))
-                .with(condition().term(BlockStateProperties.WEST, false), capInsideModel.with(Y_ROT_270))
-                .with(condition().term(BlockStateProperties.UP, false), capInsideModel.with(X_ROT_270))
-                .with(condition().term(BlockStateProperties.DOWN, false), capInsideModel.with(X_ROT_90));
-        this.blockStateOutput.accept(capGenerator);
-        this.registerSimpleItemModel(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), TexturedModel.CUBE.createWithSuffix(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), "_inventory", this.modelOutput));
-
-        MultiPartGenerator patchesGenerator = MultiPartGenerator.multiPart(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get())
-                .with(condition().term(BlockStateProperties.NORTH, true), patchesModel)
-                .with(condition().term(BlockStateProperties.EAST, true), patchesModel.with(Y_ROT_90).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.SOUTH, true), patchesModel.with(Y_ROT_180).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.WEST, true), patchesModel.with(Y_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.UP, true), patchesModel.with(X_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.DOWN, true), patchesModel.with(X_ROT_90).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.NORTH, false), capInsideModel)
-                .with(condition().term(BlockStateProperties.EAST, false), capInsideModel.with(Y_ROT_90))
-                .with(condition().term(BlockStateProperties.SOUTH, false), capInsideModel.with(Y_ROT_180))
-                .with(condition().term(BlockStateProperties.WEST, false), capInsideModel.with(Y_ROT_270))
-                .with(condition().term(BlockStateProperties.UP, false), capInsideModel.with(X_ROT_270))
-                .with(condition().term(BlockStateProperties.DOWN, false), capInsideModel.with(X_ROT_90));
-        this.blockStateOutput.accept(patchesGenerator);
-        this.registerSimpleItemModel(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get(), TexturedModel.CUBE.createWithSuffix(AetherIIBlocks.MAGNETIC_SHROOM_PATCHES.get(), "_inventory", this.modelOutput));
-
-
-        MultiPartGenerator marginGenerator = MultiPartGenerator.multiPart(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get())
-                .with(condition().term(BlockStateProperties.NORTH, true), marginModel)
-                .with(condition().term(BlockStateProperties.EAST, true), marginModel.with(Y_ROT_90).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.SOUTH, true), marginModel.with(Y_ROT_180).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.WEST, true), marginModel.with(Y_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.UP, true), capModel.with(X_ROT_270).with(UV_LOCK))
-                .with(condition().term(BlockStateProperties.NORTH, false), capInsideModel)
-                .with(condition().term(BlockStateProperties.EAST, false), capInsideModel.with(Y_ROT_90))
-                .with(condition().term(BlockStateProperties.SOUTH, false), capInsideModel.with(Y_ROT_180))
-                .with(condition().term(BlockStateProperties.WEST, false), capInsideModel.with(Y_ROT_270))
-                .with(condition().term(BlockStateProperties.UP, false), capInsideModel.with(X_ROT_270))
-                .with(condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH), gillsModel.with(X_ROT_90).with(Y_ROT_180))
-                .with(condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST), gillsModel.with(X_ROT_90).with(Y_ROT_270))
-                .with(condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH), gillsModel.with(X_ROT_90))
-                .with(condition().term(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), gillsModel.with(X_ROT_90).with(Y_ROT_90));
-        this.blockStateOutput.accept(marginGenerator);
-        this.registerSimpleItemModel(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), "_inventory",
-                new TextureMapping()
-                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()))
-                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get()))
-                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get())),
-                this.modelOutput));
-
-
-
-
-//        forEachHorizontalDirection((direction, rotation) -> generator.with(shelfCondition(direction, isPowered, sideChainPart), variant.with(rotation)));
-
-
-
-
-
-
-//        TextureMapping marginTexture = ;
-//        MultiVariant marginModel = plainVariant(ModelTemplates.CUBE_BOTTOM_TOP.create(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), marginTexture, this.modelOutput));
-//        this.blockStateOutput.accept(createSimpleBlock(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get(), marginModel));
-
-        TextureMapping gillsTexture2 = new TextureMapping()
-                .put(TextureSlot.NORTH, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get()))
-                .put(TextureSlot.EAST, new Material(baseInsideLocation))
-                .put(TextureSlot.SOUTH, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get()))
-                .put(TextureSlot.WEST, new Material(baseInsideLocation))
-                .put(TextureSlot.UP, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get()))
-                .put(TextureSlot.DOWN, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get()))
-                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get()));
-        MultiVariant gillsModel2 = plainVariant(ModelTemplates.CUBE.create(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get(), gillsTexture2, this.modelOutput));
-        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(AetherIIBlocks.MAGNETIC_SHROOM_GILLS.get())
-                .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING)
-                        .select(Direction.NORTH, gillsModel2)
-                        .select(Direction.EAST, gillsModel2.with(Y_ROT_90))
-                        .select(Direction.SOUTH, gillsModel2.with(Y_ROT_180))
-                        .select(Direction.WEST, gillsModel2.with(Y_ROT_270))));
-
-        TextureMapping stemTexture = new TextureMapping()
-                .put(TextureSlot.NORTH, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()))
-                .put(TextureSlot.EAST, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()))
-                .put(TextureSlot.SOUTH, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()))
-                .put(TextureSlot.WEST, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()))
-                .put(TextureSlot.UP, new Material(baseInsideLocation))
-                .put(TextureSlot.DOWN, new Material(baseInsideLocation))
-                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()));
-        MultiVariant stemModel = plainVariant(ModelTemplates.CUBE.create(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get(), stemTexture, this.modelOutput));
-        this.blockStateOutput.accept(createSimpleBlock(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get(), stemModel));
-    }
-
     public void createMagneticShroomBlock(Block mushroomBlock) {
         MultiVariant multivariant = plainVariant(ModelTemplates.SINGLE_FACE.create(mushroomBlock, TextureMapping.defaultTexture(mushroomBlock), this.modelOutput));
-        MultiVariant multivariant1 = plainVariant(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), "_inside"));
+        MultiVariant multivariant1 = plainVariant(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(), "_inside"));
         this.createMagneticShroomBlockOutput(mushroomBlock, multivariant, multivariant1);
     }
 
@@ -1224,7 +1110,7 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
                 .put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(mushroomBlock))
                 .put(AetherIITextureSlots.EMISSIVE, TextureMapping.getBlockTexture(mushroomBlock, "_emissive"));
         MultiVariant multivariant = plainVariant(AetherIIModelTemplates.TEMPLATE_EMISSIVE_SINGLE_FACE.create(mushroomBlock, textureMapping, this.modelOutput));
-        MultiVariant multivariant1 = plainVariant(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), "_inside"));
+        MultiVariant multivariant1 = plainVariant(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(), "_inside"));
         this.createMagneticShroomBlockOutput(mushroomBlock, multivariant, multivariant1);
     }
 
@@ -1243,11 +1129,11 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
     }
 
     public void createMagneticShroomBlocksInside() {
-        Material material = TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), "_inside");
+        Material material = TextureMapping.getBlockTexture(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(), "_inside");
         TextureMapping textureMapping = new TextureMapping()
                 .put(TextureSlot.TEXTURE, material)
                 .put(AetherIITextureSlots.EMISSIVE, material);
-        AetherIIModelTemplates.TEMPLATE_EMISSIVE_SINGLE_FACE.create(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get(), "_inside"), textureMapping, this.modelOutput);
+        AetherIIModelTemplates.TEMPLATE_EMISSIVE_SINGLE_FACE.create(ModelLocationUtils.getModelLocation(AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(), "_inside"), textureMapping, this.modelOutput);
     }
 
     public void createTwig(Block twig, Block base) {
