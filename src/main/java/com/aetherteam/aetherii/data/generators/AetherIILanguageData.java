@@ -2318,6 +2318,12 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addSubtitle("entity", "skyroot_lizard.death", "Skyroot Lizard dies");
         this.addSubtitle("entity", "skyroot_lizard.hurt", "Skyroot Lizard hurts");
 
+        this.addSubtitle("entity", "cherub.ambient", "Cherub talks");
+        this.addSubtitle("entity", "cherub.death", "Cherub dies");
+        this.addSubtitle("entity", "cherub.hurt", "Cherub hurts");
+        this.addSubtitle("entity", "cherub.fly", "Cherub flutters");
+
+
         this.addSubtitle("entity", "moa.ambient", "Moa calls");
         this.addSubtitle("entity", "moa.death", "Moa dies");
         this.addSubtitle("entity", "moa.hurt", "Moa hurts");
