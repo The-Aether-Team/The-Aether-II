@@ -1276,7 +1276,7 @@ public class HolyIslesConfiguredFeatures {
                                 .setValue(HugeMushroomBlock.DOWN, false)),
                         List.of(AetherIIBlocks.MAGNETIC_SHROOM_CAP.get().defaultBlockState()
                                 .setValue(HugeMushroomBlock.DOWN, false))),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 false
@@ -1298,7 +1298,7 @@ public class HolyIslesConfiguredFeatures {
                         .setValue(HugeMushroomBlock.WEST, false)
                         .setValue(HugeMushroomBlock.UP, false)
                         .setValue(HugeMushroomBlock.DOWN, false)),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 false
@@ -1320,7 +1320,7 @@ public class HolyIslesConfiguredFeatures {
                         .setValue(HugeMushroomBlock.WEST, false)
                         .setValue(HugeMushroomBlock.UP, false)
                         .setValue(HugeMushroomBlock.DOWN, false)),
-                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_MARGIN.get()),
+                BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM_STEM.get()),
                 Optional.empty(),
                 new TwoLayersFeatureSize(1, 0, 1),
                 true

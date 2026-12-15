@@ -111,11 +111,11 @@
     "stem_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "aether_ii:magnetic_shroom_margin",
+        "Name": "aether_ii:magnetic_shroom_stem",
         "Properties": {
+          "axis": "y",
           "down": "true",
           "east": "true",
-          "facing": "north",
           "north": "true",
           "south": "true",
           "up": "true",
