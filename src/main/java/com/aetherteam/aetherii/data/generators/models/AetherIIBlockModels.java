@@ -229,6 +229,7 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         this.createTintedTallGrass(AetherIIBlocks.SHORT_AETHER_GRASS.get());
         this.createTintedTallGrass(AetherIIBlocks.MEDIUM_AETHER_GRASS.get());
         this.createTintedTallGrass(AetherIIBlocks.TALL_AETHER_GRASS.get());
+        this.createCrossWithDefaultItem(AetherIIBlocks.MYCELIAL_SPROUTS.get(), PlantType.NOT_TINTED);
 
         // Flowers
         this.createAetherFern();

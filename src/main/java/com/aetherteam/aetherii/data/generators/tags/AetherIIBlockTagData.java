@@ -1429,6 +1429,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
@@ -1467,6 +1468,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
@@ -1546,6 +1548,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get()
         );

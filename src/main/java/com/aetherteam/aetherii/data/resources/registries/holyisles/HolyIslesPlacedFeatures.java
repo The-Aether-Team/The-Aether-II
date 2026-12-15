@@ -61,6 +61,7 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> UNDERGROUND_GRASS_PATCH = createKey("underground_grass_patch");
     public static final ResourceKey<PlacedFeature> UNDERGROUND_IRRADIATED_GRASS_PATCH = createKey("underground_irradiated_grass_patch");
     public static final ResourceKey<PlacedFeature> VEGETATION_GRASS_PATCH = createKey("vegetation_grass_patch");
+    public static final ResourceKey<PlacedFeature> MYCELIAL_SPROUTS_PATCH = createKey("mycelial_sprouts_patch");
     public static final ResourceKey<PlacedFeature> VALKYRIE_SPROUT_PATCH_DEFAULT = createKey("valkyrie_sprout_patch_default");
     public static final ResourceKey<PlacedFeature> VALKYRIE_SPROUT_PATCH_SPARSE = createKey("valkyrie_sprout_patch_sparse");
     public static final ResourceKey<PlacedFeature> BUSH_FERNS_PATCH = createKey("bush_ferns_patch");
@@ -511,6 +512,12 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(64),
                 RandomOffsetPlacement.ofTriangle(6, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.ONLY_IN_AIR_PREDICATE))
+        );
+        register(context, MYCELIAL_SPROUTS_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MYCELIAL_SPROUTS),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.ofTriangle(6, 2),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesBlocks(Vec3i.ZERO.below(), AetherIIBlocks.MYCELIAL_AETHER_DIRT.get()), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
         );
         register(context, VALKYRIE_SPROUT_PATCH_DEFAULT,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.VALKYRIE_SPROUT),

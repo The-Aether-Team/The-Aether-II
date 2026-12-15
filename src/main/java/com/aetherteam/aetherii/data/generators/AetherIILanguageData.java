@@ -310,6 +310,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.SHORT_AETHER_GRASS, "Short Aether Grass");
         this.addBlock(AetherIIBlocks.MEDIUM_AETHER_GRASS, "Medium Aether Grass");
         this.addBlock(AetherIIBlocks.TALL_AETHER_GRASS, "Tall Aether Grass");
+        this.addBlock(AetherIIBlocks.MYCELIAL_SPROUTS, "Mycelial Sprouts");
         this.addBlock(AetherIIBlocks.AETHER_FERN, "Aether Fern");
         this.addBlock(AetherIIBlocks.SHIELD_FERN, "Shield Fern");
 

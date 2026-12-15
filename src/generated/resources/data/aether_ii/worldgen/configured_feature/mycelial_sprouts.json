@@ -1,0 +1,15 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:mycelial_sprouts",
+        "Properties": {
+          "grass_type": "default",
+          "snow_layers": "0"
+        }
+      }
+    }
+  }
+}

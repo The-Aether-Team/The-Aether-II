@@ -108,6 +108,7 @@ public class AetherIIDataMapData extends DataMapProvider {
         this.addCompost(compostables, AetherIIBlocks.SHORT_AETHER_GRASS, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.MEDIUM_AETHER_GRASS, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.TALL_AETHER_GRASS, 0.3F);
+        this.addCompost(compostables, AetherIIBlocks.MYCELIAL_SPROUTS, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.AETHER_FERN, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.SHIELD_FERN, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.HESPEROSE, 0.65F);
