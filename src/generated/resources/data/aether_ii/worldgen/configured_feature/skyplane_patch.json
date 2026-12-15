@@ -230,26 +230,6 @@
             }
           }
         },
-        "moss_carpet_state": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "aether_ii:bryalinn_moss_carpet"
-          }
-        },
-        "moss_vine_state": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "aether_ii:bryalinn_moss_vines",
-            "Properties": {
-              "age": "0",
-              "east": "false",
-              "north": "false",
-              "south": "false",
-              "up": "false",
-              "west": "false"
-            }
-          }
-        },
         "nest_chance": 0.025
       }
     ],
