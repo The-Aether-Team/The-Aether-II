@@ -29,7 +29,7 @@ public class BoulderFeature extends Feature<BoulderConfiguration> {
         BlockPos pos = context.origin();
         RandomSource random = context.random();
         BoulderConfiguration config = context.config();
-        float radius = config.radius() + config.variation().sample(random);
+        float radius = config.radius().sample(random);
 
         return this.placeBoulder(level, generator, pos.relative(Direction.Plane.HORIZONTAL.getRandomDirection(random)), random, config, radius);
     }

@@ -24,8 +24,8 @@ public class ArcticSpikeFeature extends AbstractArcticSpikeFeature {
         RandomSource random = context.random();
         BlockPos pos = context.origin();
         ArcticIceSpikeConfiguration config = context.config();
-        float baseRadius = random.nextInt(config.additionalRadius()) + config.baseRadius();
-        float height = random.nextInt(config.additionalHeight()) + config.baseHeight();
+        float baseRadius = config.radius().sample(random);
+        float height = config.height().sample(random);
 
         ChunkPos originChunk = ChunkPos.containing(pos);
         pos = originChunk.getBlockAt(8, pos.getY(), 8);

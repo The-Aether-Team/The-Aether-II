@@ -35,6 +35,7 @@
     },
     "noise": "aether_ii:holy_isles/environmental/crater",
     "radius": {
+      "type": "minecraft:uniform",
       "max_inclusive": 5,
       "min_inclusive": 4
     }

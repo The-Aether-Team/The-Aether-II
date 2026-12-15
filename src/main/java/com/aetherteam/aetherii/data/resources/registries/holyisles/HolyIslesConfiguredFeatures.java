@@ -384,8 +384,7 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 4)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 1)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.0F),
+                UniformFloat.of(0.5F, 1.5F),
                 Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 6)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 0.5F));
         register(context, UNDERWATER_MOSSY_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
@@ -393,8 +392,7 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 2)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 1)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.25F),
+                UniformFloat.of(0.5F, 1.75F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                         List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_COVER), CountPlacement.of(ConstantInt.of(15)), RandomOffsetPlacement.ofTriangle(2, 1)), 0.35F)),
                         placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_FLOOR)
@@ -405,20 +403,18 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.ICESTONE.get().defaultBlockState(), 1)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 3)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.0F),
+                UniformFloat.of(0.5F, 1.5F),
                 Optional.empty(),
                 0.0F));
         register(context, UNDERWATER_ARCTIC_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.25F),
+                UniformFloat.of(0.5F, 1.75F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
                         List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHAYELINN_MOSS_COVER), CountPlacement.of(ConstantInt.of(15)), RandomOffsetPlacement.ofTriangle(2, 1)), 0.35F)),
                         PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 4)))
                 ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
-        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), 1.5F, 2, true));
+        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), UniformFloat.of(1.5F, 2.5F), true));
     }
 
     private static void bootstrapVegetation(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -2088,10 +2084,8 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.LARGE_ARCTIC_ICE_CRYSTAL.get().defaultBlockState().setValue(IceCrystalBlock.FACING, Direction.DOWN), 1)
                         .build()),
                 BlockStateProvider.simple(AetherIIBlocks.ICESTONE.get()),
-                3.25F,
-                1,
-                15,
-                5,
+                ConstantFloat.of(3.25F),
+                UniformInt.of(15, 20),
                 AetherIITags.Blocks.SHAPES_ARCTIC_COASTS,
                 BlockTags.ICE
         ));
@@ -2274,16 +2268,13 @@ public class HolyIslesConfiguredFeatures {
                         )
                 ),
                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE),
+                UniformFloat.of(4.5F, 9.5F),
+                UniformInt.of(64, 96),
+                AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON,
                 Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_VEGETATION_PATCH),
                         RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                         BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
-                0.5F,
-//                0.005F,
-                4.5F,
-                6,
-                64,
-                32,
-                AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON
+                0.5F
         ));
         register(context, FERROSITE_SPIKE, AetherIIFeatures.FERROSITE_SPIKE.get(), new FerrositeSpikeConfiguration(
                 new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
@@ -2313,10 +2304,8 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.LARGE_ARCTIC_ICE_CRYSTAL.get().defaultBlockState().setValue(IceCrystalBlock.FACING, Direction.DOWN), 1)
                         .build()),
                 BlockStateProvider.simple(AetherIIBlocks.ICESTONE.get()),
-                3.25F,
-                1,
-                13,
-                3,
+                ConstantFloat.of(3.25F),
+                UniformInt.of(13, 16),
                 AetherIITags.Blocks.ARCTIC_ICE_SPIKE_GENERATES_ON,
                 BlockTags.ICE
         ));
@@ -2338,15 +2327,15 @@ public class HolyIslesConfiguredFeatures {
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
                         Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
-                        0.7F,
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
+                        0.7F
                 )
         );
         register(context, MAGNETIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
@@ -2356,15 +2345,15 @@ public class HolyIslesConfiguredFeatures {
                         new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
                         Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
-                        0.7F,
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
+                        0.7F
                 )
         );
         register(context, ARCTIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
@@ -2374,15 +2363,15 @@ public class HolyIslesConfiguredFeatures {
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
                         Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
-                        0.7F,
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
+                        0.7F
                 )
         );
 

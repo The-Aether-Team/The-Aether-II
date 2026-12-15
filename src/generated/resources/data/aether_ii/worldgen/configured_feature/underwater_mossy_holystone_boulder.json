@@ -18,11 +18,10 @@
         }
       ]
     },
-    "radius": 0.5,
-    "variation": {
+    "radius": {
       "type": "minecraft:uniform",
-      "max_exclusive": 1.25,
-      "min_inclusive": 0.0
+      "max_exclusive": 1.75,
+      "min_inclusive": 0.5
     },
     "vegetation_chance": 1.0,
     "vegetation_feature": {
