@@ -971,7 +971,7 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.ofTriangle(6, 12),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, 0),
                 new CarverNoiseFilter(new CarverNoiseFilter.Entry(AetherIINoises.SURFACE_CEILING_DIRT, -2.0, -0.75), new CarverNoiseFilter.Entry(AetherIINoises.UNDERGROUND_CEILING_DIRT, -2.0, -0.5)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
@@ -984,7 +984,7 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.ofTriangle(6, 12),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, 0),
                 new CarverNoiseFilter(new CarverNoiseFilter.Entry(AetherIINoises.SURFACE_CEILING_DIRT, -2.0, -0.75), new CarverNoiseFilter.Entry(AetherIINoises.UNDERGROUND_CEILING_DIRT, -2.0, -0.5)),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
@@ -996,7 +996,7 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(UniformInt.of(4, 8)),
                 RandomOffsetPlacement.ofTriangle(6, 12),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, 0),
-                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_ICE_CRYSTAL), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 8),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.SUPPORTS_ICE_CRYSTAL), BlockPredicate.ONLY_IN_AIR_PREDICATE, 8),
                 RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
