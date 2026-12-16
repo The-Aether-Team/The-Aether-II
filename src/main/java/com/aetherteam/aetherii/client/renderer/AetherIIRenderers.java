@@ -441,7 +441,7 @@ public class AetherIIRenderers {
         LevelChunkSection section = chunk.getSection(chunk.getSectionIndex(origin.getY()));
 
         if (section.maybeHas(AetherGrassBlock::plantIsSnowed)) {
-            event.addRenderer(new SnowSectionRenderer(origin, chunk, section));
+            event.addRenderer(new SnowSectionRenderer(origin));
         }
     }
 
