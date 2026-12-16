@@ -50,7 +50,7 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
                             level.setBlock(belowPos, config.dirtState().getState(level, context.random(), belowPos), 2);
                         }
                     }
-                    vegetationPositions.add(topPosition);
+                    vegetationPositions.add(topPosition.above());
                 }
             }
 

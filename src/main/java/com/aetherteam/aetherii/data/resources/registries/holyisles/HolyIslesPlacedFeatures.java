@@ -36,7 +36,8 @@ public class HolyIslesPlacedFeatures {
     // Surface
     public static final ResourceKey<PlacedFeature> SKYROOT_TWIGS = createKey("skyroot_twigs");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS = createKey("holystone_rocks");
-    public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_FLOOR = createKey("holystone_rocks_floor");
+    public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_BOULDER = createKey("holystone_rocks_boulder");
+    public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_UNDERWATER = createKey("holystone_rocks_underwater");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_SHROUDED_FOREST = createKey("holystone_rocks_shrouded_forest");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_TUNDRA = createKey("holystone_rocks_tundra");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_ROCKS_UNDERGROUND = createKey("holystone_rocks_underground");
@@ -83,6 +84,7 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> BLUEBERRY_BUSH_PATCH_FLOURISHING_FIELD = createKey("blueberry_bush_patch_flourishing_field");
     public static final ResourceKey<PlacedFeature> BLUEBERRY_BUSH_PATCH_SHEER_TUNDRA = createKey("blueberry_bush_patch_sheer_tundra");
     public static final ResourceKey<PlacedFeature> ORANGE_TREE_PATCH = createKey("orange_tree_patch");
+    public static final ResourceKey<PlacedFeature> BRETTL_PATCH = createKey("brettl_patch");
     public static final ResourceKey<PlacedFeature> BRETTL_PATCH_LAKE = createKey("brettl_patch_lake");
     public static final ResourceKey<PlacedFeature> BRETTL_PATCH_IRRADIATED = createKey("brettl_patch_irradiated");
 
@@ -145,13 +147,22 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> POINTED_ICHORITE = createKey("pointed_ichorite");
     public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_CARPET_PATCH = createKey("bryalinn_moss_carpet_patch");
     public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_COVER_PATCH = createKey("bryalinn_moss_cover_patch");
+    public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_COVER_FLOOR_PATCH = createKey("bryalinn_moss_cover_floor_patch");
+    public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_COVER_UNDERWATER_PATCH = createKey("bryalinn_moss_cover_underwater_patch");
     public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_FLOWER_PATCH = createKey("bryalinn_moss_flower_patch");
+    public static final ResourceKey<PlacedFeature> BRYALINN_MOSS_VINES_PATCH = createKey("bryalinn_moss_vines_patch");
     public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_CARPET_PATCH = createKey("shayelinn_moss_carpet_patch");
     public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_COVER_PATCH = createKey("shayelinn_moss_cover_patch");
+    public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_COVER_FLOOR_PATCH = createKey("shayelinn_moss_cover_floor_patch");
+    public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_COVER_UNDERWATER_PATCH = createKey("shayelinn_moss_cover_underwater_patch");
     public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_FLOWER_PATCH = createKey("shayelinn_moss_flower_patch");
+    public static final ResourceKey<PlacedFeature> SHAYELINN_MOSS_VINES_PATCH = createKey("shayelinn_moss_vines_patch");
     public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_CARPET_PATCH = createKey("ambrelinn_moss_carpet_patch");
     public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_COVER_PATCH = createKey("ambrelinn_moss_cover_patch");
+    public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_COVER_FLOOR_PATCH = createKey("ambrelinn_moss_cover_floor_patch");
+    public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_COVER_UNDERWATER_PATCH = createKey("ambrelinn_moss_cover_underwater_patch");
     public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_FLOWER_PATCH = createKey("ambrelinn_moss_flower_patch");
+    public static final ResourceKey<PlacedFeature> AMBRELINN_MOSS_VINES_PATCH = createKey("ambrelinn_moss_vines_patch");
     public static final ResourceKey<PlacedFeature> SWAMP_BRYALINN_MOSS_GROWTH = createKey("swamp_bryalinn_moss_growth");
     public static final ResourceKey<PlacedFeature> EXPOSED_SHAYELINN_MOSS_GROWTH = createKey("exposed_shayelinn_moss_growth");
     public static final ResourceKey<PlacedFeature> UNDERCLOUD_BRYALINN_MOSS_GROWTH = createKey("undercloud_bryalinn_moss_growth");
@@ -283,7 +294,12 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.ofTriangle(2, 2),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_HOLYSTONE_ROCK), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE))
         );
-        register(context, HOLYSTONE_ROCKS_FLOOR,
+        register(context, HOLYSTONE_ROCKS_BOULDER,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS),
+                CountPlacement.of(UniformInt.of(1, 6)),
+                BlockPredicateFilter.forPredicate(BlockPredicate.replaceable())
+        );
+        register(context, HOLYSTONE_ROCKS_UNDERWATER,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS),
                 CountPlacement.of(4),
                 RandomOffsetPlacement.ofTriangle(2, 2),
@@ -702,6 +718,9 @@ public class HolyIslesPlacedFeatures {
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid())),
                 BiomeFilter.biome()
         );
+        register(context, BRETTL_PATCH, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRETTL_PLANT),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BRETTL_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE))
+        );
         register(context, BRETTL_PATCH_LAKE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRETTL_PLANT),
                 CountPlacement.of(5),
                 InSquarePlacement.spread(),
@@ -836,8 +855,8 @@ public class HolyIslesPlacedFeatures {
                 HeightRangePlacement.of(ConstantHeight.of(VerticalAnchor.top())),
                 BiomeFilter.biome());
 
-        register(context, AETHER_GRASS_BONEMEAL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AETHER_GRASS_BONEMEAL), PlacementUtils.isEmpty());
-        register(context, ARILUM_BONEMEAL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARILUM_BONEMEAL), BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.WATER)));
+        register(context, AETHER_GRASS_BONEMEAL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AETHER_GRASS_BONEMEAL));
+        register(context, ARILUM_BONEMEAL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARILUM_RANDOM_BONEMEAL), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))));
     }
 
     public static void bootstrapTrees(BootstrapContext<PlacedFeature> context) {
@@ -982,7 +1001,7 @@ public class HolyIslesPlacedFeatures {
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
-        register(context, POINTED_HOLYSTONE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POINTED_HOLYSTONE),
+        register(context, POINTED_HOLYSTONE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POINTED_HOLYSTONE_PATCH),
                 CountPlacement.of(UniformInt.of(64, 104)),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(96), VerticalAnchor.aboveBottom(176))),
@@ -992,7 +1011,7 @@ public class HolyIslesPlacedFeatures {
                 SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -4),
                 BiomeFilter.biome()
         );
-        register(context, POINTED_ICHORITE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POINTED_ICHORITE),
+        register(context, POINTED_ICHORITE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.POINTED_ICHORITE_PATCH),
                 CountPlacement.of(UniformInt.of(96, 128)),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.of(UniformHeight.of(VerticalAnchor.aboveBottom(0), VerticalAnchor.aboveBottom(64))),
@@ -1016,11 +1035,26 @@ public class HolyIslesPlacedFeatures {
                 BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 8)),
                 BiomeFilter.biome()
         );
+        register(context, BRYALINN_MOSS_COVER_FLOOR_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_COVER),
+                CountPlacement.of(4),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
+        );
+        register(context, BRYALINN_MOSS_COVER_UNDERWATER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_COVER),
+                CountPlacement.of(ConstantInt.of(15)),
+                RandomOffsetPlacement.ofTriangle(2, 1)
+        );
         register(context, BRYALINN_MOSS_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_FLOWERS),
                 CountPlacement.of(3),
                 RandomOffsetPlacement.ofTriangle(2, 2),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.AETHER_MOSS_BLOCKS), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, BRYALINN_MOSS_VINES_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_VINES),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
         );
         register(context, SHAYELINN_MOSS_CARPET_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_CARPET),
@@ -1038,11 +1072,26 @@ public class HolyIslesPlacedFeatures {
                 BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 8)),
                 BiomeFilter.biome()
         );
+        register(context, SHAYELINN_MOSS_COVER_FLOOR_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_COVER),
+                CountPlacement.of(4),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
+        );
+        register(context, SHAYELINN_MOSS_COVER_UNDERWATER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_COVER),
+                CountPlacement.of(ConstantInt.of(15)),
+                RandomOffsetPlacement.ofTriangle(2, 1)
+        );
         register(context, SHAYELINN_MOSS_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_FLOWERS),
                 CountPlacement.of(3),
                 RandomOffsetPlacement.ofTriangle(2, 2),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.AETHER_MOSS_BLOCKS), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, SHAYELINN_MOSS_VINES_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_VINES),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
         );
         register(context, AMBRELINN_MOSS_CARPET_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AMBRELINN_MOSS_CARPET),
@@ -1060,11 +1109,21 @@ public class HolyIslesPlacedFeatures {
                 BlockPredicateFilter.forPredicate(new SearchPredicate(Direction.UP, BlockPredicate.matchesTag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS), 8)),
                 BiomeFilter.biome()
         );
+        register(context, AMBRELINN_MOSS_COVER_FLOOR_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AMBRELINN_MOSS_COVER),
+                CountPlacement.of(4),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
+        );
         register(context, AMBRELINN_MOSS_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AMBRELINN_MOSS_FLOWERS),
                 CountPlacement.of(3),
                 RandomOffsetPlacement.ofTriangle(2, 2),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.AETHER_MOSS_BLOCKS), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, AMBRELINN_MOSS_VINES_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.AMBRELINN_MOSS_VINES),
+                CountPlacement.of(16),
+                RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))
         );
         register(context, SWAMP_BRYALINN_MOSS_GROWTH, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_FLOOR_SWAMP),
                 NoiseThresholdCountPlacement.of(0.5, 256, 16),

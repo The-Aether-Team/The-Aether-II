@@ -70,7 +70,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
                                     level.setBlock(belowPos, config.dirtState().getState(level, context.random(), belowPos), 2);
                                 }
                             }
-                            vegetationPositions.add(topPosition);
+                            vegetationPositions.add(topPosition.above());
                         }
                     }
 

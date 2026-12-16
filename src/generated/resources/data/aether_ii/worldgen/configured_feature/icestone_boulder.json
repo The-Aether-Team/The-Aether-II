@@ -23,6 +23,7 @@
       "max_exclusive": 1.5,
       "min_inclusive": 0.5
     },
-    "vegetation_chance": 0.0
+    "vegetation_chance": 0.0,
+    "vegetation_feature": "aether_ii:holystone_rocks_boulder"
   }
 }
