@@ -245,7 +245,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                 return false;
             } else {
                 if (state.getFluidState().isEmpty()) {
-                    if (blockPos.getY() <= chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, blockPos.getX(), blockPos.getZ() - 4)) {
+                    if (blockPos.getY() <= chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, blockPos.getX(), blockPos.getZ()) - 8) {
                         double yMultiplier = Math.max(0, (((double) (configuration.undercloudLimit + blockPos.getY()) / configuration.undercloudLimit) - 1) / 1.5);
                         double noiseValue = hestveilNoise.getValue(blockPos.getX(), blockPos.getY(), blockPos.getZ()) + yMultiplier;
                         if (noiseValue < 0.0) {
