@@ -29,7 +29,7 @@ public class MoaNestFeature extends Feature<MoaNestConfiguration> {
         BlockPos pos = context.origin();
         RandomSource random = context.random();
         MoaNestConfiguration config = context.config();
-        float radius = config.radius().sample(random);
+        float radius = config.radius().sample(random) + 0.5F;
 
         boolean success = placeNest(level, config.nestBlock(), pos.below(), radius, random);
         success = placeNest(level, config.nestBlock(), pos, radius + 1.0F, random) || success;

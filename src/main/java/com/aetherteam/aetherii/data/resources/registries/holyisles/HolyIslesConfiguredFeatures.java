@@ -419,7 +419,7 @@ public class HolyIslesConfiguredFeatures {
                         placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_UNDERWATER)
                 ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
-        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), UniformFloat.of(1.5F, 2.5F), true));
+        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), UniformInt.of(1, 2), true));
     }
 
     private static void bootstrapVegetation(BootstrapContext<ConfiguredFeature<?, ?>> context) {
