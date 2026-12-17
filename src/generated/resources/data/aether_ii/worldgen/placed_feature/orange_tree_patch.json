@@ -18,7 +18,7 @@
         "max_inclusive": 1,
         "min_inclusive": 0
       },
-      "heightmap": "OCEAN_FLOOR",
+      "heightmap": "OCEAN_FLOOR_WG",
       "verticalBounds": 4
     },
     {
@@ -37,14 +37,6 @@
                   0
                 ],
                 "tag": "aether_ii:supports_aether_plant"
-              },
-              {
-                "type": "aether_ii:mossy",
-                "offset": [
-                  0,
-                  -1,
-                  0
-                ]
               }
             ]
           },
