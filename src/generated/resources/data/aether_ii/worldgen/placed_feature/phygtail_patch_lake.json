@@ -16,7 +16,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 96
+      "count": 128
     },
     {
       "type": "minecraft:random_offset",
@@ -38,7 +38,7 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 176
+          "absolute": 158
         },
         "min_inclusive": {
           "absolute": 96

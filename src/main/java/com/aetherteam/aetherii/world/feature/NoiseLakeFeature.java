@@ -156,7 +156,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                         }
                         this.setBlock(level, pos.below(2), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
 
-                        for (int j = 1; j < 4; j++) {
+                        for (int j = 1; j < 5; j++) {
                             this.setBlock(level, pos.above(j), Blocks.AIR.defaultBlockState());
                         }
                     }
@@ -183,37 +183,12 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         WorldGenLevel level = context.level();
         if (density > config.shoreStartValue() + shore) {
             if (level.getBlockState(pos.below()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS) && level.getBlockState(pos.above()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS)) {
-                this.setBlock(level, pos.below(), config.shoreBlock().getState(level, context.random(), pos.below()));
                 for (int i = 0; i < 5; i++) {
                     this.setBlock(level, new BlockPos(pos.getX(), pos.getY() + i, pos.getZ()), Blocks.AIR.defaultBlockState());
                 }
+                this.setBlock(level, pos.below(), config.shoreBlock().getState(level, context.random(), pos.below()));
             }
         }
-
-        // Blends the shores with the surrounding terrain
-        /*
-        if (density > config.shoreStartValue() + shore - 0.005) {
-            if (level.getBlockState(pos.above()).is(AetherIIBlocks.AETHER_GRASS_BLOCK)) {
-                this.setBlock(level, pos.below(), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
-                this.setBlock(level, pos, AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
-                this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
-            }
-
-            if (level.getBlockState(pos.above(2)).is(AetherIIBlocks.AETHER_GRASS_BLOCK)) {
-                this.setBlock(level, pos.below(), AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
-                this.setBlock(level, pos, AetherIIBlocks.AETHER_DIRT.get().defaultBlockState());
-                this.setBlock(level, pos.above(), AetherIIBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState());
-                this.setBlock(level, pos.above(2), Blocks.AIR.defaultBlockState());
-            }
-
-            // Removes floating vegetation above shores
-            if (level.getBlockState(pos.above()).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES) || level.getBlockState(pos.above(2)).is(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES)) {
-                this.setBlock(level, pos.above(), Blocks.AIR.defaultBlockState());
-            }
-        }
-
-
-         */
     }
 
     public int calculateThickness(double barrier, int y, int height) {
