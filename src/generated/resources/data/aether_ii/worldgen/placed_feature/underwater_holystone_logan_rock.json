@@ -7,7 +7,10 @@
     },
     {
       "type": "minecraft:count",
-      "count": 64
+      "count": 8
+    },
+    {
+      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:block_predicate_filter",
