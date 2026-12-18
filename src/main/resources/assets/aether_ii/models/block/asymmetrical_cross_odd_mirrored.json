@@ -7,8 +7,8 @@
       "rotation": {"angle": -45, "axis": "y", "origin": [8, 0, 8], "rescale": true },
       "shade": false,
       "faces": {
-        "north": {"uv": [13, 0, 2, 16], "texture": "#cross"},
-        "south": {"uv": [2, 0, 13, 16], "texture": "#cross"}
+        "north": {"uv": [2, 0, 13, 16], "texture": "#cross"},
+        "south": {"uv": [13, 0, 2, 16], "texture": "#cross"}
       }
     },
     {
@@ -17,8 +17,8 @@
       "rotation": {"angle": -45, "axis": "y", "origin": [8, 0, 8], "rescale": true },
       "shade": false,
       "faces": {
-        "east": {"uv": [13, 0, 2, 16], "texture": "#cross_other"},
-        "west": {"uv": [2, 0, 13, 16], "texture": "#cross_other"}
+        "east": {"uv": [2, 0, 13, 16], "texture": "#cross_other"},
+        "west": {"uv": [13, 0, 2, 16], "texture": "#cross_other"}
       }
     }
   ]
