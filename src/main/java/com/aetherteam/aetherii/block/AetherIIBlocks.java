@@ -72,7 +72,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
         if (state.getBlock() instanceof YPixelOffset yPixelOffset) {
             long seed = Mth.getSeed(pos.getX(), 0, pos.getZ());
             double y = -(((seed >> 4 & 15L) * 0.0625) % (yPixelOffset.getMaxYPixelOffset(state) + 0.0625));
-            float maxHorizontalOffset = 0.25F;
+            float maxHorizontalOffset = yPixelOffset.getMaxXOffset();
             double x = Mth.clamp(((float) (seed & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
             double z = Mth.clamp(((float) (seed >> 8 & 15L) / 15.0F - 0.5) * 0.5, -maxHorizontalOffset, maxHorizontalOffset);
             return new Vec3(x, y, z);

@@ -67,6 +67,11 @@ public class MossFlowersBlock extends AetherBushBlock implements BonemealableBlo
     }
 
     @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        Snowable.super.spawnDestroyParticles(level, player, pos, state, () -> super.spawnDestroyParticles(level, player, pos, state));
+    }
+
+    @Override
     public boolean isPathfindable(BlockState state, PathComputationType type) {
         return Snowable.super.isPathfindable(state, type, super.isPathfindable(state, type));
     }

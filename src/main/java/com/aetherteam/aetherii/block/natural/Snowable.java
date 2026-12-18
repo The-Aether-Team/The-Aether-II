@@ -40,6 +40,7 @@ public interface Snowable {
                 BlockState blockItemState = blockItem.getBlock().getStateForPlacement(new BlockPlaceContext(level, player, hand, itemStack, hitResult));
                 if (blockItemState != null) {
                     level.setBlock(pos, snowable.setSnowy(blockItemState, state.getValue(Snowable.SNOW_LAYERS)), 1 | 2);
+                    blockItemState.getBlock().setPlacedBy(level, pos, state, player, itemStack);
                     level.playSound(null, pos, blockItem.getBlock().getSoundType(blockItemState, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
                     if (!player.getAbilities().instabuild) {
                         itemStack.shrink(1);
@@ -57,19 +58,27 @@ public interface Snowable {
 
     default void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBrightness(LightLayer.BLOCK, pos) > 11) {
-            level.setBlock(pos, state.setValue(SNOW_LAYERS, 0), 1 | 2);
+            level.setBlock(pos, this.setNotSnowy(level, pos, state), 1 | 2);
         }
     }
 
     default void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
         if (this.isSnowy(state)) {
-            level.setBlock(pos, AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState().setValue(ArcticSnowLayerBlock.LAYERS, state.getValue(SNOW_LAYERS)), 1 | 2);
+            level.setBlock(pos, this.setNotSnowy(level, pos, state), 1 | 2);
         }
     }
 
     default void onBlockExploded(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion) {
         if (this.isSnowy(state)) {
-            level.setBlock(pos, AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState().setValue(ArcticSnowLayerBlock.LAYERS, state.getValue(SNOW_LAYERS)), 1 | 2);
+            level.setBlock(pos, this.setNotSnowy(level, pos, state), 1 | 2);
+        }
+    }
+
+    default void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state, Runnable runnable) {
+        if (this.isSnowy(state)) {
+            level.levelEvent(player, 2001, pos, Block.getId(AetherIIBlocks.ARCTIC_SNOW_BLOCK.get().defaultBlockState()));
+        } else {
+            runnable.run();
         }
     }
 
@@ -98,10 +107,14 @@ public interface Snowable {
     }
 
     default boolean isSnowy(BlockState blockState) {
-        return blockState.getValue(SNOW_LAYERS) > 0;
+        return blockState.getValueOrElse(SNOW_LAYERS, 0) > 0;
     }
 
     default BlockState setSnowy(BlockState blockState, int layer) {
         return blockState.setValue(SNOW_LAYERS, layer);
+    }
+
+    default BlockState setNotSnowy(LevelAccessor level, BlockPos pos, BlockState blockState) {
+        return blockState.setValue(SNOW_LAYERS, 0);
     }
 }

@@ -58,6 +58,11 @@ public class AetherFlowerBlock extends FlowerBlock implements Snowable, YPixelOf
     }
 
     @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        Snowable.super.spawnDestroyParticles(level, player, pos, state, () -> super.spawnDestroyParticles(level, player, pos, state));
+    }
+
+    @Override
     public boolean isPathfindable(BlockState state, PathComputationType type) {
         return Snowable.super.isPathfindable(state, type, super.isPathfindable(state, type));
     }
@@ -85,6 +90,11 @@ public class AetherFlowerBlock extends FlowerBlock implements Snowable, YPixelOf
     @Override
     public float getMaxYPixelOffset(BlockState state) {
         return 0.0625F;
+    }
+
+    @Override
+    public float getMaxXOffset() {
+        return super.getMaxHorizontalOffset();
     }
 
     @Override

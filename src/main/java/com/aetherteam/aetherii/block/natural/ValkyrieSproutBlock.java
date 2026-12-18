@@ -65,6 +65,11 @@ public class ValkyrieSproutBlock extends AetherBushBlock implements Bonemealable
     }
 
     @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        Snowable.super.spawnDestroyParticles(level, player, pos, state, () -> super.spawnDestroyParticles(level, player, pos, state));
+    }
+
+    @Override
     public boolean isPathfindable(BlockState state, PathComputationType type) {
         return Snowable.super.isPathfindable(state, type, super.isPathfindable(state, type));
     }
@@ -127,6 +132,11 @@ public class ValkyrieSproutBlock extends AetherBushBlock implements Bonemealable
     @Override
     protected float getMaxHorizontalOffset() {
         return 0.175F;
+    }
+
+    @Override
+    public float getMaxXOffset() {
+        return super.getMaxHorizontalOffset();
     }
 
     @Override
