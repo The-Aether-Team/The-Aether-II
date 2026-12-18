@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.*;
@@ -49,7 +50,7 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
                             level.setBlock(belowPos, config.dirtState().getState(level, context.random(), belowPos), 2);
                         }
                     }
-                    vegetationPositions.add(topPosition);
+                    vegetationPositions.add(topPosition.above());
                 }
             }
 
@@ -70,16 +71,22 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
         Multimap<Vector2i, BlockPos> placePositions = Multimaps.newMultimap(new HashMap<>(), () -> new TreeSet<>(Comparator.comparingInt(Vec3i::getY).reversed()));
         Set<BlockPos> planPositions = new HashSet<>();
 
-        for (int i = config.height(); i > 0; --i) {
-            this.planDisk(level, new BlockPos(pos.getX(), pos.getY() - i, pos.getZ()), config.radius() - (float) (i / 2), planPositions);
+        RandomSource random = context.random();
+        float radius = config.radius().sample(random);
+        int height = config.height().sample(random);
+        float inclineFactor = config.inclineFactor().sample(random);
+        float scatterFactor = config.scatterFactor().sample(random);
+
+        for (int i = height; i > 0; --i) {
+            this.planDisk(level, new BlockPos(pos.getX(), pos.getY() - i, pos.getZ()), radius - (float) (i / 2), planPositions);
 
             for (BlockPos position : planPositions) {
                 double density = noise.compute(new DensityFunction.SinglePointContext(position.getX(), position.getY(), position.getZ()));
                 if (position.getY() == pos.getY() - i) {
-                    double densitySmoothed = density - Mth.clamp(position.distToCenterSqr(pos.getX(), pos.getY() - i, pos.getZ()) * config.inclineFactor() - config.radius() * config.scatterFactor(), 0, 10);
+                    double densitySmoothed = density - Mth.clamp(position.distToCenterSqr(pos.getX(), pos.getY() - i, pos.getZ()) * inclineFactor - radius * scatterFactor, 0, 10);
                     if (densitySmoothed > 0) {
-                        level.setBlock(position, config.stoneState().getState(level, context.random(), position), 2);
-                        BlockState oreState = config.oreState().getState(level, context.random(), pos);
+                        level.setBlock(position, config.stoneState().getState(level, random, position), 2);
+                        BlockState oreState = config.oreState().getState(level, random, pos);
                         if (!oreState.isAir()) {
                             level.setBlock(position, oreState, 2);
                         }

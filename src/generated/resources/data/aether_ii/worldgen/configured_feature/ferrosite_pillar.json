@@ -1,15 +1,21 @@
 {
   "type": "aether_ii:ferrosite_pillar",
   "config": {
-    "additional_height": 32,
-    "additional_radius": 6,
-    "base_height": 64,
-    "base_radius": 4.5,
     "dirt_state": {
       "type": "minecraft:simple_state_provider",
       "state": {
         "Name": "aether_ii:aether_dirt"
       }
+    },
+    "height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 96,
+      "min_inclusive": 64
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "max_exclusive": 9.5,
+      "min_inclusive": 4.5
     },
     "stone_block": {
       "type": "minecraft:noise_provider",
@@ -90,11 +96,6 @@
     "vegetation_feature": {
       "feature": "aether_ii:ferrosite_pillar_vegetation_patch",
       "placement": [
-        {
-          "type": "minecraft:random_offset",
-          "xz_spread": 0,
-          "y_spread": 1
-        },
         {
           "type": "minecraft:block_predicate_filter",
           "predicate": {

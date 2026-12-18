@@ -219,6 +219,9 @@
     "aether_ii:medium_aether_grass": {
       "chance": 0.3
     },
+    "aether_ii:mycelial_sprouts": {
+      "chance": 0.3
+    },
     "aether_ii:orange": {
       "chance": 0.3
     },

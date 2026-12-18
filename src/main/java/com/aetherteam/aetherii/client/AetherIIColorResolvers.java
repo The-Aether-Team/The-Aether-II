@@ -146,13 +146,14 @@ public class AetherIIColorResolvers {
             }
 
             public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-                if (level.getBlockState(pos.below()).is(AetherIIBlocks.BRYALINN_MOSS_BLOCK)) {
+                BlockState belowState = level.getBlockState(pos.below());
+                if (belowState.is(AetherIIBlocks.BRYALINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.BRYALINN) {
                     return createTriTintGrassColor(tintIndex, getAverageColor(level, pos, FOLIAGE_COLORS_BRYALINN, BRYALINN_COLOR), darkSaturationOffset, lightSaturationOffset);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.SHAYELINN) {
                     return createTriTintGrassColor(tintIndex, getAverageColor(level, pos, FOLIAGE_COLORS_SHAYELINN, SHAYELINN_COLOR), darkSaturationOffset, lightSaturationOffset);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.AMBRELINN) {
                     return createTriTintGrassColor(tintIndex, getAverageColor(level, pos, FOLIAGE_COLORS_AMBRELINN, AMBRELINN_COLOR), darkSaturationOffset, lightSaturationOffset);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
                     return createTriTintGrassColor(tintIndex, getAverageColor(level, pos, FOLIAGE_COLORS_ENCHANTED_GRASS, ENCHANTED_GRASS_COLOR), darkSaturationOffset, lightSaturationOffset);
                 }
                 return createTriTintGrassColor(tintIndex, getAverageColor(level, pos, GRASS_COLORS, defaultColor), darkSaturationOffset, lightSaturationOffset);
@@ -167,13 +168,14 @@ public class AetherIIColorResolvers {
             }
 
             public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-                if (level.getBlockState(pos.below()).is(AetherIIBlocks.BRYALINN_MOSS_BLOCK)) {
+                BlockState belowState = level.getBlockState(pos.below());
+                if (belowState.is(AetherIIBlocks.BRYALINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.BRYALINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_BRYALINN, BRYALINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.SHAYELINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_SHAYELINN, SHAYELINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.AMBRELINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_AMBRELINN, AMBRELINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_ENCHANTED_GRASS, ENCHANTED_GRASS_COLOR);
                 }
                 return getAverageColor(level, pos, resolver, defaultColor);
@@ -188,15 +190,16 @@ public class AetherIIColorResolvers {
             }
 
             public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+                BlockState belowState = level.getBlockState(pos.below());
                 if (AetherGrassBlock.plantIsSnowed(state)) {
                     return -1;
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.BRYALINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.BRYALINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.BRYALINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_BRYALINN, BRYALINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.SHAYELINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_SHAYELINN, SHAYELINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.AMBRELINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_AMBRELINN, AMBRELINN_COLOR);
-                } else if (level.getBlockState(pos.below()).is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
+                } else if (belowState.is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_ENCHANTED_GRASS, ENCHANTED_GRASS_COLOR);
                 }
                 return getAverageColor(level, pos, resolver, defaultColor);

@@ -8,12 +8,14 @@ import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunction
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.GrowingPlantBodyBlock;
 import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -62,6 +64,14 @@ public class ArcticSnowAndFreezeFeature extends Feature<NoneFeatureConfiguration
                             level.setBlock(posAbove, AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState(), 1 | 2);
                             if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
                                 level.setBlock(posAbove.above(), Blocks.AIR.defaultBlockState(), 1 | 2);
+                            } else if (state.getBlock() instanceof GrowingPlantBodyBlock growingPlantBodyBlock) {
+                                BlockPos.MutableBlockPos forwardPos = posAbove.mutable();
+                                BlockState forwardState;
+                                do {
+                                    forwardPos.move(Direction.UP);
+                                    forwardState = level.getBlockState(forwardPos);
+                                    level.setBlock(forwardPos, Blocks.AIR.defaultBlockState(), 1 | 2);
+                                } while (forwardState.is(growingPlantBodyBlock));
                             }
                             snowed = true;
                         }

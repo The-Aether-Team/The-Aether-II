@@ -1,0 +1,22 @@
+{
+  "feature": "aether_ii:shayelinn_moss_vines",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 16
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      },
+      "y_spread": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 1,
+        "min_inclusive": -1
+      }
+    }
+  ]
+}

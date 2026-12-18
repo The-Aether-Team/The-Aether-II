@@ -18,31 +18,12 @@
         }
       ]
     },
-    "radius": 0.5,
-    "variation": {
+    "radius": {
       "type": "minecraft:uniform",
-      "max_exclusive": 1.0,
-      "min_inclusive": 0.0
+      "max_exclusive": 1.5,
+      "min_inclusive": 0.5
     },
     "vegetation_chance": 0.5,
-    "vegetation_feature": {
-      "feature": "aether_ii:holystone_rocks",
-      "placement": [
-        {
-          "type": "minecraft:count",
-          "count": {
-            "type": "minecraft:uniform",
-            "max_inclusive": 6,
-            "min_inclusive": 1
-          }
-        },
-        {
-          "type": "minecraft:block_predicate_filter",
-          "predicate": {
-            "type": "minecraft:replaceable"
-          }
-        }
-      ]
-    }
+    "vegetation_feature": "aether_ii:holystone_rocks_boulder"
   }
 }

@@ -1,5 +1,7 @@
 package com.aetherteam.aetherii.world.feature;
 
+import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.FerrositeSpikeConfiguration;
 import com.mojang.serialization.Codec;
@@ -39,8 +41,8 @@ public class FerrositeSpikeFeature extends Feature<FerrositeSpikeConfiguration> 
             double slopedRadius = radius - i * 0.33;
             success = this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, false) || success;
         }
-        for (int i = (int) (radius * 0.5); i > 0; --i) {
-            double slopedRadius = radius - i * 2;
+        for (int i = (int) (radius * 0.5); i > -2; --i) {
+            double slopedRadius = radius - i * 0.5;
             success = this.placeSpike(i, (float) slopedRadius, level, pos, context, config, noise, positions, true) || success;
         }
 
@@ -86,7 +88,7 @@ public class FerrositeSpikeFeature extends Feature<FerrositeSpikeConfiguration> 
 
     public void planProvidedBlock(FerrositeSpikeConfiguration config, WorldGenLevel level, BlockPos pos, Set<BlockPos> positions) {
         BlockState state = level.getBlockState(pos);
-        if (!state.isSolid() || state.is(config.validBlocks())) {
+        if (!state.isSolid() || state.is(config.validBlocks()) || state.is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS)) {
             positions.add(pos);
         }
     }

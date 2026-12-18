@@ -4,6 +4,7 @@
     "incline_factor": 0.15,
     "noise": "aether_ii:holy_isles/environmental/magnetic_formation_crack",
     "radius": {
+      "type": "minecraft:uniform",
       "max_inclusive": 20,
       "min_inclusive": 4
     },

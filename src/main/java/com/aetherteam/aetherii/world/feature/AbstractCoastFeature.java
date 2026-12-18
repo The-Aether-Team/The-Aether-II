@@ -136,7 +136,7 @@ public abstract class AbstractCoastFeature extends Feature<CoastConfiguration> {
             BlockState state = config.block().getState(level, random, coastPos);
             if (!state.isAir() && level.setBlock(coastPos, state, 1 | 2)) {
                 if (config.vegetationChance() > 0.0F && random.nextFloat() < config.vegetationChance()) {
-                    config.vegetationFeature().ifPresent(placedFeatureHolder -> placedFeatureHolder.value().place(level, context.chunkGenerator(), random, coastPos));
+                    config.vegetationFeature().ifPresent(placedFeatureHolder -> placedFeatureHolder.value().place(level, context.chunkGenerator(), random, coastPos.above()));
                 }
             }
         }

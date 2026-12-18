@@ -4,7 +4,6 @@
   "plugin": "com.aetherteam.aetherii.mixin.AetherIIMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "client.FullFaceCalculatorMixin",
     "common.AdvancementMixin",
     "common.AttributeUtilMixin",
     "common.BlockBehaviourPropertiesMixin",
@@ -59,6 +58,7 @@
     "client.CuboidItemModelWrapperMixin",
     "client.EquipmentLayerRendererMixin",
     "client.FluidRendererMixin",
+    "client.FullFaceCalculatorMixin",
     "client.HumanoidMobRendererMixin",
     "client.HumanoidModelMixin",
     "client.ItemFeatureRendererMixin",

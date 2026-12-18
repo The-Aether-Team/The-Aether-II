@@ -18,45 +18,21 @@
         }
       ]
     },
-    "radius": 0.5,
-    "variation": {
+    "radius": {
       "type": "minecraft:uniform",
-      "max_exclusive": 1.25,
-      "min_inclusive": 0.0
+      "max_exclusive": 1.75,
+      "min_inclusive": 0.5
     },
     "vegetation_chance": 1.0,
     "vegetation_feature": {
       "feature": {
         "type": "minecraft:random_selector",
         "config": {
-          "default": "aether_ii:holystone_rocks_floor",
+          "default": "aether_ii:holystone_rocks_underwater",
           "features": [
             {
               "chance": 0.35,
-              "feature": {
-                "feature": "aether_ii:bryalinn_moss_cover",
-                "placement": [
-                  {
-                    "type": "minecraft:count",
-                    "count": 15
-                  },
-                  {
-                    "type": "minecraft:random_offset",
-                    "xz_spread": {
-                      "type": "minecraft:trapezoid",
-                      "max": 2,
-                      "min": -2,
-                      "plateau": 0
-                    },
-                    "y_spread": {
-                      "type": "minecraft:trapezoid",
-                      "max": 1,
-                      "min": -1,
-                      "plateau": 0
-                    }
-                  }
-                ]
-              }
+              "feature": "aether_ii:bryalinn_moss_cover_underwater_patch"
             }
           ]
         }

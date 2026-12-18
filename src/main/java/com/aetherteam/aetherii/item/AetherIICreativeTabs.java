@@ -605,6 +605,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIBlocks.SHORT_AETHER_GRASS.get());
                 output.accept(AetherIIBlocks.MEDIUM_AETHER_GRASS.get());
                 output.accept(AetherIIBlocks.TALL_AETHER_GRASS.get());
+                output.accept(AetherIIBlocks.MYCELIAL_SPROUTS.get());
                 output.accept(AetherIIBlocks.AETHER_FERN.get());
                 output.accept(AetherIIBlocks.SHIELD_FERN.get());
                 output.accept(AetherIIBlocks.BLADE_POA.get());

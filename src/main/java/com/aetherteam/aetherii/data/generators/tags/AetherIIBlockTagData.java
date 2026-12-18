@@ -515,11 +515,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 BlockTags.CANNOT_SUPPORT_SNOW_LAYER,
                 BlockTags.MOSS_BLOCKS
         );
-        this.tag(AetherIITags.Blocks.SNOWFALL_CANNOT_REPLACE).add(
-                AetherIIBlocks.BRETTL_PLANT.get(),
-                AetherIIBlocks.BRETTL_PLANT.get(),
-                AetherIIBlocks.BRETTL_FLOWER.get()
-        ).addTags(
+        this.tag(AetherIITags.Blocks.SNOWFALL_CANNOT_REPLACE).addTags(
                 AetherIITags.Blocks.AETHER_MOSS_CARPETS
         );
 
@@ -1419,6 +1415,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
@@ -1457,6 +1454,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
@@ -1536,6 +1534,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get()
         );
