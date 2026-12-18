@@ -36,8 +36,8 @@
       "type": "minecraft:random_offset",
       "xz_spread": {
         "type": "minecraft:trapezoid",
-        "max": 8,
-        "min": -8,
+        "max": 12,
+        "min": -12,
         "plateau": 0
       },
       "y_spread": {

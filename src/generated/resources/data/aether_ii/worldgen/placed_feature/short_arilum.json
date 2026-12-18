@@ -7,7 +7,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 180
+      "count": 512
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -34,14 +34,14 @@
       "type": "minecraft:random_offset",
       "xz_spread": {
         "type": "minecraft:trapezoid",
-        "max": 8,
-        "min": -8,
+        "max": 16,
+        "min": -16,
         "plateau": 0
       },
       "y_spread": {
         "type": "minecraft:trapezoid",
-        "max": 3,
-        "min": -3,
+        "max": 8,
+        "min": -8,
         "plateau": 0
       }
     },
