@@ -26,12 +26,6 @@
           }
         },
         {
-          "Name": "aether_ii:burstblossom",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
           "Name": "aether_ii:neverbloom",
           "Properties": {
             "snow_layers": "0"

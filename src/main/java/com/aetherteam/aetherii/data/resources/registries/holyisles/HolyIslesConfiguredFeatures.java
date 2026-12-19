@@ -111,6 +111,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHROUDED_FOREST_FLOWER_PATCH = createKey("shroudest_forest_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_BURSTBLOSSOM = createKey("highfields_burstblossom");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWERS = createKey("magnetic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
@@ -652,6 +653,7 @@ public class HolyIslesConfiguredFeatures {
                         )
                 )
         ));
+        register(context, HIGHFIELDS_BURSTBLOSSOM, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState())));
         register(context, MAGNETIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
                         new DualNoiseProvider(
@@ -693,7 +695,6 @@ public class HolyIslesConfiguredFeatures {
                                 1.0F,
                                 List.of(
                                         AetherIIBlocks.BLUE_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
                                         AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.SPIKESPRING.get().defaultBlockState(),
                                         AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),

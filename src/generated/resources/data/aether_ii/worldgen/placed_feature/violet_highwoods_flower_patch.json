@@ -3,9 +3,9 @@
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",
-      "above_noise": 6,
-      "below_noise": 3,
-      "noise_level": -0.35
+      "above_noise": 4,
+      "below_noise": 2,
+      "noise_level": 0.35
     },
     {
       "type": "minecraft:in_square"
