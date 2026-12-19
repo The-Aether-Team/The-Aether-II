@@ -15,7 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -271,7 +270,7 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropSelf(AetherIIBlocks.PINK_SWINGTIP.get());
         this.dropSelf(AetherIIBlocks.ROUGE_TULIPS.get());
         this.add(AetherIIBlocks.PHYGTAIL.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-        this.dropSelf(AetherIIBlocks.BLUE_SWINGTIP.get());
+        this.dropSelf(AetherIIBlocks.PURPLE_SWINGTIP.get());
         this.dropSelf(AetherIIBlocks.LILICHIME.get());
         this.dropSelf(AetherIIBlocks.PLURACIAN.get());
         this.dropSelf(AetherIIBlocks.QUICKSHOOT.get());
@@ -305,7 +304,7 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropPottedContents(AetherIIBlocks.POTTED_MINT_SWINGTIP.get());
         this.dropPottedContents(AetherIIBlocks.POTTED_GOLDSHOOT.get());
         this.dropPottedContents(AetherIIBlocks.POTTED_POASPROUT.get());
-        this.dropPottedContents(AetherIIBlocks.POTTED_BLUE_SWINGTIP.get());
+        this.dropPottedContents(AetherIIBlocks.POTTED_PURPLE_SWINGTIP.get());
         this.dropPottedContents(AetherIIBlocks.POTTED_SATIVAL_SHOOT.get());
         this.dropPottedContents(AetherIIBlocks.POTTED_SPIKESPRING.get());
         this.dropPottedContents(AetherIIBlocks.POTTED_BURSTBLOSSOM.get());

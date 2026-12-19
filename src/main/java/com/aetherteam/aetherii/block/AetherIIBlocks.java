@@ -315,7 +315,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     public static final DeferredBlock<Block> PINK_SWINGTIP = register("pink_swingtip", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> ROUGE_TULIPS = register("rouge_tulips", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PHYGTAIL = register("phygtail", AetherTallFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.ROSE_BUSH).randomTicks().dynamicShape());
-    public static final DeferredBlock<Block> BLUE_SWINGTIP = register("blue_swingtip", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
+    public static final DeferredBlock<Block> PURPLE_SWINGTIP = register("purple_swingtip", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> LILICHIME = register("lilichime", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PLURACIAN = register("pluracian", FacingFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> QUICKSHOOT = register("quickshoot", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
@@ -344,7 +344,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     public static final DeferredBlock<FlowerPotBlock> POTTED_TARABLOOM = registerWithoutItem("potted_tarabloom", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, TARABLOOM, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
     public static final DeferredBlock<FlowerPotBlock> POTTED_PINK_SWINGTIP = registerWithoutItem("potted_pink_swingtip", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, PINK_SWINGTIP, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
     public static final DeferredBlock<FlowerPotBlock> POTTED_ROUGE_TULIPS = registerWithoutItem("potted_rouge_tulips", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, ROUGE_TULIPS, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
-    public static final DeferredBlock<FlowerPotBlock> POTTED_BLUE_SWINGTIP = registerWithoutItem("potted_blue_swingtip", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, BLUE_SWINGTIP, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
+    public static final DeferredBlock<FlowerPotBlock> POTTED_PURPLE_SWINGTIP = registerWithoutItem("potted_purple_swingtip", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, PURPLE_SWINGTIP, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
     public static final DeferredBlock<FlowerPotBlock> POTTED_LILICHIME = registerWithoutItem("potted_lilichime", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, LILICHIME, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
     public static final DeferredBlock<FlowerPotBlock> POTTED_PLURACIAN = registerWithoutItem("potted_pluracian", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, PLURACIAN, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
     public static final DeferredBlock<FlowerPotBlock> POTTED_QUICKSHOOT = registerWithoutItem("potted_quickshoot", (properties) -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, QUICKSHOOT, properties), () -> Block.Properties.ofFullCopy(Blocks.FLOWER_POT));
@@ -1127,7 +1127,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.TARABLOOM.get()), AetherIIBlocks.POTTED_TARABLOOM);
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.PINK_SWINGTIP.get()), AetherIIBlocks.POTTED_PINK_SWINGTIP);
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.ROUGE_TULIPS.get()), AetherIIBlocks.POTTED_ROUGE_TULIPS);
-        pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.BLUE_SWINGTIP.get()), AetherIIBlocks.POTTED_BLUE_SWINGTIP);
+        pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.PURPLE_SWINGTIP.get()), AetherIIBlocks.POTTED_PURPLE_SWINGTIP);
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.LILICHIME.get()), AetherIIBlocks.POTTED_LILICHIME);
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.PLURACIAN.get()), AetherIIBlocks.POTTED_PLURACIAN);
         pot.addPlant(BuiltInRegistries.BLOCK.getKey(AetherIIBlocks.QUICKSHOOT.get()), AetherIIBlocks.POTTED_QUICKSHOOT);
@@ -1261,7 +1261,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.PINK_SWINGTIP.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.ROUGE_TULIPS.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.PHYGTAIL.get(), 60, 100);
-        fireBlockAccessor.callSetFlammable(AetherIIBlocks.BLUE_SWINGTIP.get(), 60, 100);
+        fireBlockAccessor.callSetFlammable(AetherIIBlocks.PURPLE_SWINGTIP.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.LILICHIME.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.PLURACIAN.get(), 60, 100);
         fireBlockAccessor.callSetFlammable(AetherIIBlocks.QUICKSHOOT.get(), 60, 100);

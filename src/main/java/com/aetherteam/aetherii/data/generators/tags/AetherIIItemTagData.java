@@ -627,7 +627,7 @@ public class AetherIIItemTagData extends ItemTagsProvider {
                 AetherIIBlocks.PINK_SWINGTIP.asItem(),
                 AetherIIBlocks.ROUGE_TULIPS.asItem(),
                 AetherIIBlocks.PHYGTAIL.asItem(),
-                AetherIIBlocks.BLUE_SWINGTIP.asItem(),
+                AetherIIBlocks.PURPLE_SWINGTIP.asItem(),
                 AetherIIBlocks.LILICHIME.asItem(),
                 AetherIIBlocks.PLURACIAN.asItem(),
                 AetherIIBlocks.QUICKSHOOT.asItem(),

@@ -614,7 +614,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIBlocks.PINK_SWINGTIP.get());
                 output.accept(AetherIIBlocks.ROUGE_TULIPS.get());
                 output.accept(AetherIIBlocks.PHYGTAIL.get());
-                output.accept(AetherIIBlocks.BLUE_SWINGTIP.get());
+                output.accept(AetherIIBlocks.PURPLE_SWINGTIP.get());
                 output.accept(AetherIIBlocks.LILICHIME.get());
                 output.accept(AetherIIBlocks.PLURACIAN.get());
                 output.accept(AetherIIBlocks.QUICKSHOOT.get());

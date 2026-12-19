@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "aether_ii:item/blue_swingtip",
+    "model": "aether_ii:item/purple_swingtip",
     "tints": [
       {
         "type": "minecraft:constant",

@@ -718,7 +718,7 @@ public abstract class AetherIIBlockItemTagProvider {
                 AetherIIBlocks.TARABLOOM.get(),
                 AetherIIBlocks.PINK_SWINGTIP.get(),
                 AetherIIBlocks.ROUGE_TULIPS.get(),
-                AetherIIBlocks.BLUE_SWINGTIP.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(),
                 AetherIIBlocks.LILICHIME.get(),
                 AetherIIBlocks.PLURACIAN.get(),
                 AetherIIBlocks.QUICKSHOOT.get(),

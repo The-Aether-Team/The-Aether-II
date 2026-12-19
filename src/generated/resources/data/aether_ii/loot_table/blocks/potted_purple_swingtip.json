@@ -26,11 +26,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "aether_ii:blue_swingtip"
+          "name": "aether_ii:purple_swingtip"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "aether_ii:blocks/potted_blue_swingtip"
+  "random_sequence": "aether_ii:blocks/potted_purple_swingtip"
 }

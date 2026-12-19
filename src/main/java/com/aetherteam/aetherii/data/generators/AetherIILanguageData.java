@@ -321,7 +321,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.PINK_SWINGTIP, "Pink Swingtip");
         this.addBlock(AetherIIBlocks.ROUGE_TULIPS, "Rouge Tulips");
         this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
-        this.addBlock(AetherIIBlocks.BLUE_SWINGTIP, "Blue Swingtip");
+        this.addBlock(AetherIIBlocks.PURPLE_SWINGTIP, "Purple Swingtip");
         this.addBlock(AetherIIBlocks.LILICHIME, "Lilichime");
         this.addBlock(AetherIIBlocks.PLURACIAN, "Pluracian");
         this.addBlock(AetherIIBlocks.QUICKSHOOT, "Quickshoot");
@@ -355,7 +355,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.POTTED_MINT_SWINGTIP, "Potted Mint Swingtip");
         this.addBlock(AetherIIBlocks.POTTED_GOLDSHOOT, "Potted Goldshoot");
         this.addBlock(AetherIIBlocks.POTTED_POASPROUT, "Potted Poasprout");
-        this.addBlock(AetherIIBlocks.POTTED_BLUE_SWINGTIP, "Potted Blue Swingtip");
+        this.addBlock(AetherIIBlocks.POTTED_PURPLE_SWINGTIP, "Potted Blue Swingtip");
         this.addBlock(AetherIIBlocks.POTTED_SATIVAL_SHOOT, "Potted Satival Shoot");
         this.addBlock(AetherIIBlocks.POTTED_SPIKESPRING, "Potted Spikespring");
         this.addBlock(AetherIIBlocks.POTTED_BURSTBLOSSOM, "Potted Burstblossom");

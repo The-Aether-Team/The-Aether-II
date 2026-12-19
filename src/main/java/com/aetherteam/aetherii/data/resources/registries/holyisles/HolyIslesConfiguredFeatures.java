@@ -666,7 +666,7 @@ public class HolyIslesConfiguredFeatures {
                                 1.0F,
                                 List.of(
                                         AetherIIBlocks.POASPROUT.get().defaultBlockState(),
-                                        AetherIIBlocks.BLUE_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.LILICHIME.get().defaultBlockState(),
                                         AetherIIBlocks.PLURACIAN.get().defaultBlockState(),
                                         AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),

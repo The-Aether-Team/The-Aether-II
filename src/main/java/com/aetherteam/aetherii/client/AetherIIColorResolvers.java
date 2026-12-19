@@ -88,7 +88,7 @@ public class AetherIIColorResolvers {
                 AetherIIBlocks.TARABLOOM.get(), AetherIIBlocks.POTTED_TARABLOOM.get(),
                 AetherIIBlocks.PINK_SWINGTIP.get(), AetherIIBlocks.POTTED_PINK_SWINGTIP.get(),
                 AetherIIBlocks.ROUGE_TULIPS.get(), AetherIIBlocks.POTTED_ROUGE_TULIPS.get(),
-                AetherIIBlocks.BLUE_SWINGTIP.get(), AetherIIBlocks.POTTED_BLUE_SWINGTIP.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(), AetherIIBlocks.POTTED_PURPLE_SWINGTIP.get(),
                 AetherIIBlocks.LILICHIME.get(), AetherIIBlocks.POTTED_LILICHIME.get(),
                 AetherIIBlocks.PLURACIAN.get(), AetherIIBlocks.POTTED_PLURACIAN.get(),
                 AetherIIBlocks.QUICKSHOOT.get(), AetherIIBlocks.POTTED_QUICKSHOOT.get(),

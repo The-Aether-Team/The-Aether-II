@@ -1,11 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "blue_dye",
+  "group": "purple_dye",
   "ingredients": [
-    "aether_ii:blue_swingtip"
+    "aether_ii:purple_swingtip"
   ],
   "result": {
-    "id": "minecraft:blue_dye"
+    "id": "minecraft:purple_dye"
   }
 }
