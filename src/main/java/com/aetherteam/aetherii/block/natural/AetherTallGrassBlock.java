@@ -19,11 +19,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
 
 public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YPixelOffset {
@@ -104,6 +106,21 @@ public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YP
     }
 
     @Override
+    public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        return Snowable.super.canHarvestBlock(state, level, pos, player, super.canHarvestBlock(state, level, pos, player));
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return Snowable.super.getDrops(state, params, super.getDrops(state, params));
+    }
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Snowable.super.getDestroyProgress(state, player, level, pos, super.getDestroyProgress(state, player, level, pos));
+    }
+
+    @Override
     protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
         Snowable.super.spawnDestroyParticles(level, player, pos, state, () -> super.spawnDestroyParticles(level, player, pos, state));
     }
@@ -171,7 +188,7 @@ public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YP
     }
 
     @Override
-    public BlockState setNotSnowy(LevelAccessor level, BlockPos pos, BlockState blockState) {
+    public BlockState setNotSnowy(LevelReader level, BlockPos pos, BlockState blockState) {
         if (level.getBlockState(pos.below()).is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
             blockState = blockState.setValue(TYPE, GrassType.ENCHANTED);
         } else {

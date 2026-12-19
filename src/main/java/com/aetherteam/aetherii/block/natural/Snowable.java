@@ -18,10 +18,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.List;
 
 public interface Snowable {
     IntegerProperty SNOW_LAYERS = AetherIIBlockStateProperties.SNOW_LAYERS;
@@ -30,7 +33,7 @@ public interface Snowable {
     default InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult, InteractionResult interactionResult) {
         if (itemStack.getItem() instanceof BlockItem blockItem && level.isUnobstructed(state, pos, CollisionContext.placementContext(player))) {
             if (blockItem.getBlock() == AetherIIBlocks.ARCTIC_SNOW.get() && state.getBlock() instanceof Snowable snowable && state.getValue(Snowable.SNOW_LAYERS) < 8 && (state.getValue(Snowable.SNOW_LAYERS) == 0 || hitResult.getDirection() == Direction.UP)) {
-                level.setBlock(pos, snowable.setSnowy(state, Math.min(state.getValue(Snowable.SNOW_LAYERS) + 1, 8)), 1 | 2);
+                level.setBlock(pos, snowable.setSnowy(level.getBlockState(pos), Math.min(level.getBlockState(pos).getValue(Snowable.SNOW_LAYERS) + 1, 8)), 1 | 2);
                 level.playSound(null, pos, blockItem.getBlock().getSoundType(blockItem.getBlock().defaultBlockState(), level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
@@ -74,9 +77,30 @@ public interface Snowable {
         }
     }
 
+    default boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player, boolean canHarvest) {
+        if (this.isSnowy(state)) {
+            return this.getSnowLayers(state).canHarvestBlock(level, pos, player);
+        }
+        return canHarvest;
+    }
+
+    default List<ItemStack> getDrops(BlockState state, LootParams.Builder params, List<ItemStack> drops) {
+        if (this.isSnowy(state)) {
+            return this.getSnowLayers(state).getDrops(params);
+        }
+        return drops;
+    }
+
+    default float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos, float destroyProgress) {
+        if (this.isSnowy(state)) {
+            return this.getSnowLayers(state).getDestroyProgress(player, level, pos);
+        }
+        return destroyProgress;
+    }
+
     default void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state, Runnable runnable) {
         if (this.isSnowy(state)) {
-            level.levelEvent(player, 2001, pos, Block.getId(AetherIIBlocks.ARCTIC_SNOW_BLOCK.get().defaultBlockState()));
+            level.levelEvent(player, 2001, pos, Block.getId(this.getSnowLayers(state)));
         } else {
             runnable.run();
         }
@@ -114,7 +138,11 @@ public interface Snowable {
         return blockState.setValue(SNOW_LAYERS, layer);
     }
 
-    default BlockState setNotSnowy(LevelAccessor level, BlockPos pos, BlockState blockState) {
+    default BlockState setNotSnowy(LevelReader level, BlockPos pos, BlockState blockState) {
         return blockState.setValue(SNOW_LAYERS, 0);
+    }
+
+    default BlockState getSnowLayers(BlockState state) {
+        return AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState().setValue(ArcticSnowLayerBlock.LAYERS, state.getValue(SNOW_LAYERS));
     }
 }

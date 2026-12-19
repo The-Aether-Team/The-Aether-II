@@ -50,6 +50,7 @@ public class AetherIIClient {
 
         bus.addListener(AetherIIRenderers::submitCustomGeometryRendering);
         bus.addListener(AetherIIRenderers::addSectionGeometryRendering);
+        bus.addListener(AetherIIRenderers::extractLevelRenderState);
         //bus.addListener(LevelClientListener::onKeyPress);
         bus.addListener(AetherIIDimensionRenderers::extractDimensionEffect);
 

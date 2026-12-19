@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -55,6 +56,21 @@ public class AetherFlowerBlock extends FlowerBlock implements Snowable, YPixelOf
     public void onBlockExploded(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion) {
         super.onBlockExploded(state, level, pos, explosion);
         Snowable.super.onBlockExploded(state, level, pos, explosion);
+    }
+
+    @Override
+    public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        return Snowable.super.canHarvestBlock(state, level, pos, player, super.canHarvestBlock(state, level, pos, player));
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return Snowable.super.getDrops(state, params, super.getDrops(state, params));
+    }
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Snowable.super.getDestroyProgress(state, player, level, pos, super.getDestroyProgress(state, player, level, pos));
     }
 
     @Override
