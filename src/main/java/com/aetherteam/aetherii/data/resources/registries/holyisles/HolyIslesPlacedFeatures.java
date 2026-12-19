@@ -456,7 +456,7 @@ public class HolyIslesPlacedFeatures {
 
         register(context, GRASS_FIELD,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.GRASS_FIELD),
-                CountPlacement.of(24),
+                CountPlacement.of(36),
                 ImprovedLayerPlacementModifier.of(Heightmap.Types.WORLD_SURFACE_WG, UniformInt.of(0, 1), 4),
                 BiomeFilter.biome(),
                 CountPlacement.of(256),
@@ -750,11 +750,11 @@ public class HolyIslesPlacedFeatures {
         );
         register(context, FLOURISHING_FIELD_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FLOURISHING_FIELD_FLOWER_PATCH),
-                NoiseThresholdCountPlacement.of(-0.5, 2, 8),
+                NoiseThresholdCountPlacement.of(-0.5, 3, 9),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
                 BiomeFilter.biome(),
-                CountPlacement.of(28),
+                CountPlacement.of(36),
                 RandomOffsetPlacement.ofTriangle(8, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
         );

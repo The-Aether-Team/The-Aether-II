@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 24
+      "count": 36
     },
     {
       "type": "aether_ii:improved_layer_placement",
