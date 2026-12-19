@@ -1,8 +1,10 @@
 package com.aetherteam.aetherii.client;
 
 import com.aetherteam.aetherii.AetherII;
+import com.aetherteam.aetherii.block.AetherIIBlockStateProperties;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.natural.AetherGrassBlock;
+import com.aetherteam.aetherii.block.natural.AetherLeavesBlock;
 import com.aetherteam.aetherii.block.natural.IrradiatedLeavesBlock;
 import com.aetherteam.aetherii.world.AetherIIEnvironmentAttributes;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -83,10 +85,21 @@ public class AetherIIColorResolvers {
                         snowyFoliageColor(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue(), GRASS_COLORS)
                 ), AetherIIBlocks.HESPEROSE.get(), AetherIIBlocks.POTTED_HESPEROSE.get(),
                 AetherIIBlocks.TARABLOOM.get(), AetherIIBlocks.POTTED_TARABLOOM.get(),
-                AetherIIBlocks.POASPROUT.get(), AetherIIBlocks.POTTED_POASPROUT.get(),
-                AetherIIBlocks.SATIVAL_SHOOT.get(), AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(),
+                AetherIIBlocks.PINK_SWINGTIP.get(), AetherIIBlocks.POTTED_PINK_SWINGTIP.get(),
+                AetherIIBlocks.ROUGE_TULIPS.get(), AetherIIBlocks.POTTED_ROUGE_TULIPS.get(),
                 AetherIIBlocks.LILICHIME.get(), AetherIIBlocks.POTTED_LILICHIME.get(),
                 AetherIIBlocks.PLURACIAN.get(), AetherIIBlocks.POTTED_PLURACIAN.get(),
+                AetherIIBlocks.QUICKSHOOT.get(), AetherIIBlocks.POTTED_QUICKSHOOT.get(),
+                AetherIIBlocks.MINT_SWINGTIP.get(), AetherIIBlocks.POTTED_MINT_SWINGTIP.get(),
+                AetherIIBlocks.GOLDSHOOT.get(), AetherIIBlocks.POTTED_GOLDSHOOT.get(),
+                AetherIIBlocks.POASPROUT.get(), AetherIIBlocks.POTTED_POASPROUT.get(),
+                AetherIIBlocks.BLUE_SWINGTIP.get(), AetherIIBlocks.POTTED_BLUE_SWINGTIP.get(),
+                AetherIIBlocks.SATIVAL_SHOOT.get(), AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(),
+                AetherIIBlocks.SPIKESPRING.get(), AetherIIBlocks.POTTED_SPIKESPRING.get(),
+                AetherIIBlocks.BURSTBLOSSOM.get(), AetherIIBlocks.POTTED_BURSTBLOSSOM.get(),
+                AetherIIBlocks.PIROUETTE.get(), AetherIIBlocks.POTTED_PIROUETTE.get(),
+                AetherIIBlocks.NEVERBLOOM.get(), AetherIIBlocks.POTTED_NEVERBLOOM.get(),
+                AetherIIBlocks.PINK_BELLS.get(),
                 AetherIIBlocks.VALKYRIE_SPROUT.get());
 
         event.register(List.of(

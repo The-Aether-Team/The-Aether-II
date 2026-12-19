@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "blue_dye",
+  "ingredients": [
+    "aether_ii:blue_swingtip"
+  ],
+  "result": {
+    "id": "minecraft:blue_dye"
+  }
+}

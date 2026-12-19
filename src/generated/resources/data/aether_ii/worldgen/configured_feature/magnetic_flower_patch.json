@@ -1,48 +1,18 @@
 {
-  "type": "aether_ii:aether_block",
+  "type": "minecraft:random_selector",
   "config": {
-    "to_place": {
-      "type": "minecraft:dual_noise_provider",
-      "noise": {
-        "amplitudes": [
-          1.0
-        ],
-        "firstOctave": -1
-      },
-      "scale": 1.0,
-      "seed": 2345,
-      "slow_noise": {
-        "amplitudes": [
-          1.0
-        ],
-        "firstOctave": -5
-      },
-      "slow_scale": 1.0,
-      "states": [
-        {
-          "Name": "aether_ii:poasprout",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:lilichime",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:pluracian",
-          "Properties": {
-            "facing": "north",
-            "snow_layers": "0"
-          }
+    "default": {
+      "feature": "aether_ii:magnetic_flowers",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": "aether_ii:magnetic_goldshoot",
+          "placement": []
         }
-      ],
-      "variety": [
-        1,
-        3
-      ]
-    }
+      }
+    ]
   }
 }

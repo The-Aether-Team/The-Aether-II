@@ -75,8 +75,14 @@ public class AetherIIModelTemplates {
     public static final ModelTemplate POTTED_ASYMMETRICAL_CROSS_ODD = create("flower_pot_asymmetrical_cross_odd", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OTHER);
     public static final ModelTemplate LILICHIME = create("template_lilichime", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY, AetherIITextureSlots.MIDDLE, AetherIITextureSlots.PETALS, TextureSlot.PARTICLE);
     public static final ModelTemplate PLURACIAN = create("template_pluracian", TextureSlot.STEM, AetherIITextureSlots.STEM_OVERLAY, AetherIITextureSlots.LEAVES_1, AetherIITextureSlots.LEAVES_1_OVERLAY, AetherIITextureSlots.LEAVES_2, AetherIITextureSlots.LEAVES_2_OVERLAY, AetherIITextureSlots.PETAL_TOP, AetherIITextureSlots.PETAL_BOTTOM, TextureSlot.PARTICLE);
+    public static final ModelTemplate GOLDSHOOT_1 = create("template_goldshoot_1", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
+    public static final ModelTemplate GOLDSHOOT_2 = create("template_goldshoot_2", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
+    public static final ModelTemplate GOLDSHOOT_3 = create("template_goldshoot_3", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY);
+    public static final ModelTemplate NEST_EGG = create("template_nest_egg", TextureSlot.CROSS, AetherIITextureSlots.PETALS);
     public static final ModelTemplate POTTED_LILICHIME = create("flower_pot_lilichime", TextureSlot.CROSS, AetherIITextureSlots.CROSS_OVERLAY, AetherIITextureSlots.MIDDLE, AetherIITextureSlots.PETALS);
     public static final ModelTemplate POTTED_PLURACIAN = create("flower_pot_pluracian", TextureSlot.STEM, AetherIITextureSlots.STEM_OVERLAY, AetherIITextureSlots.LEAVES_1, AetherIITextureSlots.LEAVES_1_OVERLAY, AetherIITextureSlots.LEAVES_2, AetherIITextureSlots.LEAVES_2_OVERLAY, AetherIITextureSlots.PETAL_TOP, AetherIITextureSlots.PETAL_BOTTOM);
+    public static final ModelTemplate POTTED_GOLDSHOOT = create("flower_pot_goldshoot", TextureSlot.PLANT, AetherIITextureSlots.CROSS_OVERLAY);
+    public static final ModelTemplate POTTED_NEST_EGG = create("flower_pot_nest_egg", TextureSlot.PLANT, AetherIITextureSlots.PETALS);
     public static final ModelTemplate BRYALINN_MOSS_FLOWERS_1 = create("template_bryalinn_moss_flowers_1", "_1", TextureSlot.FLOWERBED, TextureSlot.PARTICLE);
     public static final ModelTemplate BRYALINN_MOSS_FLOWERS_2 = create("template_bryalinn_moss_flowers_2", "_2", TextureSlot.FLOWERBED, TextureSlot.PARTICLE);
     public static final ModelTemplate BRYALINN_MOSS_FLOWERS_3 = create("template_bryalinn_moss_flowers_3", "_3", TextureSlot.FLOWERBED, TextureSlot.PARTICLE);

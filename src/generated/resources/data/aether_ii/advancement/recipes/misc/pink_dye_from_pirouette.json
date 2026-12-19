@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pirouette": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aether_ii:pirouette"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aether_ii:pink_dye_from_pirouette"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pirouette"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aether_ii:pink_dye_from_pirouette"
+    ]
+  }
+}

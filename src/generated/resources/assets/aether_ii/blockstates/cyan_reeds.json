@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom"
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom_mirrored"
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_bottom_mirrored",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "aether_ii:block/cyan_reeds_top"
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top_mirrored"
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/cyan_reeds_top_mirrored",
+        "y": 270
+      }
+    ]
+  }
+}

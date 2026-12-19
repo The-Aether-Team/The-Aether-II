@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_burstblossom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "aether_ii:burstblossom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "aether_ii:light_gray_dye_from_burstblossom"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_burstblossom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aether_ii:light_gray_dye_from_burstblossom"
+    ]
+  }
+}

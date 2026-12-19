@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aether_ii:block/pink_blossom"
+      },
+      {
+        "model": "aether_ii:block/pink_blossom_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pink_blossom",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pink_blossom_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pink_blossom",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pink_blossom_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pink_blossom",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pink_blossom_mirrored",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -36,6 +36,9 @@
     "aether_ii:blade_poa": {
       "chance": 0.65
     },
+    "aether_ii:blue_swingtip": {
+      "chance": 0.65
+    },
     "aether_ii:blueberry": {
       "chance": 0.3
     },
@@ -72,6 +75,9 @@
     "aether_ii:bryalinn_moss_vines": {
       "chance": 0.5
     },
+    "aether_ii:burstblossom": {
+      "chance": 0.65
+    },
     "aether_ii:carrion_cutting": {
       "chance": 0.65
     },
@@ -87,6 +93,9 @@
     "aether_ii:crystalroot_sapling": {
       "chance": 0.3
     },
+    "aether_ii:cyan_reeds": {
+      "chance": 0.65
+    },
     "aether_ii:enchanted_blueberry": {
       "chance": 0.5
     },
@@ -97,6 +106,9 @@
       "chance": 0.5
     },
     "aether_ii:golden_wyndberry": {
+      "chance": 0.65
+    },
+    "aether_ii:goldshoot": {
       "chance": 0.65
     },
     "aether_ii:greatboa_leaf_litter": {
@@ -219,8 +231,17 @@
     "aether_ii:medium_aether_grass": {
       "chance": 0.3
     },
+    "aether_ii:mint_swingtip": {
+      "chance": 0.65
+    },
     "aether_ii:mycelial_sprouts": {
       "chance": 0.3
+    },
+    "aether_ii:nest_egg": {
+      "chance": 0.65
+    },
+    "aether_ii:neverbloom": {
+      "chance": 0.65
     },
     "aether_ii:orange": {
       "chance": 0.3
@@ -228,10 +249,28 @@
     "aether_ii:orange_tree": {
       "chance": 0.5
     },
+    "aether_ii:pink_bells": {
+      "chance": 0.65
+    },
+    "aether_ii:pink_blossom": {
+      "chance": 0.65
+    },
+    "aether_ii:pink_swingtip": {
+      "chance": 0.65
+    },
+    "aether_ii:pirouette": {
+      "chance": 0.65
+    },
     "aether_ii:pluracian": {
       "chance": 0.65
     },
     "aether_ii:poasprout": {
+      "chance": 0.65
+    },
+    "aether_ii:quickshoot": {
+      "chance": 0.65
+    },
+    "aether_ii:rouge_tulips": {
       "chance": 0.65
     },
     "aether_ii:satival_bulb": {
@@ -302,6 +341,9 @@
     },
     "aether_ii:skyroot_twig": {
       "chance": 0.3
+    },
+    "aether_ii:spikespring": {
+      "chance": 0.65
     },
     "aether_ii:spotted_magnetic_shroom_block": {
       "chance": 0.85

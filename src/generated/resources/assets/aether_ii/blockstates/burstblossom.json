@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "snow_layers=0": {
+      "model": "aether_ii:block/burstblossom"
+    },
+    "snow_layers=1": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=2": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=3": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=4": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=5": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=6": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=7": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    },
+    "snow_layers=8": {
+      "model": "aether_ii:block/burstblossom_snowy"
+    }
+  }
+}

@@ -265,6 +265,18 @@ public class AetherIITextureMappings {
             .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(block.asItem()));
     }
 
+    public static TextureMapping nestEgg(Block block) {
+        return new TextureMapping()
+                .put(TextureSlot.CROSS, TextureMapping.getBlockTexture(block))
+                .put(AetherIITextureSlots.PETALS, TextureMapping.getBlockTexture(block, "_petals"));
+    }
+
+    public static TextureMapping nestEggPot(Block block) {
+        return new TextureMapping()
+                .put(TextureSlot.PLANT, TextureMapping.getBlockTexture(block))
+                .put(AetherIITextureSlots.PETALS, TextureMapping.getBlockTexture(block, "_petals"));
+    }
+
     public static TextureMapping lockedBlockInventory(Block block) {
         return new TextureMapping()
                 .put(AetherIITextureSlots.FACE, TextureMapping.getBlockTexture(block))

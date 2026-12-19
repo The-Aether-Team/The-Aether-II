@@ -1,0 +1,84 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "#cross"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 0],
+			"rotation": {"angle": -45, "axis": "y", "origin": [0, 0, 0], "rescale": true},
+			"shade": false,
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#cross"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#cross"}
+			}
+		},
+		{
+			"from": [0, 0, 16],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 45, "axis": "y", "origin": [0, 0, 16], "rescale": true},
+			"shade": false,
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#cross"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#cross"}
+			}
+		},
+		{
+			"from": [3, 0, -2],
+			"to": [13, 0, 8],
+			"rotation": {"x": 0, "y": 90, "z": -12.5, "origin": [8, 0, 8]},
+			"shade": false,
+			"faces": {
+				"up": {"uv": [0, 0, 10, 10], "texture": "#petals"},
+				"down": {"uv": [0, 10, 10, 0], "texture": "#petals"}
+			}
+		},
+		{
+			"from": [3, 0, -2],
+			"to": [13, 0, 8],
+			"rotation": {"angle": 12.5, "axis": "x", "origin": [8, 0, 8]},
+			"shade": false,
+			"faces": {
+				"up": {"uv": [0, 0, 10, 10], "texture": "#petals"},
+				"down": {"uv": [0, 10, 10, 0], "texture": "#petals"}
+			}
+		},
+		{
+			"from": [3, 0, -2],
+			"to": [13, 0, 8],
+			"rotation": {"x": 0, "y": -90, "z": 12.5, "origin": [8, 0, 8]},
+			"shade": false,
+			"faces": {
+				"up": {"uv": [0, 0, 10, 10], "texture": "#petals"},
+				"down": {"uv": [0, 10, 10, 0], "texture": "#petals"}
+			}
+		},
+		{
+			"from": [3, 0, -2],
+			"to": [13, 0, 8],
+			"rotation": {"x": 12.5, "y": -180, "z": 0, "origin": [8, 0, 8]},
+			"shade": false,
+			"faces": {
+				"up": {"uv": [0, 0, 10, 10], "texture": "#petals"},
+				"down": {"uv": [0, 10, 10, 0], "texture": "#petals"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3, 4, 5]
+		}
+	]
+}
