@@ -103,7 +103,6 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
     public static final ResourceKey<PlacedFeature> SHROUDED_FOREST_FLOWER_PATCH = createKey("shrouded_forest_flower_patch");
     public static final ResourceKey<PlacedFeature> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
-    public static final ResourceKey<PlacedFeature> HIGHFIELDS_BURSTBLOSSOM_PATCH = createKey("highfields_burstblossom_patch");
     public static final ResourceKey<PlacedFeature> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
     public static final ResourceKey<PlacedFeature> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
     public static final ResourceKey<PlacedFeature> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
@@ -898,16 +897,6 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(45),
                 RandomOffsetPlacement.ofTriangle(8, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
-        );
-        register(context, HIGHFIELDS_BURSTBLOSSOM_PATCH,
-                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_BURSTBLOSSOM),
-                NoiseThresholdCountPlacement.of(0.8, 1, 3),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                BiomeFilter.biome(),
-                CountPlacement.of(12),
-                RandomOffsetPlacement.ofTriangle(8, 3),
-                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.ONLY_IN_AIR_PREDICATE))
         );
         register(context, MAGNETIC_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_FLOWER_PATCH),

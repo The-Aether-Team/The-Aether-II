@@ -20,6 +20,12 @@
           }
         },
         {
+          "Name": "aether_ii:burstblossom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
           "Name": "aether_ii:pink_swingtip",
           "Properties": {
             "snow_layers": "0"

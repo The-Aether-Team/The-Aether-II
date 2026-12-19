@@ -266,10 +266,12 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
 
         // Flowers
         this.dropSelf(AetherIIBlocks.HESPEROSE.get());
+        this.dropSelf(AetherIIBlocks.BURSTBLOSSOM.get());
         this.dropSelf(AetherIIBlocks.TARABLOOM.get());
         this.dropSelf(AetherIIBlocks.PINK_SWINGTIP.get());
         this.dropSelf(AetherIIBlocks.ROUGE_TULIPS.get());
         this.add(AetherIIBlocks.PHYGTAIL.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
+        this.dropSelf(AetherIIBlocks.BLUE_SWINGTIP.get());
         this.dropSelf(AetherIIBlocks.LILICHIME.get());
         this.dropSelf(AetherIIBlocks.PLURACIAN.get());
         this.dropSelf(AetherIIBlocks.QUICKSHOOT.get());
@@ -277,10 +279,8 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.add(AetherIIBlocks.GOLDSHOOT.get(), this.createFacingCountFlowerDrops(AetherIIBlocks.GOLDSHOOT.get()));
         this.dropSelf(AetherIIBlocks.POASPROUT.get());
         this.add(AetherIIBlocks.CYAN_REEDS.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
-        this.dropSelf(AetherIIBlocks.BLUE_SWINGTIP.get());
         this.add(AetherIIBlocks.SATIVAL_SHOOT.get(), (shoot) -> this.droppingSativalShoot(getter, shoot, AetherIIItems.SATIVAL_BULB.get()));
         this.dropSelf(AetherIIBlocks.SPIKESPRING.get());
-        this.dropSelf(AetherIIBlocks.BURSTBLOSSOM.get());
         this.dropSelf(AetherIIBlocks.NEST_EGG.get());
         this.dropSelf(AetherIIBlocks.PIROUETTE.get());
         this.dropSelf(AetherIIBlocks.PINK_BLOSSOM.get());

@@ -2485,10 +2485,12 @@ public class AetherIIRecipeData extends AetherIIRecipeProvider {
         this.oneToOneConversionRecipe(Items.PURPLE_DYE, AetherIIItems.COCKATRICE_FEATHER.get(), "purple_dye");
 
         this.oneToOneConversionRecipe(Items.WHITE_DYE, AetherIIBlocks.HESPEROSE, "white_dye");
+        this.oneToOneConversionRecipe(Items.LIGHT_GRAY_DYE, AetherIIBlocks.BURSTBLOSSOM, "light_gray_dye");
         this.oneToOneConversionRecipe(Items.PURPLE_DYE, AetherIIBlocks.TARABLOOM, "purple_dye");
         this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PINK_SWINGTIP, "pink_dye");
         this.oneToOneConversionRecipe(Items.RED_DYE, AetherIIBlocks.ROUGE_TULIPS, "red_dye");
         this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PHYGTAIL, "pink_dye");
+        this.oneToOneConversionRecipe(Items.BLUE_DYE, AetherIIBlocks.BLUE_SWINGTIP, "blue_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.LILICHIME, "light_blue_dye");
         this.oneToOneConversionRecipe(Items.CYAN_DYE, AetherIIBlocks.PLURACIAN, "cyan_dye");
         this.oneToOneConversionRecipe(Items.GREEN_DYE, AetherIIBlocks.QUICKSHOOT, "green_dye");
@@ -2496,11 +2498,9 @@ public class AetherIIRecipeData extends AetherIIRecipeProvider {
         this.oneToOneConversionRecipe(Items.YELLOW_DYE, AetherIIBlocks.GOLDSHOOT, "yellow_dye");
         this.oneToOneConversionRecipe(Items.WHITE_DYE, AetherIIBlocks.POASPROUT, "white_dye");
         this.oneToOneConversionRecipe(Items.CYAN_DYE, AetherIIBlocks.CYAN_REEDS, "cyan_dye", 2);
-        this.oneToOneConversionRecipe(Items.BLUE_DYE, AetherIIBlocks.BLUE_SWINGTIP, "blue_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.SATIVAL_SHOOT, "light_blue_dye");
         this.oneToOneConversionRecipe(Items.MAGENTA_DYE, AetherIIItems.SATIVAL_BULB, "magenta_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.SPIKESPRING, "light_blue_dye");
-        this.oneToOneConversionRecipe(Items.LIGHT_GRAY_DYE, AetherIIBlocks.BURSTBLOSSOM, "light_gray_dye");
         this.oneToOneConversionRecipe(Items.GREEN_DYE, AetherIIBlocks.NEST_EGG, "green_dye");
         this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PIROUETTE, "pink_dye");
         this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PINK_BLOSSOM, "pink_dye");

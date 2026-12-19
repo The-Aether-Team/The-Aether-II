@@ -316,10 +316,12 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
 
         // Flowers
         this.addBlock(AetherIIBlocks.HESPEROSE, "Hesperose");
+        this.addBlock(AetherIIBlocks.BURSTBLOSSOM, "Burstblossom");
         this.addBlock(AetherIIBlocks.TARABLOOM, "Tarabloom");
         this.addBlock(AetherIIBlocks.PINK_SWINGTIP, "Pink Swingtip");
         this.addBlock(AetherIIBlocks.ROUGE_TULIPS, "Rouge Tulips");
         this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
+        this.addBlock(AetherIIBlocks.BLUE_SWINGTIP, "Blue Swingtip");
         this.addBlock(AetherIIBlocks.LILICHIME, "Lilichime");
         this.addBlock(AetherIIBlocks.PLURACIAN, "Pluracian");
         this.addBlock(AetherIIBlocks.QUICKSHOOT, "Quickshoot");
@@ -327,10 +329,8 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.GOLDSHOOT, "Goldshoot");
         this.addBlock(AetherIIBlocks.POASPROUT, "Poasprout");
         this.addBlock(AetherIIBlocks.CYAN_REEDS, "Cyan Reeds");
-        this.addBlock(AetherIIBlocks.BLUE_SWINGTIP, "Blue Swingtip");
         this.addBlock(AetherIIBlocks.SATIVAL_SHOOT, "Satival Shoot");
         this.addBlock(AetherIIBlocks.SPIKESPRING, "Spikespring");
-        this.addBlock(AetherIIBlocks.BURSTBLOSSOM, "Burstblossom");
         this.addBlock(AetherIIBlocks.NEST_EGG, "Nest Egg");
         this.addBlock(AetherIIBlocks.PIROUETTE, "Pirouette");
         this.addBlock(AetherIIBlocks.PINK_BLOSSOM, "Pink Blossom");

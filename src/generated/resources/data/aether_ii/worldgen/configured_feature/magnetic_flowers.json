@@ -26,6 +26,12 @@
           }
         },
         {
+          "Name": "aether_ii:blue_swingtip",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
           "Name": "aether_ii:lilichime",
           "Properties": {
             "snow_layers": "0"
