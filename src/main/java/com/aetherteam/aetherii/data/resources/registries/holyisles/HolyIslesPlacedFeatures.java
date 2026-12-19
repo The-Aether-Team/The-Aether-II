@@ -1237,9 +1237,9 @@ public class HolyIslesPlacedFeatures {
         register(context, ORE_SCATTERGLASS, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_SCATTERGLASS),
                 HolyIslesPlacementBuilders.commonOrePlacement(8, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top())));
         register(context, ORE_ICESTONE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_ICESTONE),
-                HolyIslesPlacementBuilders.commonOrePlacement(12, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top())));
-        register(context, ORE_ICESTONE_SMALL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_ICESTONE_SMALL),
                 HolyIslesPlacementBuilders.commonOrePlacement(16, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top())));
+        register(context, ORE_ICESTONE_SMALL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_ICESTONE_SMALL),
+                HolyIslesPlacementBuilders.commonOrePlacement(20, HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top())));
         register(context, ORE_AGIOSITE, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_AGIOSITE),
                 HolyIslesPlacementBuilders.commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-96), VerticalAnchor.aboveBottom(96))));
         register(context, ORE_AGIOSITE_SMALL, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ORE_AGIOSITE),

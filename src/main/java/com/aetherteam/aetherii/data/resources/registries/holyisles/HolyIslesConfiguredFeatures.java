@@ -2065,8 +2065,8 @@ public class HolyIslesConfiguredFeatures {
         register(context, ALKAHEST_POOL, AetherIIFeatures.ALKAHEST_POOL.get(), new AlkahestPoolConfiguration(UniformInt.of(1, 4), UniformInt.of(4, 6), UniformInt.of(-4, 2)));
 
         register(context, ORE_SCATTERGLASS, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.CRUDE_SCATTERGLASS.get().defaultBlockState(), 24));
-        register(context, ORE_ICESTONE, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 48));
-        register(context, ORE_ICESTONE_SMALL, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 32));
+        register(context, ORE_ICESTONE, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 56));
+        register(context, ORE_ICESTONE_SMALL, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 48));
         register(context, ORE_AGIOSITE, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 64));
         register(context, ORE_AGIOSITE_SMALL, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 32));
 
