@@ -319,6 +319,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.TARABLOOM, "Tarabloom");
         this.addBlock(AetherIIBlocks.PINK_SWINGTIP, "Pink Swingtip");
         this.addBlock(AetherIIBlocks.ROUGE_TULIPS, "Rouge Tulips");
+        this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
         this.addBlock(AetherIIBlocks.LILICHIME, "Lilichime");
         this.addBlock(AetherIIBlocks.PLURACIAN, "Pluracian");
         this.addBlock(AetherIIBlocks.QUICKSHOOT, "Quickshoot");
@@ -376,9 +377,6 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
 
         // Valkyrie Sprout
         this.addBlock(AetherIIBlocks.VALKYRIE_SPROUT, "Valkyrie Sprout");
-
-        // Phygtail
-        this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
 
         // Brettl
         this.addBlock(AetherIIBlocks.BRETTL_PLANT, "Brettl Plant");

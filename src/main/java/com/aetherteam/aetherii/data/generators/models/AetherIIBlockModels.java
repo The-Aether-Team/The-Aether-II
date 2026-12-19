@@ -238,6 +238,7 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         this.createAetherFlower(AetherIIBlocks.TARABLOOM.get(), AetherIIBlocks.POTTED_TARABLOOM.get());
         this.createAetherFlower(AetherIIBlocks.PINK_SWINGTIP.get(), AetherIIBlocks.POTTED_PINK_SWINGTIP.get());
         this.createAetherFlower(AetherIIBlocks.ROUGE_TULIPS.get(), AetherIIBlocks.POTTED_ROUGE_TULIPS.get());
+        this.createDoublePlantWithDefaultItem(AetherIIBlocks.PHYGTAIL.get(), PlantType.NOT_TINTED);
         this.createLilichime(AetherIIBlocks.LILICHIME.get(), AetherIIBlocks.POTTED_LILICHIME.get());
         this.createPluracian(AetherIIBlocks.PLURACIAN.get(), AetherIIBlocks.POTTED_PLURACIAN.get());
         this.createAetherFlower(AetherIIBlocks.QUICKSHOOT.get(), AetherIIBlocks.POTTED_QUICKSHOOT.get());
@@ -268,9 +269,6 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
 
         // Orange Tree
         this.createOrangeTree(AetherIIBlocks.ORANGE_TREE.get(), AetherIIBlocks.POTTED_ORANGE_TREE.get());
-
-        // Phygtail
-        this.createDoublePlantWithDefaultItem(AetherIIBlocks.PHYGTAIL.get(), PlantType.NOT_TINTED);
 
         // Surface Vegetation
         this.createValkyrieSprout();

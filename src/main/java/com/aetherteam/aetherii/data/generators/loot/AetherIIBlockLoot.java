@@ -269,6 +269,7 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
         this.dropSelf(AetherIIBlocks.TARABLOOM.get());
         this.dropSelf(AetherIIBlocks.PINK_SWINGTIP.get());
         this.dropSelf(AetherIIBlocks.ROUGE_TULIPS.get());
+        this.add(AetherIIBlocks.PHYGTAIL.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
         this.dropSelf(AetherIIBlocks.LILICHIME.get());
         this.dropSelf(AetherIIBlocks.PLURACIAN.get());
         this.dropSelf(AetherIIBlocks.QUICKSHOOT.get());
@@ -334,9 +335,6 @@ public class AetherIIBlockLoot extends AetherIIBlockLootSubProvider {
 
         // Valkyrie Sprout
         this.add(AetherIIBlocks.VALKYRIE_SPROUT.get(), (sprout) -> this.droppingValkyrieSprout(sprout, AetherIIItems.VALKYRIE_WINGS.get()));
-
-        // Phygtail
-        this.add(AetherIIBlocks.PHYGTAIL.get(), block -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 
         // Brettl
         this.add(AetherIIBlocks.BRETTL_PLANT.get(), (brettl) -> this.droppingBrettlPlant(getter, brettl, AetherIIItems.BRETTL_CANE.get(), AetherIIItems.BRETTL_GRASS.get()));

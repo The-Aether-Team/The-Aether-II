@@ -612,6 +612,7 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIBlocks.HESPEROSE.get());
                 output.accept(AetherIIBlocks.PINK_SWINGTIP.get());
                 output.accept(AetherIIBlocks.ROUGE_TULIPS.get());
+                output.accept(AetherIIBlocks.PHYGTAIL.get());
                 output.accept(AetherIIBlocks.LILICHIME.get());
                 output.accept(AetherIIBlocks.PLURACIAN.get());
                 output.accept(AetherIIBlocks.QUICKSHOOT.get());
@@ -629,7 +630,6 @@ public class AetherIICreativeTabs {
                 output.accept(AetherIIBlocks.NEVERBLOOM.get());
                 output.accept(AetherIIBlocks.HOLPUPEA.get());
                 output.accept(AetherIIBlocks.PINK_BELLS.get());
-                output.accept(AetherIIBlocks.PHYGTAIL.get());
                 output.accept(AetherIIBlocks.BRETTL_FLOWER.get());
                 output.accept(AetherIIBlocks.AECHOR_CUTTING.get());
                 output.accept(AetherIIBlocks.CARRION_CUTTING.get());

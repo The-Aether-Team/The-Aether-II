@@ -313,6 +313,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     public static final DeferredBlock<Block> TARABLOOM = register("tarabloom", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PINK_SWINGTIP = register("pink_swingtip", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> ROUGE_TULIPS = register("rouge_tulips", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
+    public static final DeferredBlock<Block> PHYGTAIL = register("phygtail", AetherTallFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.ROSE_BUSH).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> LILICHIME = register("lilichime", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PLURACIAN = register("pluracian", FacingFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> QUICKSHOOT = register("quickshoot", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).randomTicks().dynamicShape());
@@ -378,9 +379,6 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
 
     // Valkyrie Sprout
     public static final DeferredBlock<Block> VALKYRIE_SPROUT = register("valkyrie_sprout", ValkyrieSproutBlock::new, () -> Block.Properties.of().mapColor(MapColor.GRASS).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS).noCollision().strength(0.65F).dynamicShape().requiresCorrectToolForDrops());
-
-    // Phygtail
-    public static final DeferredBlock<Block> PHYGTAIL = register("phygtail", DoublePlantBlock::new, () -> Block.Properties.ofFullCopy(Blocks.PEONY).randomTicks().dynamicShape());
 
     // Brettl
     public static final DeferredBlock<Block> BRETTL_PLANT = registerWithoutItem("brettl_plant", BrettlPlantBlock::new, () -> Block.Properties.of().noCollision().strength(0.65F).randomTicks().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops());

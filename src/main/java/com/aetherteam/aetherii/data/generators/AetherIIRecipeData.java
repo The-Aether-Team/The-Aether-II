@@ -2488,6 +2488,7 @@ public class AetherIIRecipeData extends AetherIIRecipeProvider {
         this.oneToOneConversionRecipe(Items.PURPLE_DYE, AetherIIBlocks.TARABLOOM, "purple_dye");
         this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PINK_SWINGTIP, "pink_dye");
         this.oneToOneConversionRecipe(Items.RED_DYE, AetherIIBlocks.ROUGE_TULIPS, "red_dye");
+        this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PHYGTAIL, "pink_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.LILICHIME, "light_blue_dye");
         this.oneToOneConversionRecipe(Items.CYAN_DYE, AetherIIBlocks.PLURACIAN, "cyan_dye");
         this.oneToOneConversionRecipe(Items.GREEN_DYE, AetherIIBlocks.QUICKSHOOT, "green_dye");
@@ -2512,7 +2513,6 @@ public class AetherIIRecipeData extends AetherIIRecipeProvider {
         this.oneToOneConversionRecipe(Items.BROWN_DYE, AetherIIBlocks.SKY_ROOTS, "brown_dye");
         this.oneToOneConversionRecipe(Items.PURPLE_DYE, AetherIIBlocks.AECHOR_CUTTING, "purple_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.CARRION_CUTTING, "light_blue_dye");
-        this.oneToOneConversionRecipe(Items.PINK_DYE, AetherIIBlocks.PHYGTAIL, "pink_dye");
 
         ShapelessRecipeBuilder.shapeless(getter, RecipeCategory.MISC, AetherIIItems.SWET_JELLY.get(), 1)
                 .requires(AetherIIItems.SWET_GEL)

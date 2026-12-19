@@ -115,6 +115,7 @@ public class AetherIIDataMapData extends DataMapProvider {
         this.addCompost(compostables, AetherIIBlocks.TARABLOOM, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.PINK_SWINGTIP, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.ROUGE_TULIPS, 0.65F);
+        this.addCompost(compostables, AetherIIBlocks.PHYGTAIL, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.LILICHIME, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.PLURACIAN, 0.65F);
         this.addCompost(compostables, AetherIIBlocks.QUICKSHOOT, 0.65F);
@@ -140,7 +141,6 @@ public class AetherIIDataMapData extends DataMapProvider {
         this.addCompost(compostables, AetherIIBlocks.BLUEBERRY_BUSH_STEM, 0.5F);
         this.addCompost(compostables, AetherIIBlocks.ORANGE_TREE, 0.5F);
         this.addCompost(compostables, AetherIIBlocks.VALKYRIE_SPROUT, 0.5F);
-        this.addCompost(compostables, AetherIIBlocks.PHYGTAIL, 0.5F);
         this.addCompost(compostables, AetherIIBlocks.BRETTL_FLOWER, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.SKYROOT_TWIG, 0.3F);
         this.addCompost(compostables, AetherIIBlocks.BRETTL_GRASS_BUNDLE, 0.85F);

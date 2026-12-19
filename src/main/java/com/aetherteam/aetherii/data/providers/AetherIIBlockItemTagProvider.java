@@ -735,8 +735,8 @@ public abstract class AetherIIBlockItemTagProvider {
                 AetherIIBlocks.CARRION_CUTTING.get()
         );
         this.tag(BlockTags.FLOWERS, ItemTags.FLOWERS).add(
-                AetherIIBlocks.PHYGTAIL.get(),
                 AetherIIBlocks.BRETTL_FLOWER.get(),
+                AetherIIBlocks.PHYGTAIL.get(),
                 AetherIIBlocks.CYAN_REEDS.get(),
                 AetherIIBlocks.PINK_BELLS.get(),
                 AetherIIBlocks.HOLPUPEA.get(),
