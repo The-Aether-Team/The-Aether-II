@@ -9,6 +9,7 @@ import com.aetherteam.aetherii.entity.projectile.DemolitionProjectile;
 import com.aetherteam.aetherii.item.AetherIIItems;
 import com.aetherteam.aetherii.item.equipment.AetherIIToolMaterials;
 import com.aetherteam.aetherii.item.equipment.weapons.TieredHammerItem;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,6 +17,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -36,6 +38,8 @@ import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -67,6 +71,8 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
     private int idleAnimationCooldown;
     private int idleTick;
     public final int idleLength = 120;
+
+    private int lastStepTick = 0;
 
     public SentryGolem(EntityType<? extends SentryGolem> entityType, Level level) {
         super(entityType, level);
@@ -121,6 +127,31 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
             this.setupAnimationStates();
         }
         this.cooldowns.tick();
+
+        if (this.level().isClientSide()) {
+            this.soundTick();
+        }
+    }
+
+    private void soundTick() {
+        BlockPos supportingPos = this.getOnPos();
+        BlockState supportingState = this.level().getBlockState(supportingPos);
+        if (!supportingState.isAir()) {
+            boolean isClimbable = supportingState.is(BlockTags.CLIMBABLE) || supportingState.is(Blocks.POWDER_SNOW);;
+            if ((this.onGround() || isClimbable || this.isOnRails()) && !this.isSwimming()) {
+                int stepValue = Math.round((this.walkAnimation.position() * 50.0F) / 10.0F);
+
+                if (this.lastStepTick == 0) {
+                    this.lastStepTick = stepValue;
+                }
+                if (stepValue >= this.lastStepTick + 73 || (!this.walkAnimation.isMoving() && stepValue > this.lastStepTick) || (this.walkAnimation.isMoving() && stepValue == this.lastStepTick)) {
+                    if (!this.isSilent()) {
+                        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), AetherIISoundEvents.ENTITY_SENTRY_GOLEM_STEP.get(), this.getSoundSource(), this.getSoundVolume(), this.getVoicePitch(), false);
+                    }
+                    this.lastStepTick = stepValue;
+                }
+            }
+        }
     }
 
     @Override
@@ -257,7 +288,7 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
         double length = Math.sqrt(x * x + z * z);
         bomb.shoot(x, y + (length * 0.5F), z, (float) (0.5F + (length * 0.01F)), 8.0F);
         bomb.setYRot(this.yBodyRot);
-        this.playSound(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_THROW_BOMB.get(), 1.0F, 0.4F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+        this.playSound(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_SHOOT.get(), 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.2F + 0.9F));
         this.level().addFreshEntity(bomb);
         this.cooldowns.addCooldown(this.getMainHandItem(), 40);
 
@@ -297,13 +328,13 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
     }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return AetherIISoundEvents.ENTITY_SENTRY_GOLEM_HURT.get();
+    protected void playAttackSound() {
+        this.playSound(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_ATTACK.get(),1.0F, 1.0F / (this.getRandom().nextFloat() * 0.3F + 0.9F));
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return AetherIISoundEvents.ENTITY_SENTRY_GOLEM_SAY.get();
+        return AetherIISoundEvents.ENTITY_SENTRY_GOLEM_AMBIENT.get();
     }
 
     @Override
@@ -311,6 +342,10 @@ public class SentryGolem extends PathfinderMob implements RangedAttackMob, Coold
         return AetherIISoundEvents.ENTITY_SENTRY_GOLEM_DEATH.get();
     }
 
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return AetherIISoundEvents.ENTITY_SENTRY_GOLEM_HURT.get();
+    }
 
     @Override
     public boolean shouldDropExperience() {
