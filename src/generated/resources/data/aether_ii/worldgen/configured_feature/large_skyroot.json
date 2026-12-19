@@ -217,7 +217,7 @@
             },
             "height": 3,
             "radius": 4,
-            "tries": 32
+            "tries": 64
           }
         ]
       }

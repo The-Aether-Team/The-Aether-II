@@ -17,5 +17,4 @@ public class AetherIIPlacementModifierTypes {
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<HeightmapRelativePlacement>> HEIGHTMAP_RELATIVE_PLACEMENT = PLACEMENT_MODIFIER_TYPES.register("heightmap_relative_placement", () -> () -> HeightmapRelativePlacement.CODEC);
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<ImprovedLayerPlacementModifier>> IMPROVED_LAYER_PLACEMENT = PLACEMENT_MODIFIER_TYPES.register("improved_layer_placement", () -> () -> ImprovedLayerPlacementModifier.CODEC);
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<ElevationBasedCountPlacement>> ELEVATION_BASED_COUNT_PLACEMENT = PLACEMENT_MODIFIER_TYPES.register("elevation_based_count_placement", () -> () -> ElevationBasedCountPlacement.CODEC);
-    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<LakePlacementModifier>> LAKE_PLACEMENT = PLACEMENT_MODIFIER_TYPES.register("lake_placement", () -> () -> LakePlacementModifier.CODEC);
 }

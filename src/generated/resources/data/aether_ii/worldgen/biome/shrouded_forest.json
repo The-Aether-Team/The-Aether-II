@@ -33,7 +33,9 @@
       "aether_ii:skyroot_twigs",
       "aether_ii:holystone_rocks_shrouded_forest",
       "aether_ii:mossy_holystone_boulder",
-      "aether_ii:overhang_mossy_holystone_boulder"
+      "aether_ii:holystone_logan_rock",
+      "aether_ii:overhang_mossy_holystone_boulder",
+      "aether_ii:overhang_holystone_logan_rock"
     ],
     [],
     [],
@@ -73,6 +75,7 @@
       "aether_ii:medium_grass_patch",
       "aether_ii:large_grass_patch",
       "aether_ii:shrouded_forest_flower_patch",
+      "aether_ii:highfields_burstblossom_patch",
       "aether_ii:valkyrie_sprout_patch_sparse",
       "aether_ii:aether_bush_hedge_shrouded_forest",
       "aether_ii:aether_bush_patch_dense",

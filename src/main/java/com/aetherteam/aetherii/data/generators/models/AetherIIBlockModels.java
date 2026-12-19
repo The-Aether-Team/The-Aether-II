@@ -269,6 +269,9 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         // Orange Tree
         this.createOrangeTree(AetherIIBlocks.ORANGE_TREE.get(), AetherIIBlocks.POTTED_ORANGE_TREE.get());
 
+        // Phygtail
+        this.createDoublePlantWithDefaultItem(AetherIIBlocks.PHYGTAIL.get(), PlantType.NOT_TINTED);
+
         // Surface Vegetation
         this.createValkyrieSprout();
         this.createBrettlPlant(AetherIIBlocks.BRETTL_PLANT.get());

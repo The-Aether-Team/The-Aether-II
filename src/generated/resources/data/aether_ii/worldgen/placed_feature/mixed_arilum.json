@@ -2,13 +2,14 @@
   "feature": "aether_ii:mixed_arilum",
   "placement": [
     {
-      "type": "aether_ii:lake_placement"
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
     },
     {
       "type": "minecraft:noise_based_count",
-      "noise_factor": 40.0,
+      "noise_factor": 30.0,
       "noise_offset": 0.0,
-      "noise_to_count_ratio": 30
+      "noise_to_count_ratio": 120
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -29,6 +30,21 @@
             "blocks": "minecraft:water"
           }
         ]
+      }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 12,
+        "min": -12,
+        "plateau": 0
+      },
+      "y_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 3,
+        "min": -3,
+        "plateau": 0
       }
     },
     {

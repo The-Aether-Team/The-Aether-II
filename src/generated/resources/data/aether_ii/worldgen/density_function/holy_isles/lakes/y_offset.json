@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "aether_ii:holy_isles/temperature",
+  "max_exclusive": 1.5,
+  "min_inclusive": -0.4000000059604645,
+  "when_in_range": {
+    "type": "minecraft:cache_once",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "aether_ii:holy_isles/terrain/base/elevation_mapper",
+        "points": [
+          {
+            "derivative": 0.0,
+            "location": 0.15,
+            "value": 0.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.1525,
+            "value": -8.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.25,
+            "value": -8.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.2525,
+            "value": -16.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.35,
+            "value": -16.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.3525,
+            "value": -32.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.45,
+            "value": -32.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.4525,
+            "value": -48.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.55,
+            "value": -48.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.5525,
+            "value": -64.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.65,
+            "value": -64.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.6525,
+            "value": -80.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.75,
+            "value": -80.0
+          },
+          {
+            "derivative": 0.0,
+            "location": 0.7525,
+            "value": -96.0
+          }
+        ]
+      }
+    }
+  },
+  "when_out_of_range": "aether_ii:holy_isles/lakes/y_offset_arctic"
+}

@@ -2,11 +2,12 @@
   "feature": "aether_ii:blooming_arilum",
   "placement": [
     {
-      "type": "aether_ii:lake_placement"
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 12
+      "type": "minecraft:count",
+      "count": 192
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -27,6 +28,21 @@
             "blocks": "minecraft:water"
           }
         ]
+      }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 12,
+        "min": -12,
+        "plateau": 0
+      },
+      "y_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 3,
+        "min": -3,
+        "plateau": 0
       }
     },
     {

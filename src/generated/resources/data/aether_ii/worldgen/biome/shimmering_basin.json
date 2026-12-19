@@ -31,7 +31,9 @@
     [
       "aether_ii:holystone_rocks",
       "aether_ii:underwater_mossy_holystone_boulder",
-      "aether_ii:overhang_mossy_holystone_boulder"
+      "aether_ii:underwater_holystone_logan_rock",
+      "aether_ii:overhang_mossy_holystone_boulder",
+      "aether_ii:overhang_holystone_logan_rock"
     ],
     [],
     [],
@@ -68,10 +70,13 @@
       "aether_ii:shimmering_basin_trees_sunken",
       "aether_ii:grass_field",
       "aether_ii:shimmering_basin_flower_patch",
+      "aether_ii:highfields_burstblossom_patch",
       "aether_ii:valkyrie_sprout_patch_default",
+      "aether_ii:aether_bush_hedge_shimmering_basin",
       "aether_ii:aether_bush_patch_default",
       "aether_ii:blueberry_bush_patch_default",
       "aether_ii:orange_tree_patch",
+      "aether_ii:phygtail_patch_lake",
       "aether_ii:brettl_patch_lake",
       "aether_ii:holy_isles_flower_patch",
       "aether_ii:short_arilum",

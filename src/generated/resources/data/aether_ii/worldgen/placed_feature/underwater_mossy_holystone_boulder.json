@@ -2,7 +2,8 @@
   "feature": "aether_ii:underwater_mossy_holystone_boulder",
   "placement": [
     {
-      "type": "aether_ii:lake_placement"
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
     },
     {
       "type": "minecraft:rarity_filter",
