@@ -236,11 +236,27 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         this.createPlantWithDefaultItem(AetherIIBlocks.SHIELD_FERN.get(), AetherIIBlocks.POTTED_SHIELD_FERN.get(), PlantType.NOT_TINTED);
         this.createAetherFlower(AetherIIBlocks.HESPEROSE.get(), AetherIIBlocks.POTTED_HESPEROSE.get());
         this.createAetherFlower(AetherIIBlocks.TARABLOOM.get(), AetherIIBlocks.POTTED_TARABLOOM.get());
-        this.createAetherFlower(AetherIIBlocks.POASPROUT.get(), AetherIIBlocks.POTTED_POASPROUT.get());
-        this.createAsymmetricalFlowerWithDefaultItem(AetherIIBlocks.SATIVAL_SHOOT.get(), AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_TINTED, AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_MIRRORED_TINTED,
-                AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(), AetherIIModelTemplates.POTTED_ASYMMETRICAL_CROSS_EVEN_TINTED);
+        this.createAetherFlower(AetherIIBlocks.PINK_SWINGTIP.get(), AetherIIBlocks.POTTED_PINK_SWINGTIP.get());
+        this.createAetherFlower(AetherIIBlocks.ROUGE_TULIPS.get(), AetherIIBlocks.POTTED_ROUGE_TULIPS.get());
         this.createLilichime(AetherIIBlocks.LILICHIME.get(), AetherIIBlocks.POTTED_LILICHIME.get());
         this.createPluracian(AetherIIBlocks.PLURACIAN.get(), AetherIIBlocks.POTTED_PLURACIAN.get());
+        this.createAetherFlower(AetherIIBlocks.QUICKSHOOT.get(), AetherIIBlocks.POTTED_QUICKSHOOT.get());
+        this.createAetherFlower(AetherIIBlocks.MINT_SWINGTIP.get(), AetherIIBlocks.POTTED_MINT_SWINGTIP.get());
+        this.createGoldshoot(AetherIIBlocks.GOLDSHOOT.get(), AetherIIBlocks.POTTED_GOLDSHOOT.get());
+        this.createAetherFlower(AetherIIBlocks.POASPROUT.get(), AetherIIBlocks.POTTED_POASPROUT.get());
+        this.createAsymmetricalTallFlowerWithDefaultItem(AetherIIBlocks.CYAN_REEDS.get(), AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN, AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_MIRRORED);
+        this.createAetherFlower(AetherIIBlocks.BLUE_SWINGTIP.get(), AetherIIBlocks.POTTED_BLUE_SWINGTIP.get());
+        this.createAsymmetricalFlowerWithDefaultItem(AetherIIBlocks.SATIVAL_SHOOT.get(), AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_TINTED, AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_MIRRORED_TINTED,
+                AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(), AetherIIModelTemplates.POTTED_ASYMMETRICAL_CROSS_EVEN_TINTED);
+        this.createAetherFlower(AetherIIBlocks.SPIKESPRING.get(), AetherIIBlocks.POTTED_SPIKESPRING.get());
+        this.createAetherFlower(AetherIIBlocks.BURSTBLOSSOM.get(), AetherIIBlocks.POTTED_BURSTBLOSSOM.get());
+        this.createNestEgg(AetherIIBlocks.NEST_EGG.get(), AetherIIBlocks.POTTED_NEST_EGG.get());
+        this.createAsymmetricalFlowerWithDefaultItem(AetherIIBlocks.PIROUETTE.get(), AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_TINTED, AetherIIModelTemplates.ASYMMETRICAL_CROSS_EVEN_MIRRORED_TINTED,
+                AetherIIBlocks.POTTED_PIROUETTE.get(), AetherIIModelTemplates.POTTED_ASYMMETRICAL_CROSS_EVEN_TINTED);
+        this.createAsymmetricalPlantWithDefaultItem(AetherIIBlocks.PINK_BLOSSOM.get(), AetherIITexturedModels.ASYMMETRICAL_CROSS_EVEN, AetherIITexturedModels.ASYMMETRICAL_CROSS_EVEN_MIRRORED,
+                AetherIIBlocks.POTTED_PINK_BLOSSOM.get(), AetherIIModelTemplates.POTTED_ASYMMETRICAL_CROSS_EVEN);
+        this.createAetherFlower(AetherIIBlocks.NEVERBLOOM.get(), AetherIIBlocks.POTTED_NEVERBLOOM.get());
+        this.createAetherTallFlower(AetherIIBlocks.PINK_BELLS.get());
         this.createAsymmetricalPlantWithDefaultItem(AetherIIBlocks.BLADE_POA.get(), AetherIITexturedModels.ASYMMETRICAL_CROSS_ODD, AetherIITexturedModels.ASYMMETRICAL_CROSS_ODD_MIRRORED,
                 AetherIIBlocks.POTTED_BLADE_POA.get(), AetherIIModelTemplates.POTTED_ASYMMETRICAL_CROSS_ODD);
         this.createPlantWithDefaultItem(AetherIIBlocks.AECHOR_CUTTING.get(), AetherIIBlocks.POTTED_AECHOR_CUTTING.get(), PlantType.NOT_TINTED);

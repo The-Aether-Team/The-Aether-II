@@ -6,6 +6,8 @@ import com.aetherteam.aetherii.attachment.player.SwetLatchAttachment;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.AetherIIFluids;
 import com.aetherteam.aetherii.block.natural.AetherGrassBlock;
+import com.aetherteam.aetherii.block.natural.ArcticSnowLayerBlock;
+import com.aetherteam.aetherii.block.natural.Snowable;
 import com.aetherteam.aetherii.blockentity.AetherIIBlockEntityTypes;
 import com.aetherteam.aetherii.client.renderer.accessory.AccessoryLayer;
 import com.aetherteam.aetherii.client.renderer.accessory.GlovesLayer;
@@ -50,6 +52,7 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -443,6 +446,15 @@ public class AetherIIRenderers {
         if (section.maybeHas(AetherGrassBlock::plantIsSnowed)) {
             event.addRenderer(new SnowSectionRenderer(origin));
         }
+    }
+
+    public static void extractLevelRenderState(ExtractLevelRenderStateEvent event) {
+        event.getRenderState().blockBreakingRenderStates.replaceAll((renderState) -> {
+            if (renderState.blockState().getValueOrElse(Snowable.SNOW_LAYERS, 0) > 0) {
+                return new BlockBreakingRenderState(renderState.blockPos(), AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState().setValue(ArcticSnowLayerBlock.LAYERS, renderState.blockState().getValue(Snowable.SNOW_LAYERS)), renderState.progress());
+            }
+            return renderState;
+        });
     }
 
     public static boolean isFastBlock(BlockState state) {

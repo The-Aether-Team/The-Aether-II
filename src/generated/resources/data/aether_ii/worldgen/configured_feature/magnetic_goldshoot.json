@@ -1,0 +1,142 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "north",
+              "flower_amount_three": "1",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "north",
+              "flower_amount_three": "2",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "north",
+              "flower_amount_three": "3",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "south",
+              "flower_amount_three": "1",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "south",
+              "flower_amount_three": "2",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "south",
+              "flower_amount_three": "3",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "west",
+              "flower_amount_three": "1",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "west",
+              "flower_amount_three": "2",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "west",
+              "flower_amount_three": "3",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "east",
+              "flower_amount_three": "1",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "east",
+              "flower_amount_three": "2",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "aether_ii:goldshoot",
+            "Properties": {
+              "facing": "east",
+              "flower_amount_three": "3",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        }
+      ]
+    }
+  }
+}

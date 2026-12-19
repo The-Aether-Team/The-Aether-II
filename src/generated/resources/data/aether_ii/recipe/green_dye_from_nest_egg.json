@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "green_dye",
+  "ingredients": [
+    "aether_ii:nest_egg"
+  ],
+  "result": {
+    "id": "minecraft:green_dye"
+  }
+}

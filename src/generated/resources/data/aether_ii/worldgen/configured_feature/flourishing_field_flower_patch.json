@@ -1,0 +1,72 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          1.0
+        ],
+        "firstOctave": 0
+      },
+      "scale": 0.1,
+      "seed": 5432,
+      "states": [
+        {
+          "Name": "aether_ii:hesperose",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pink_swingtip",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:hesperose",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:hesperose",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pink_swingtip",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:tarabloom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:tarabloom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pink_swingtip",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:tarabloom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        }
+      ]
+    }
+  }
+}

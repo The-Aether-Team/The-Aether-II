@@ -1,0 +1,7 @@
+{
+  "parent": "aether_ii:block/template_tinted_flower_pot",
+  "textures": {
+    "cross_overlay": "aether_ii:block/neverbloom_stem",
+    "plant": "aether_ii:block/neverbloom"
+  }
+}

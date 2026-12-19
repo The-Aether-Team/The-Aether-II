@@ -1,0 +1,292 @@
+{
+  "variants": {
+    "snow_layers=0": [
+      {
+        "model": "aether_ii:block/pirouette"
+      },
+      {
+        "model": "aether_ii:block/pirouette_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=1": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=2": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=3": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=4": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=5": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=6": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=7": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ],
+    "snow_layers=8": [
+      {
+        "model": "aether_ii:block/pirouette_snowy"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored"
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 180
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/pirouette_snowy_mirrored",
+        "y": 270
+      }
+    ]
+  }
+}

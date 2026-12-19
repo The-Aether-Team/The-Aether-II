@@ -1,0 +1,66 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:dual_noise_provider",
+      "noise": {
+        "amplitudes": [
+          1.0
+        ],
+        "firstOctave": -1
+      },
+      "scale": 1.0,
+      "seed": 2345,
+      "slow_noise": {
+        "amplitudes": [
+          1.0
+        ],
+        "firstOctave": -5
+      },
+      "slow_scale": 1.0,
+      "states": [
+        {
+          "Name": "aether_ii:poasprout",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:lilichime",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pluracian",
+          "Properties": {
+            "facing": "north",
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:mint_swingtip",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:quickshoot",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:cyan_reeds",
+          "Properties": {
+            "half": "lower"
+          }
+        }
+      ],
+      "variety": [
+        1,
+        3
+      ]
+    }
+  }
+}

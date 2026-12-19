@@ -184,6 +184,15 @@ public abstract class AetherIIBlockLootSubProvider extends NitrogenBlockLootSubP
         ).withPool(LootPool.lootPool().add(LootItem.lootTableItem(block)).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(itemLookup, AetherIITags.Items.TOOLS_TROWELS)).invert()));
     }
 
+    public LootTable.Builder createFacingCountFlowerDrops(Block block) {
+        return block instanceof FacingCountFlowerBlock
+                ? LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(this.applyExplosionDecay(block, LootItem.lootTableItem(block)
+                                .apply(IntStream.rangeClosed(1, 3).boxed().toList(), count -> SetItemCountFunction.setCount(ConstantValue.exactly(count))
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FacingCountFlowerBlock.AMOUNT, count)))
+                )))) : noDrop();
+    }
+
     public LootTable.Builder droppingBerryBush(Block block, Item drop) {
         HolderLookup.RegistryLookup<Enchantment> registryLookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return LootTable.lootTable()

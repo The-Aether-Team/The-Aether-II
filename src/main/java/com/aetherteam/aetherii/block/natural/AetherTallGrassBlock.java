@@ -19,11 +19,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
 
 public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YPixelOffset {
@@ -104,6 +106,26 @@ public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YP
     }
 
     @Override
+    public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        return Snowable.super.canHarvestBlock(state, level, pos, player, super.canHarvestBlock(state, level, pos, player));
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return Snowable.super.getDrops(state, params, super.getDrops(state, params));
+    }
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Snowable.super.getDestroyProgress(state, player, level, pos, super.getDestroyProgress(state, player, level, pos));
+    }
+
+    @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+        Snowable.super.spawnDestroyParticles(level, player, pos, state, () -> super.spawnDestroyParticles(level, player, pos, state));
+    }
+
+    @Override
     public boolean isPathfindable(BlockState state, PathComputationType type) {
         return Snowable.super.isPathfindable(state, type, super.isPathfindable(state, type));
     }
@@ -140,6 +162,11 @@ public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YP
     }
 
     @Override
+    public float getMaxXOffset() {
+        return super.getMaxHorizontalOffset();
+    }
+
+    @Override
     protected boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
@@ -158,6 +185,16 @@ public class AetherTallGrassBlock extends TallGrassBlock implements Snowable, YP
     public BlockState setSnowy(BlockState blockState, int layer) {
         blockState = blockState.setValue(SNOW_LAYERS, layer);
         return blockState.setValue(TYPE, GrassType.SNOWY);
+    }
+
+    @Override
+    public BlockState setNotSnowy(LevelReader level, BlockPos pos, BlockState blockState) {
+        if (level.getBlockState(pos.below()).is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
+            blockState = blockState.setValue(TYPE, GrassType.ENCHANTED);
+        } else {
+            blockState = blockState.setValue(TYPE, GrassType.DEFAULT);
+        }
+        return Snowable.super.setNotSnowy(level, pos, blockState);
     }
 
     @Override

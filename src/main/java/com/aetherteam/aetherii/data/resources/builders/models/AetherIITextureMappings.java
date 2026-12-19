@@ -108,6 +108,12 @@ public class AetherIITextureMappings {
                 .put(AetherIITextureSlots.CROSS_OVERLAY, TextureMapping.getBlockTexture(flower, "_stem" + (snowy ? "_snowy" : "")));
     }
 
+    public static TextureMapping tintedFlowerTall(Block flower, String suffix) {
+        return new TextureMapping()
+                .put(TextureSlot.CROSS, TextureMapping.getBlockTexture(flower, suffix))
+                .put(AetherIITextureSlots.CROSS_OVERLAY, TextureMapping.getBlockTexture(flower, "_stem" + suffix));
+    }
+
     public static TextureMapping tintedFlowerPot(Block flower, boolean snowy) {
         return new TextureMapping()
                 .put(TextureSlot.PLANT, TextureMapping.getBlockTexture(flower))
@@ -205,6 +211,13 @@ public class AetherIITextureMappings {
                 .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block));
     }
 
+    public static TextureMapping asymmetricalCrossTall(Block block, String suffix) {
+        return new TextureMapping()
+                .put(TextureSlot.CROSS, TextureMapping.getBlockTexture(block, suffix))
+                .put(AetherIITextureSlots.CROSS_OTHER, TextureMapping.getBlockTexture(block, suffix + "_other"))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block, suffix));
+    }
+
     public static TextureMapping asymmetricalCrossTinted(Block block, boolean snowy) {
         return new TextureMapping()
                 .put(TextureSlot.CROSS, TextureMapping.getBlockTexture(block))
@@ -250,6 +263,18 @@ public class AetherIITextureMappings {
             .put(AetherIITextureSlots.CROSS_OVERLAY, TextureMapping.getBlockTexture(block, potted ? "_stem_potted" : "_stem" + (snowy ? "_snowy" : "")))
             .put(AetherIITextureSlots.PETALS, TextureMapping.getBlockTexture(block, "_petals"))
             .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(block.asItem()));
+    }
+
+    public static TextureMapping nestEgg(Block block) {
+        return new TextureMapping()
+                .put(TextureSlot.CROSS, TextureMapping.getBlockTexture(block))
+                .put(AetherIITextureSlots.PETALS, TextureMapping.getBlockTexture(block, "_petals"));
+    }
+
+    public static TextureMapping nestEggPot(Block block) {
+        return new TextureMapping()
+                .put(TextureSlot.PLANT, TextureMapping.getBlockTexture(block))
+                .put(AetherIITextureSlots.PETALS, TextureMapping.getBlockTexture(block, "_petals"));
     }
 
     public static TextureMapping lockedBlockInventory(Block block) {

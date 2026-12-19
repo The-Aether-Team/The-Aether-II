@@ -25,7 +25,10 @@ public class AetherIIFeatureTagData extends KeyTagProvider<ConfiguredFeature<?, 
                 HolyIslesConfiguredFeatures.BLUEBERRY_BUSH,
                 HolyIslesConfiguredFeatures.ORANGE_TREE,
                 HolyIslesConfiguredFeatures.HOLY_ISLES_FLOWER_PATCH,
-                HolyIslesConfiguredFeatures.HIGHFIELDS_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.FLOURISHING_FIELD_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.VERDANT_WOODS_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.SHROUDED_FOREST_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.SHIMMERING_BASIN_FLOWER_PATCH,
                 HolyIslesConfiguredFeatures.MAGNETIC_FLOWER_PATCH,
                 HolyIslesConfiguredFeatures.ARCTIC_FLOWER_PATCH
         );

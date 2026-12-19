@@ -119,12 +119,13 @@ public class PlayerHooks {
     }
 
     public static boolean snowlogBlock(Player player, Level level, BlockPos pos, ItemStack itemStack, InteractionHand hand, Direction face, boolean cancellationStatus) {
-        BlockState stateInLevel = level.getBlockState(pos.above());
+        BlockState state = level.getBlockState(pos);
+        BlockState aboveState = level.getBlockState(pos.above());
         if (itemStack.getItem() instanceof BlockItem blockItem) {
             boolean success = false;
             Block blockInHand = blockItem.getBlock();
-            if (blockInHand == AetherIIBlocks.ARCTIC_SNOW.get() && stateInLevel.getBlock() instanceof Snowable snowable && !snowable.isSnowy(stateInLevel)) {
-                level.setBlock(pos.above(), snowable.setSnowy(stateInLevel, 1), 1 | 2);
+            if (blockInHand == AetherIIBlocks.ARCTIC_SNOW.get() && aboveState.getBlock() instanceof Snowable snowable && !snowable.isSnowy(aboveState) && aboveState.getBlock() != state.getBlock()) {
+                level.setBlock(pos.above(), snowable.setSnowy(aboveState, 1), 1 | 2);
                 level.playSound(null, pos.above(), blockInHand.getSoundType(blockInHand.defaultBlockState(), level, pos.above(), player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 success = true;
             }

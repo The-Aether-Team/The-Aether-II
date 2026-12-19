@@ -124,10 +124,11 @@ public class ArcticSnowLayerBlock extends Block {
 
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (itemStack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof Snowable snowable) {
+        if (itemStack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof Snowable snowable && blockItem.getBlock().defaultBlockState().canSurvive(level, pos)) {
             BlockState blockItemState = blockItem.getBlock().getStateForPlacement(new BlockPlaceContext(level, player, hand, itemStack, hitResult));
             if (blockItemState != null) {
                 level.setBlock(pos, snowable.setSnowy(blockItemState, state.getValue(ArcticSnowLayerBlock.LAYERS)), 1 | 2);
+                blockItemState.getBlock().setPlacedBy(level, pos, blockItemState, player, itemStack);
                 level.playSound(null, pos, blockItem.getBlock().getSoundType(blockItemState, level, pos, player).getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 return InteractionResult.SUCCESS;
             }

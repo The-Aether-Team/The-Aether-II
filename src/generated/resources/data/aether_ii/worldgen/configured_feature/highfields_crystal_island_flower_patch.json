@@ -44,6 +44,24 @@
         },
         {
           "data": {
+            "Name": "aether_ii:pink_swingtip",
+            "Properties": {
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "aether_ii:rouge_tulips",
+            "Properties": {
+              "snow_layers": "0"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
             "Name": "aether_ii:blueberry_bush",
             "Properties": {
               "waterlogged": "false"

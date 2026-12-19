@@ -9,11 +9,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=1": [
@@ -25,11 +41,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=2": [
@@ -41,11 +73,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=3": [
@@ -57,11 +105,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=4": [
@@ -73,11 +137,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=5": [
@@ -89,11 +169,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=6": [
@@ -105,11 +201,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=7": [
@@ -121,11 +233,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ],
     "snow_layers=8": [
@@ -137,11 +265,27 @@
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
         "y": 180
       },
       {
         "model": "aether_ii:block/satival_shoot_snowy_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/satival_shoot_snowy_mirrored",
+        "y": 270
       }
     ]
   }

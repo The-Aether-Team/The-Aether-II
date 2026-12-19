@@ -861,7 +861,7 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
 
         Variant normal = plainModel(provider.create(block, this.modelOutput));
         Variant mirrored = plainModel(mirroredProvider.create(block, this.modelOutput));
-        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, createRotatedVariants(normal, mirrored)));
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, variants(normal, mirrored, normal.with(Y_ROT_90), mirrored.with(Y_ROT_90), normal.with(Y_ROT_180), mirrored.with(Y_ROT_180), normal.with(Y_ROT_270), mirrored.with(Y_ROT_270))));
 
         MultiVariant crossPot = plainVariant(potTemplate.create(pot, AetherIITextureMappings.asymmetricalCross(block), this.modelOutput));
         this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pot, crossPot));
@@ -878,14 +878,31 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
         Variant mirroredSnowy = plainModel(mirroredTemplate.createWithSuffix(block, "_snowy", AetherIITextureMappings.asymmetricalCrossTinted(block, true), this.modelOutput));
         this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(AetherFlowerBlock.SNOW_LAYERS).generate((property) -> {
             if (property > 0) {
-                return createRotatedVariants(normalSnowy, mirroredSnowy);
+                return variants(normalSnowy, mirroredSnowy, normalSnowy.with(Y_ROT_90), mirroredSnowy.with(Y_ROT_90), normalSnowy.with(Y_ROT_180), mirroredSnowy.with(Y_ROT_180), normalSnowy.with(Y_ROT_270), mirroredSnowy.with(Y_ROT_270));
             } else {
-                return createRotatedVariants(normal, mirrored);
+                return variants(normal, mirrored, normal.with(Y_ROT_90), mirrored.with(Y_ROT_90), normal.with(Y_ROT_180), mirrored.with(Y_ROT_180), normal.with(Y_ROT_270), mirrored.with(Y_ROT_270));
             }
         })));
 
         MultiVariant crossPot = plainVariant(potTemplate.create(pot, AetherIITextureMappings.asymmetricalCrossTinted(block, false), this.modelOutput));
         this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pot, crossPot));
+    }
+
+    public void createAsymmetricalTallFlowerWithDefaultItem(Block block, ModelTemplate template, ModelTemplate mirroredTemplate) {
+        this.registerSimpleFlatItemModel(block.asItem());
+
+        Variant bottom = plainModel(template.createWithSuffix(block, "_bottom", AetherIITextureMappings.asymmetricalCrossTall(block, "_bottom"), this.modelOutput));
+        Variant bottomMirrored = plainModel(mirroredTemplate.createWithSuffix(block, "_bottom", AetherIITextureMappings.asymmetricalCrossTall(block, "_bottom"), this.modelOutput));
+        Variant top = plainModel(template.createWithSuffix(block, "_top", AetherIITextureMappings.asymmetricalCrossTall(block, "_top"), this.modelOutput));
+        Variant topMirrored = plainModel(mirroredTemplate.createWithSuffix(block, "_top", AetherIITextureMappings.asymmetricalCrossTall(block, "_top"), this.modelOutput));
+
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(AetherTallFlowerBlock.HALF).generate((property) -> {
+            if (property == DoubleBlockHalf.LOWER) {
+                return variants(bottom, bottomMirrored, bottom.with(Y_ROT_90), bottomMirrored.with(Y_ROT_90), bottom.with(Y_ROT_180), bottomMirrored.with(Y_ROT_180), bottom.with(Y_ROT_270), bottomMirrored.with(Y_ROT_270));
+            } else {
+                return variants(top, topMirrored, top.with(Y_ROT_90), topMirrored.with(Y_ROT_90), top.with(Y_ROT_180), topMirrored.with(Y_ROT_180), top.with(Y_ROT_270), topMirrored.with(Y_ROT_270));
+            }
+        })));
     }
 
     public void createLilichime(Block block, Block pot) {
@@ -923,6 +940,47 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
         })).with(ROTATION_HORIZONTAL_FACING));
 
         MultiVariant crossPot = plainVariant(AetherIIModelTemplates.POTTED_PLURACIAN.create(pot, AetherIITextureMappings.pluracian(block, false), this.modelOutput));
+        this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pot, crossPot));
+    }
+
+    public void createGoldshoot(Block block, Block pot) {
+        Identifier itemLocation = ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(block.asItem()),
+                TextureMapping.layered(TextureMapping.getItemTexture(block.asItem(), "_stem"), TextureMapping.getItemTexture(block.asItem())), this.modelOutput);
+        this.registerSimpleTintedItemModel(block, itemLocation, ItemModelUtils.constantTint(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue()));
+
+        MultiVariant goldshoot1 = plainVariant(AetherIIModelTemplates.GOLDSHOOT_1.createWithSuffix(block, "_1", AetherIITextureMappings.tintedFlower(block, false), this.modelOutput));
+        MultiVariant goldshoot2 = plainVariant(AetherIIModelTemplates.GOLDSHOOT_2.createWithSuffix(block, "_2", AetherIITextureMappings.tintedFlower(block, false), this.modelOutput));
+        MultiVariant goldshoot3 = plainVariant(AetherIIModelTemplates.GOLDSHOOT_3.createWithSuffix(block, "_3", AetherIITextureMappings.tintedFlower(block, false), this.modelOutput));
+        MultiVariant goldshoot1Snowy = plainVariant(AetherIIModelTemplates.GOLDSHOOT_1.createWithSuffix(block, "_1_snowy", AetherIITextureMappings.tintedFlower(block, true), this.modelOutput));
+        MultiVariant goldshoot2Snowy = plainVariant(AetherIIModelTemplates.GOLDSHOOT_2.createWithSuffix(block, "_2_snowy", AetherIITextureMappings.tintedFlower(block, true), this.modelOutput));
+        MultiVariant goldshoot3Snowy = plainVariant(AetherIIModelTemplates.GOLDSHOOT_3.createWithSuffix(block, "_3_snowy", AetherIITextureMappings.tintedFlower(block, true), this.modelOutput));
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(FacingCountFlowerBlock.AMOUNT, FacingCountFlowerBlock.SNOW_LAYERS).generate((amount, snow) -> {
+            if (snow > 0) {
+                return switch (amount) {
+                    case 3 -> goldshoot3Snowy;
+                    case 2 -> goldshoot2Snowy;
+                    default -> goldshoot1Snowy;
+                };
+            } else {
+                return switch (amount) {
+                    case 3 -> goldshoot3;
+                    case 2 -> goldshoot2;
+                    default -> goldshoot1;
+                };
+            }
+        })).with(ROTATION_HORIZONTAL_FACING));
+
+        MultiVariant crossPot = plainVariant(AetherIIModelTemplates.POTTED_GOLDSHOOT.create(pot, AetherIITextureMappings.tintedFlowerPot(block, false), this.modelOutput));
+        this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pot, crossPot));
+    }
+
+    public void createNestEgg(Block block, Block pot) {
+        this.registerSimpleFlatItemModel(block);
+
+        MultiVariant normal = plainVariant(AetherIIModelTemplates.NEST_EGG.create(block, AetherIITextureMappings.nestEgg(block), this.modelOutput));
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, normal));
+
+        MultiVariant crossPot = plainVariant(AetherIIModelTemplates.POTTED_NEST_EGG.create(pot, AetherIITextureMappings.nestEggPot(block), this.modelOutput));
         this.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pot, crossPot));
     }
 
@@ -977,6 +1035,22 @@ public class AetherIIBlockModelSubProvider extends BlockModelGenerators {
 
         MultiVariant potModel = plainVariant(AetherIIModelTemplates.TEMPLATE_TINTED_FLOWER_POT.create(potted, AetherIITextureMappings.tintedFlowerPot(block, false), this.modelOutput));
         this.blockStateOutput.accept(createSimpleBlock(potted, potModel));
+    }
+
+    public void createAetherTallFlower(Block block) {
+        Identifier itemLocation = ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(block.asItem(), "_top"), TextureMapping.layered(TextureMapping.getBlockTexture(block, "_stem_top"), TextureMapping.getBlockTexture(block, "_top")), this.modelOutput);
+        this.registerSimpleTintedItemModel(block, itemLocation, ItemModelUtils.constantTint(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue()));
+
+        MultiVariant bottom = plainVariant(AetherIIModelTemplates.TEMPLATE_TINTED_FLOWER.createWithSuffix(block, "_bottom", AetherIITextureMappings.tintedFlowerTall(block, "_bottom"), this.modelOutput));
+        MultiVariant top = plainVariant(AetherIIModelTemplates.TEMPLATE_TINTED_FLOWER.createWithSuffix(block, "_top", AetherIITextureMappings.tintedFlowerTall(block, "_top"), this.modelOutput));
+
+        this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(AetherTallFlowerBlock.HALF).generate((property) -> {
+            if (property == DoubleBlockHalf.LOWER) {
+                return bottom;
+            } else {
+                return top;
+            }
+        })));
     }
 
     public void createAetherBush() {
