@@ -1678,6 +1678,7 @@
   "subtitles.aether_ii.entity.cockatrice.shoot": "Cockatrice shoots",
   "subtitles.aether_ii.entity.detonation_sentry.beep": "Detonation Sentry beeps",
   "subtitles.aether_ii.entity.detonation_sentry.death": "Detonation Sentry dies",
+  "subtitles.aether_ii.entity.detonation_sentry.explosion": "Detonation Sentry Explosion",
   "subtitles.aether_ii.entity.detonation_sentry.hurt": "Detonation Sentry hurts",
   "subtitles.aether_ii.entity.detonation_sentry.jump": "Detonation Sentry squishes",
   "subtitles.aether_ii.entity.detonation_sentry.squish": "Detonation Sentry squishes",

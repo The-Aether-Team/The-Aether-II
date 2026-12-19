@@ -2392,6 +2392,7 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addSubtitle("entity", "detonation_sentry.jump", "Detonation Sentry squishes");
         this.addSubtitle("entity", "detonation_sentry.squish", "Detonation Sentry squishes");
         this.addSubtitle("entity", "detonation_sentry.beep", "Detonation Sentry beeps");
+        this.addSubtitle("entity", "detonation_sentry.explosion", "Detonation Sentry Explosion");
 
         this.addSubtitle("entity", "slider.awaken", "Slider awakens");
         this.addSubtitle("entity", "slider.ambient", "Slider drones");

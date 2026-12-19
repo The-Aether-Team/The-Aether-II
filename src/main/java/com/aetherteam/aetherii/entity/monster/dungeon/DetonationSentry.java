@@ -9,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -32,11 +31,10 @@ public class DetonationSentry extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> DATA_IS_IGNITED = SynchedEntityData.defineId(DetonationSentry.class, EntityDataSerializers.BOOLEAN);
 
     private static final float EXPLOSION_RADIUS = 2.0F;
-    public static final int MAX_TIMER = 60;
+    public static final int MAX_TIMER = 55;
     private int oldTimer;
     private int timer;
     private float timeSpotted = 0.0F;
-    private boolean playSound;
     public AnimationState explosionAnimationState = new AnimationState();
 
     public DetonationSentry(EntityType<? extends DetonationSentry> type, Level level) {
@@ -90,20 +88,11 @@ public class DetonationSentry extends PathfinderMob {
             this.oldTimer = this.timer;
             if (this.isIgnited()) {
                 this.timer += 1;
-                float flickerInterval = Mth.sin(Mth.square(this.timer) / 50.0F);
-                if (flickerInterval < 0) {
-                    if (this.playSound) {
-                        this.playSound(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_BEEP.value(), 1.0F, 1.0F);
-                        this.playSound = false;
-                    }
-                } else {
-                    this.playSound = true;
-                }
             }
             if (this.timer < 0) {
                 this.timer = 0;
             }
-            if (this.timer > MAX_TIMER - 12) {
+            if (this.timer > MAX_TIMER - 17) {
                 this.explosionAnimationState.startIfStopped(this.tickCount);
             }
 
@@ -138,7 +127,7 @@ public class DetonationSentry extends PathfinderMob {
     protected void explodeAt() {
         if (this.isAwake() && this.isAlive()) {
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), EXPLOSION_RADIUS, Level.ExplosionInteraction.NONE);
-            this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.0F, 0.2F * (this.getRandom().nextFloat() - this.getRandom().nextFloat()) + 1);
+            this.playSound(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_EXPLOSION.value(), 1.0F, 0.2F * (this.getRandom().nextFloat() - this.getRandom().nextFloat()) + 1);
             if (this.level() instanceof ServerLevel level) {
                 level.broadcastEntityEvent(this, (byte) 70);
                 level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0.0, 0.0, 0.0, 0.5);
@@ -222,6 +211,7 @@ public class DetonationSentry extends PathfinderMob {
 
     public void ignite() {
         this.entityData.set(DATA_IS_IGNITED, true);
+        this.playSound(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_BEEP.get(), 1.0F, 1.0F);
     }
 
     @Override
