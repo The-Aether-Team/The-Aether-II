@@ -35,7 +35,10 @@ public class DetonationSentryEmissivesLayer extends EyesLayer<DetonationSentryRe
         RenderType timer;
 
         float sentryTimer = renderState.timer;
-        float flickerInterval = Mth.sin(Mth.square(sentryTimer) / 50.0F);
+        boolean middleFuseTime = sentryTimer > 10;
+        boolean isGoingExplosion = sentryTimer > DetonationSentry.MAX_TIMER - 10;
+
+        float flickerInterval = middleFuseTime ? isGoingExplosion ? -1 : Mth.sin(sentryTimer) * 2 : Mth.sin(sentryTimer) * 5;
         if (flickerInterval >= 0) {
             eye = EYE;
         } else {

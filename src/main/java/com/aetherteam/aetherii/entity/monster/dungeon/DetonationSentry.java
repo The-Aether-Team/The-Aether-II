@@ -31,7 +31,7 @@ public class DetonationSentry extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> DATA_IS_IGNITED = SynchedEntityData.defineId(DetonationSentry.class, EntityDataSerializers.BOOLEAN);
 
     private static final float EXPLOSION_RADIUS = 2.0F;
-    public static final int MAX_TIMER = 60;
+    public static final int MAX_TIMER = 55;
     private int oldTimer;
     private int timer;
     private float timeSpotted = 0.0F;
@@ -92,7 +92,7 @@ public class DetonationSentry extends PathfinderMob {
             if (this.timer < 0) {
                 this.timer = 0;
             }
-            if (this.timer > MAX_TIMER - 12) {
+            if (this.timer > MAX_TIMER - 17) {
                 this.explosionAnimationState.startIfStopped(this.tickCount);
             }
 
