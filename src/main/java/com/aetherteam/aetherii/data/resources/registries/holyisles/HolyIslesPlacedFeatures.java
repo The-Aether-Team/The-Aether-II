@@ -50,6 +50,9 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> UNDERWATER_ARCTIC_HOLYSTONE_BOULDER = createKey("underwater_arctic_holystone_boulder");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_LOGAN_ROCK = createKey("holystone_logan_rock");
     public static final ResourceKey<PlacedFeature> UNDERWATER_HOLYSTONE_LOGAN_ROCK = createKey("underwater_holystone_logan_rock");
+    public static final ResourceKey<PlacedFeature> OVERHANG_HOLYSTONE_LOGAN_ROCK = createKey("overhang_holystone_logan_rock");
+    public static final ResourceKey<PlacedFeature> ICESTONE_LOGAN_ROCK = createKey("icestone_logan_rock");
+    public static final ResourceKey<PlacedFeature> OVERHANG_ICESTONE_LOGAN_ROCK = createKey("overhang_icestone_logan_rock");
     public static final ResourceKey<PlacedFeature> FALLEN_SKYROOT_LOG = createKey("fallen_skyroot_log");
     public static final ResourceKey<PlacedFeature> FALLEN_WISPROOT_LOG = createKey("fallen_wisproot_log");
     public static final ResourceKey<PlacedFeature> MOA_NEST = createKey("moa_nest");
@@ -429,8 +432,8 @@ public class HolyIslesPlacedFeatures {
                 CountPlacement.of(8),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
-                new PerlinNoiseFilter(AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_LOGAN_STONE_DISTRIBUTION), 0.45F, 1.5F),
-                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.replaceable(), BlockPredicate.noFluid())),
+                new PerlinNoiseFilter(AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_LOGAN_ROCK_DISTRIBUTION), 0.45F, 1.5F),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BOULDER), BlockPredicate.replaceable(), BlockPredicate.noFluid())),
                 BiomeFilter.biome()
         );
         register(
@@ -442,6 +445,38 @@ public class HolyIslesPlacedFeatures {
                 InSquarePlacement.spread(),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BOULDER), BlockPredicate.matchesBlocks(Blocks.WATER))),
                 RandomOffsetPlacement.vertical(UniformInt.of(0, 1)),
+                BiomeFilter.biome()
+        );
+        register(
+                context,
+                OVERHANG_HOLYSTONE_LOGAN_ROCK,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_LOGAN_ROCK),
+                CountPlacement.of(2),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                RandomOffsetPlacement.vertical(ConstantInt.of(-4)),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.AETHER_GROUND_BLOCKS)), BlockPredicate.alwaysTrue(), 24),
+                BiomeFilter.biome()
+        );
+        register(
+                context, ICESTONE_LOGAN_ROCK,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICESTONE_LOGAN_ROCK),
+                CountPlacement.of(8),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                new PerlinNoiseFilter(AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_LOGAN_ROCK_DISTRIBUTION), 0.45F, 1.5F),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BOULDER), BlockPredicate.replaceable(), BlockPredicate.noFluid())),
+                BiomeFilter.biome()
+        );
+        register(
+                context,
+                OVERHANG_ICESTONE_LOGAN_ROCK,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ICESTONE_LOGAN_ROCK),
+                CountPlacement.of(2),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_TOP_SOLID,
+                RandomOffsetPlacement.vertical(ConstantInt.of(-4)),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.AETHER_GROUND_BLOCKS)), BlockPredicate.alwaysTrue(), 24),
                 BiomeFilter.biome()
         );
         register(

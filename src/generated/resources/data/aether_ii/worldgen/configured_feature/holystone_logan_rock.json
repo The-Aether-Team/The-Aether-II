@@ -5,7 +5,15 @@
       "max_inclusive": 16,
       "min_inclusive": 6
     },
+    "decoration_feature": {
+      "feature": "aether_ii:holystone_rocks",
+      "placement": []
+    },
     "incline_factor": 0.15,
+    "moss_feature": {
+      "feature": "aether_ii:bryalinn_moss_floor_logan_rock",
+      "placement": []
+    },
     "noise": "aether_ii:holy_isles/environmental/holystone_formation",
     "scatter_factor": 0.15,
     "state": {
@@ -28,6 +36,6 @@
         }
       ]
     },
-    "valid_blocks": "aether_ii:ferrosite_spike_generates_on"
+    "valid_blocks": "aether_ii:supports_boulder"
   }
 }

@@ -16,7 +16,7 @@
       "type": "aether_ii:perlin_noise_filter",
       "max": 1.5,
       "min": 0.45,
-      "noise": "aether_ii:holy_isles/environmental/logan_stone_distribution"
+      "noise": "aether_ii:holy_isles/environmental/logan_rock_distribution"
     },
     {
       "type": "minecraft:block_predicate_filter",
@@ -30,7 +30,7 @@
               -1,
               0
             ],
-            "tag": "aether_ii:supports_aether_plant"
+            "tag": "aether_ii:supports_boulder"
           },
           {
             "type": "minecraft:replaceable"

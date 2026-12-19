@@ -427,7 +427,8 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.COARSE_AETHER_DIRT.get(),
                 AetherIIBlocks.SHIMMERING_SILT.get(),
                 AetherIIBlocks.HOLYSTONE.get(),
-                AetherIIBlocks.MOSSY_HOLYSTONE.get()
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                AetherIIBlocks.ICESTONE.get()
         );
         this.tag(AetherIITags.Blocks.ARCTIC_ICE_REPLACEABLE).add(
                 AetherIIBlocks.HOLYSTONE.get()

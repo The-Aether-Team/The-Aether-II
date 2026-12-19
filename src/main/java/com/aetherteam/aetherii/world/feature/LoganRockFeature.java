@@ -1,22 +1,18 @@
 package com.aetherteam.aetherii.world.feature;
 
-import com.aetherteam.aetherii.data.resources.registries.holyisles.HolyIslesConfiguredFeatures;
 import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.LoganRockConfiguration;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 public class LoganRockFeature extends Feature<LoganRockConfiguration> {
@@ -74,12 +70,10 @@ public class LoganRockFeature extends Feature<LoganRockConfiguration> {
 
                     if (level.getBlockState(position.above()).isAir()) {
                         if (context.random().nextFloat() < 0.15) {
-                            ConfiguredFeature<?, ?> rocks = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS).orElse(null)).value();
-                            rocks.place(level, context.chunkGenerator(), context.random(), position.above());
+                            config.decorationFeature().value().place(level, context.chunkGenerator(), context.random(), position.above());
                         }
                         if (context.random().nextFloat() < 0.066) {
-                            ConfiguredFeature<?, ?> moss = Objects.requireNonNull(level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(HolyIslesConfiguredFeatures.BRYALINN_MOSS_FLOOR_LOGAN_ROCK).orElse(null)).value();
-                            moss.place(level, context.chunkGenerator(), context.random(), position);
+                            config.mossFeature().value().place(level, context.chunkGenerator(), context.random(), position);
                         }
                     }
                 }
