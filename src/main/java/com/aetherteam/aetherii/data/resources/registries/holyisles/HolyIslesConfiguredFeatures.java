@@ -102,6 +102,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_HEDGE = createKey("aether_bush_hedge");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_BUSH = createKey("skyroot_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISPTOP_BUSH = createKey("wisptop_bush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREATROOT_BUSH = createKey("greatroot_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREATBOA_BUSH = createKey("greatboa_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_BUSH_PATCH = createKey("blueberry_bush_patch");
 
@@ -113,6 +114,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWERS = createKey("magnetic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWERS = createKey("arctic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_HOLPUPEA = createKey("arctic_holpupea");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
@@ -560,6 +562,13 @@ public class HolyIslesConfiguredFeatures {
                 new AetherBushFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
                 new TwoLayersFeatureSize(0, 0, 0))
                 .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
+        register(context, GREATROOT_BUSH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get()),
+                new StraightTrunkPlacer(1, 0, 0),
+                BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get()),
+                new AetherBushFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
+                new TwoLayersFeatureSize(0, 0, 0))
+                .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
         register(context, GREATBOA_BUSH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get()),
                 new StraightTrunkPlacer(1, 0, 0),
@@ -657,8 +666,7 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.LILICHIME.get().defaultBlockState(),
                                         AetherIIBlocks.PLURACIAN.get().defaultBlockState(),
                                         AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.CYAN_REEDS.get().defaultBlockState()
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState()
                                 )
                         )
                 )
@@ -667,6 +675,11 @@ public class HolyIslesConfiguredFeatures {
         register(context, MAGNETIC_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+        );
+        register(context, VIOLET_HIGHWOODS_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.3F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
         );
         register(context, ARCTIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
