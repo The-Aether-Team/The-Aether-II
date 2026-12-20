@@ -7,9 +7,9 @@
     },
     "features": [
       {
-        "chance": 0.3,
+        "chance": 0.2,
         "feature": {
-          "feature": "aether_ii:magnetic_goldshoot",
+          "feature": "aether_ii:phygtail",
           "placement": []
         }
       }
