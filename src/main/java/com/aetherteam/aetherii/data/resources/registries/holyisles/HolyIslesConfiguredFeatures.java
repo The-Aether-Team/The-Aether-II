@@ -592,17 +592,21 @@ public class HolyIslesConfiguredFeatures {
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
                                 5432L,
-                                new NormalNoise.NoiseParameters(0, 1.0),
-                                0.1F,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
                                 List.of(
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
                                         AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.TARABLOOM.get().defaultBlockState()
                                 )
                         )
@@ -610,6 +614,55 @@ public class HolyIslesConfiguredFeatures {
         ));
         register(context, VERDANT_WOODS_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
+//                        new DualNoiseProvider(
+//                                new InclusiveRange<>(1, 4),
+//                                new NormalNoise.NoiseParameters(-5, 1.0),
+//                                0.75F,
+//                                2345L,
+//                                new NormalNoise.NoiseParameters(-2, 1.0),
+//                                0.5F,
+//                                List.of(
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState()
+//
+//
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState()
+//
+//                                        AetherIIBlocks.RED_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.ORANGE_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.YELLOW_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.LIME_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.LIGHT_BLUE_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.BLUE_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.PURPLE_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.MAGENTA_CLOUDWOOL.get().defaultBlockState()
+//                                )
+//                        )
                         new NoiseProvider(
                                 2345L,
                                 new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
