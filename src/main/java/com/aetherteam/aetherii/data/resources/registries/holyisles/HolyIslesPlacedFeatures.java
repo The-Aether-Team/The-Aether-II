@@ -101,9 +101,14 @@ public class HolyIslesPlacedFeatures {
     public static final ResourceKey<PlacedFeature> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
     public static final ResourceKey<PlacedFeature> SHROUDED_FOREST_FLOWER_PATCH = createKey("shrouded_forest_flower_patch");
     public static final ResourceKey<PlacedFeature> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
-    public static final ResourceKey<PlacedFeature> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
+    public static final ResourceKey<PlacedFeature> MAGNETIC_SCAR_FLOWER_PATCH = createKey("magnetic_scar_flower_patch");
+    public static final ResourceKey<PlacedFeature> TURQUOISE_FOREST_FLOWER_PATCH = createKey("turquoise_forest_flower_patch");
+    public static final ResourceKey<PlacedFeature> GLISTENING_SWAMP_FLOWER_PATCH = createKey("glistening_swamp_flower_patch");
     public static final ResourceKey<PlacedFeature> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
-    public static final ResourceKey<PlacedFeature> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
+    public static final ResourceKey<PlacedFeature> FRIGID_SIERRA_FLOWER_PATCH = createKey("frigid_sierra_flower_patch");
+    public static final ResourceKey<PlacedFeature> ENDURING_WOODLAND_FLOWER_PATCH = createKey("enduring_woodland_flower_patch");
+    public static final ResourceKey<PlacedFeature> FROZEN_LAKES_FLOWER_PATCH = createKey("frozen_lakes_flower_patch");
+    public static final ResourceKey<PlacedFeature> SHEER_TUNDRA_FLOWER_PATCH = createKey("sheer_tundra_flower_patch");
     public static final ResourceKey<PlacedFeature> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<PlacedFeature> SWAMP_MAGNETIC_SHROOM_PATCH = createKey("swamp_magnetic_shroom_patch");
     public static final ResourceKey<PlacedFeature> MYCELIAL_MAGNETIC_SHROOM_PATCH = createKey("mycelial_magnetic_shroom_patch");
@@ -879,8 +884,28 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.ofTriangle(8, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
         );
-        register(context, MAGNETIC_FLOWER_PATCH,
-                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_FLOWER_PATCH),
+        register(context, MAGNETIC_SCAR_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_SCAR_FLOWER_PATCH),
+                NoiseThresholdCountPlacement.of(0.8, 1, 3),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                CountPlacement.of(40),
+                RandomOffsetPlacement.ofTriangle(8, 3),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, TURQUOISE_FOREST_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.TURQUOISE_FOREST_FLOWER_PATCH),
+                NoiseThresholdCountPlacement.of(0.8, 1, 3),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                CountPlacement.of(40),
+                RandomOffsetPlacement.ofTriangle(8, 3),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, GLISTENING_SWAMP_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.GLISTENING_SWAMP_FLOWER_PATCH),
                 NoiseThresholdCountPlacement.of(0.8, 1, 3),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
@@ -899,8 +924,38 @@ public class HolyIslesPlacedFeatures {
                 RandomOffsetPlacement.ofTriangle(8, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
         );
-        register(context, ARCTIC_FLOWER_PATCH,
-                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_FLOWER_PATCH),
+        register(context, FRIGID_SIERRA_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FRIGID_SIERRA_FLOWER_PATCH),
+                NoiseThresholdCountPlacement.of(0.8, 1, 3),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                CountPlacement.of(40),
+                RandomOffsetPlacement.ofTriangle(8, 3),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, ENDURING_WOODLAND_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ENDURING_WOODLAND_FLOWER_PATCH),
+                NoiseThresholdCountPlacement.of(0.8, 1, 3),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                CountPlacement.of(40),
+                RandomOffsetPlacement.ofTriangle(8, 3),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, FROZEN_LAKES_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FROZEN_LAKES_FLOWER_PATCH),
+                NoiseThresholdCountPlacement.of(0.8, 1, 3),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
+                BiomeFilter.biome(),
+                CountPlacement.of(40),
+                RandomOffsetPlacement.ofTriangle(8, 3),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+        );
+        register(context, SHEER_TUNDRA_FLOWER_PATCH,
+                configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHEER_TUNDRA_FLOWER_PATCH),
                 NoiseThresholdCountPlacement.of(0.8, 1, 3),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,

@@ -9,7 +9,13 @@
     "aether_ii:verdant_woods_flower_patch",
     "aether_ii:shroudest_forest_flower_patch",
     "aether_ii:shimmering_basin_flower_patch",
-    "aether_ii:magnetic_flower_patch",
-    "aether_ii:arctic_flower_patch"
+    "aether_ii:magnetic_scar_flower_patch",
+    "aether_ii:turquoise_forest_flower_patch",
+    "aether_ii:glistening_swamp_flower_patch",
+    "aether_ii:violet_highwoods_flower_patch",
+    "aether_ii:frigid_sierra_flower_patch",
+    "aether_ii:enduring_woodland_flower_patch",
+    "aether_ii:frozen_lakes_flower_patch",
+    "aether_ii:sheer_tundra_flower_patch"
   ]
 }

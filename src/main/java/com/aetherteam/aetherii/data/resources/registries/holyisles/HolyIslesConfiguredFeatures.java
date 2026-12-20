@@ -113,11 +113,16 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWERS = createKey("magnetic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SCAR_FLOWER_PATCH = createKey("magnetic_scar_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TURQUOISE_FOREST_FLOWER_PATCH = createKey("turquoise_forest_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWER_PATCH = createKey("glistening_swamp_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWERS = createKey("arctic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_HOLPUPEA = createKey("arctic_holpupea");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRIGID_SIERRA_FLOWER_PATCH = createKey("frigid_sierra_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_FLOWER_PATCH = createKey("enduring_woodland_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_LAKES_FLOWER_PATCH = createKey("frozen_lakes_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHEER_TUNDRA_FLOWER_PATCH = createKey("sheer_tundra_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_FLOWER_PATCH = createKey("bryalinn_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_BLOCK_PATCH = createKey("ferrosite_pillar_block_patch");
@@ -730,7 +735,17 @@ public class HolyIslesConfiguredFeatures {
                 )
         );
         register(context, MAGNETIC_GOLDSHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(goldshoot)));
-        register(context, MAGNETIC_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+        register(context, MAGNETIC_SCAR_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+        );
+        register(context, TURQUOISE_FOREST_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+        );
+        register(context, GLISTENING_SWAMP_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
@@ -762,7 +777,22 @@ public class HolyIslesConfiguredFeatures {
                 )
         );
         register(context, ARCTIC_HOLPUPEA, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)));
-        register(context, ARCTIC_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+        register(context, FRIGID_SIERRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+        );
+        register(context, ENDURING_WOODLAND_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+        );
+        register(context, FROZEN_LAKES_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+        );
+        register(context, SHEER_TUNDRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))

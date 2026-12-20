@@ -29,8 +29,14 @@ public class AetherIIFeatureTagData extends KeyTagProvider<ConfiguredFeature<?, 
                 HolyIslesConfiguredFeatures.VERDANT_WOODS_FLOWER_PATCH,
                 HolyIslesConfiguredFeatures.SHROUDED_FOREST_FLOWER_PATCH,
                 HolyIslesConfiguredFeatures.SHIMMERING_BASIN_FLOWER_PATCH,
-                HolyIslesConfiguredFeatures.MAGNETIC_FLOWER_PATCH,
-                HolyIslesConfiguredFeatures.ARCTIC_FLOWER_PATCH
+                HolyIslesConfiguredFeatures.MAGNETIC_SCAR_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.TURQUOISE_FOREST_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.GLISTENING_SWAMP_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.VIOLET_HIGHWOODS_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.FRIGID_SIERRA_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.ENDURING_WOODLAND_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.FROZEN_LAKES_FLOWER_PATCH,
+                HolyIslesConfiguredFeatures.SHEER_TUNDRA_FLOWER_PATCH
         );
     }
 }
