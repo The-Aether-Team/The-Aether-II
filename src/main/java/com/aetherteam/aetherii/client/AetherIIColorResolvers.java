@@ -14,7 +14,9 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.RandomSupport;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -79,7 +81,7 @@ public class AetherIIColorResolvers {
 
         event.register(List.of(
                 foliageColor(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue(), GRASS_COLORS)
-        ), AetherIIBlocks.AETHER_FERN.get(), AetherIIBlocks.POTTED_AETHER_FERN.get());
+        ), AetherIIBlocks.AETHER_FERN.get(), AetherIIBlocks.POTTED_AETHER_FERN.get(), AetherIIBlocks.PINK_BELLS.get());
 
         event.register(List.of(
                         snowyFoliageColor(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue(), GRASS_COLORS)
@@ -99,14 +101,13 @@ public class AetherIIColorResolvers {
                 AetherIIBlocks.SPIKESPRING.get(), AetherIIBlocks.POTTED_SPIKESPRING.get(),
                 AetherIIBlocks.PIROUETTE.get(), AetherIIBlocks.POTTED_PIROUETTE.get(),
                 AetherIIBlocks.NEVERBLOOM.get(), AetherIIBlocks.POTTED_NEVERBLOOM.get(),
-                AetherIIBlocks.PINK_BELLS.get(),
                 AetherIIBlocks.VALKYRIE_SPROUT.get());
 
         event.register(List.of(
-                foliageColor(AetherIIEnvironmentAttributes.AETHER_BUSH_COLOR.get().defaultValue(), AETHER_BUSH_COLORS)
+                bushColor(AetherIIEnvironmentAttributes.AETHER_BUSH_COLOR.get().defaultValue(), AETHER_BUSH_COLORS)
         ), AetherIIBlocks.AETHER_BUSH.get(), AetherIIBlocks.POTTED_AETHER_BUSH.get());
         event.register(List.of(
-                foliageColor(AetherIIEnvironmentAttributes.BLUEBERRY_BUSH_COLOR.get().defaultValue(), BLUEBERRY_BUSH_COLORS)
+                bushColor(AetherIIEnvironmentAttributes.BLUEBERRY_BUSH_COLOR.get().defaultValue(), BLUEBERRY_BUSH_COLORS)
         ), AetherIIBlocks.BLUEBERRY_BUSH_STEM.get(), AetherIIBlocks.BLUEBERRY_BUSH.get(), AetherIIBlocks.POTTED_BLUEBERRY_BUSH_STEM.get(), AetherIIBlocks.POTTED_BLUEBERRY_BUSH.get());
     }
 
@@ -181,6 +182,9 @@ public class AetherIIColorResolvers {
             }
 
             public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+                if (state.hasProperty(DoublePlantBlock.HALF) && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
+                    pos = pos.below();
+                }
                 BlockState belowState = level.getBlockState(pos.below());
                 if (belowState.is(AetherIIBlocks.BRYALINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.BRYALINN) {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_BRYALINN, BRYALINN_COLOR);
@@ -192,6 +196,32 @@ public class AetherIIColorResolvers {
                     return getAverageColor(level, pos, FOLIAGE_COLORS_ENCHANTED_GRASS, ENCHANTED_GRASS_COLOR);
                 }
                 return getAverageColor(level, pos, resolver, defaultColor);
+            }
+        };
+    }
+
+    public static BlockTintSource bushColor(int defaultColor, ColorResolver resolver) {
+        return new BlockTintSource() {
+            public int color(BlockState state) {
+                return defaultColor;
+            }
+
+            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+                BlockState belowState = level.getBlockState(pos.below());
+                if (belowState.is(state.getBlock())) {
+                    return this.colorInWorld(state, level, pos.below());
+                } else {
+                    if (belowState.is(AetherIIBlocks.BRYALINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.BRYALINN) {
+                        return getAverageColor(level, pos, FOLIAGE_COLORS_BRYALINN, BRYALINN_COLOR);
+                    } else if (belowState.is(AetherIIBlocks.SHAYELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.SHAYELINN) {
+                        return getAverageColor(level, pos, FOLIAGE_COLORS_SHAYELINN, SHAYELINN_COLOR);
+                    } else if (belowState.is(AetherIIBlocks.AMBRELINN_MOSS_BLOCK) || belowState.getValueOrElse(AetherLeavesBlock.MOSSY, AetherIIBlockStateProperties.Mossy.NONE) == AetherIIBlockStateProperties.Mossy.AMBRELINN) {
+                        return getAverageColor(level, pos, FOLIAGE_COLORS_AMBRELINN, AMBRELINN_COLOR);
+                    } else if (belowState.is(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK)) {
+                        return getAverageColor(level, pos, FOLIAGE_COLORS_ENCHANTED_GRASS, ENCHANTED_GRASS_COLOR);
+                    }
+                    return getAverageColor(level, pos, resolver, defaultColor);
+                }
             }
         };
     }
