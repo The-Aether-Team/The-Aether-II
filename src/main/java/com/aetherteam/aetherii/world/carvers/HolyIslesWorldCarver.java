@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.carver.CarvingContext;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
@@ -237,7 +238,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
     protected boolean carveBlock(CarvingContext context, HolyIslesCarverConfiguration configuration, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> biomeGetter, CarvingMask mask, BlockPos.MutableBlockPos blockPos, BlockPos.MutableBlockPos helperPos, Aquifer aquifer, MutableBoolean hasGrass) {
         NormalNoise hestveilNoise = context.randomState().getOrCreateNoise(configuration.hestveilNoise);
         BlockState blockState = chunk.getBlockState(blockPos);
-        if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration)) {
+        if (!this.canReplaceBlock(configuration, blockState) && !isDebugEnabled(configuration) || context.randomState().router().ridges().compute(new DensityFunction.SinglePointContext(blockPos.getX(), blockPos.getY(), blockPos.getZ())) > 0.3) {
             return false;
         } else {
             BlockState state = this.getCarveState(context, configuration, blockPos, aquifer);
