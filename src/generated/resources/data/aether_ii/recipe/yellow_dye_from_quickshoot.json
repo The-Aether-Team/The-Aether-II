@@ -1,11 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "green_dye",
+  "group": "yellow_dye",
   "ingredients": [
     "aether_ii:quickshoot"
   ],
   "result": {
-    "id": "minecraft:green_dye"
+    "id": "minecraft:yellow_dye"
   }
 }

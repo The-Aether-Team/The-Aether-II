@@ -2493,7 +2493,7 @@ public class AetherIIRecipeData extends AetherIIRecipeProvider {
         this.oneToOneConversionRecipe(Items.PURPLE_DYE, AetherIIBlocks.PURPLE_SWINGTIP, "purple_dye");
         this.oneToOneConversionRecipe(Items.LIGHT_BLUE_DYE, AetherIIBlocks.LILICHIME, "light_blue_dye");
         this.oneToOneConversionRecipe(Items.CYAN_DYE, AetherIIBlocks.PLURACIAN, "cyan_dye");
-        this.oneToOneConversionRecipe(Items.GREEN_DYE, AetherIIBlocks.QUICKSHOOT, "green_dye");
+        this.oneToOneConversionRecipe(Items.YELLOW_DYE, AetherIIBlocks.QUICKSHOOT, "yellow_dye");
         this.oneToOneConversionRecipe(Items.LIME_DYE, AetherIIBlocks.MINT_SWINGTIP, "lime_dye");
         this.oneToOneConversionRecipe(Items.YELLOW_DYE, AetherIIBlocks.GOLDSHOOT, "yellow_dye");
         this.oneToOneConversionRecipe(Items.WHITE_DYE, AetherIIBlocks.POASPROUT, "white_dye");
