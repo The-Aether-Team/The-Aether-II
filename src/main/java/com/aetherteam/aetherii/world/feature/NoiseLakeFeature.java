@@ -24,7 +24,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         BlockPos pos = context.origin();
         NoiseLakeConfiguration config = context.config();
 
-        DensityFunction lakeYOffset = config.lakeYOffsetNoise();
+        DensityFunction lakeYOffset = config.yOffsetNoise();
         DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
         lakeYOffset.mapAll(visitor);
 
@@ -43,11 +43,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
                 int height = (int) (config.height().minInclusive() + yOffset * -1);
                 BlockPos layerPos = new BlockPos(xCoord, height, zCoord);
 
-                if (!config.frozen()) {
-                    placeShore(context, layerPos);
-                }
-
-                placeShoreLayer(context, layerPos, noiseStartValue, 2.0);
+                placeShoreLayer(context, layerPos, noiseStartValue, 2.0, height);
                 placeLakeLayer(context, layerPos, 1, noiseStartValue + 0.025, 2.0);
                 placeLakeLayer(context, layerPos, 2, noiseStartValue + 0.04, 0.75);
                 placeLakeLayer(context, layerPos, 3, noiseStartValue + 0.045, 0.7);
@@ -69,9 +65,9 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         NoiseLakeConfiguration config = context.config();
         BlockPos pos = layerPos.below(offset);
 
-        DensityFunction lakeNoise = config.lakeNoise();
-        DensityFunction lakeFloorNoise = config.lakeFloorNoise();
-        DensityFunction lakeBarrierNoise = config.lakeBarrierNoise();
+        DensityFunction lakeNoise = config.noise();
+        DensityFunction lakeFloorNoise = config.floorNoise();
+        DensityFunction lakeBarrierNoise = config.barrierNoise();
 
         DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
 
@@ -112,13 +108,14 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
     }
 
     @SuppressWarnings("deprecation")
-    public void placeShoreLayer(FeaturePlaceContext<NoiseLakeConfiguration> context, BlockPos pos, double noiseValue, double floorNoiseValue) {
+    public void placeShoreLayer(FeaturePlaceContext<NoiseLakeConfiguration> context, BlockPos pos, double noiseValue, double floorNoiseValue, int height) {
         NoiseLakeConfiguration config = context.config();
 
-        DensityFunction lakeNoise = config.lakeNoise();
-        DensityFunction lakeFloorNoise = config.lakeFloorNoise();
-        DensityFunction lakeBarrierNoise = config.lakeBarrierNoise();
-        DensityFunction lakeWaterfallNoise = config.lakeWaterfallNoise();
+        DensityFunction lakeNoise = config.noise();
+        DensityFunction lakeFloorNoise = config.floorNoise();
+        DensityFunction lakeBarrierNoise = config.barrierNoise();
+        DensityFunction lakeWaterfallNoise = config.waterfallNoise();
+        DensityFunction lakeWaterfallLayerTransitionNoise = config.waterfallLayerTransitionNoise();
 
         DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
 
@@ -126,12 +123,16 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         lakeFloorNoise.mapAll(visitor);
         lakeBarrierNoise.mapAll(visitor);
         lakeWaterfallNoise.mapAll(visitor);
+        lakeWaterfallLayerTransitionNoise.mapAll(visitor);
 
         double density = lakeNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double floor = lakeFloorNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double barrier = lakeBarrierNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
         double waterfalls = lakeWaterfallNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), config.height().value()) : calculateShoreThickness(barrier, waterfalls, pos.getY(), config.height().value());
+        double waterfallsLayerTransition = lakeWaterfallLayerTransitionNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
+        double waterfallFrequencyDeterminer = context.level().getLevel().getChunkSource().randomState().router().barrierNoise().compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
+
+        int thickness = config.frozen() ? calculateThickness(barrier, pos.getY(), height) : calculateShoreThickness(barrier, waterfallFrequencyDeterminer, waterfalls, waterfallsLayerTransition, pos.getY(), height);
 
         // Determines the block to place at specific noise values
         WorldGenLevel level = context.level();
@@ -165,37 +166,11 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         }
     }
 
-    public void placeShore(FeaturePlaceContext<NoiseLakeConfiguration> context, BlockPos pos) {
-        NoiseLakeConfiguration config = context.config();
-
-        DensityFunction lakeNoise = config.lakeNoise();
-        DensityFunction shoreNoise = config.shoreNoise();
-
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
-
-        lakeNoise.mapAll(visitor);
-        shoreNoise.mapAll(visitor);
-
-        double density = lakeNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-        double shore = shoreNoise.compute(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()));
-
-        // Determinds the block to place at specific noise values
-        WorldGenLevel level = context.level();
-        if (density > config.shoreStartValue() + shore) {
-            if (level.getBlockState(pos.below()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS) && level.getBlockState(pos.above()).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS)) {
-                for (int i = 0; i < 5; i++) {
-                    this.setBlock(level, new BlockPos(pos.getX(), pos.getY() + i, pos.getZ()), Blocks.AIR.defaultBlockState());
-                }
-                this.setBlock(level, pos.below(), config.shoreBlock().getState(level, context.random(), pos.below()));
-            }
-        }
-    }
-
     public int calculateThickness(double barrier, int y, int height) {
         return (int) (y == height ? barrier / 2 : barrier);
     }
 
-    public int calculateShoreThickness(double barrier, double waterfalls, int y, int height) {
-        return waterfalls < 0.18 ? 0 : (int) (y == height ? barrier / 2 : barrier);
+    public int calculateShoreThickness(double barrier, double waterfallFrequencyDeterminer, double waterfalls, double waterfallsLayerTransition, int y, int height) {
+        return waterfalls < 0.025 ? 0 : (waterfallsLayerTransition < (waterfallFrequencyDeterminer > 0 ? 0.18 : 0) ? 0 : (int) (y == height ? barrier / 2 : barrier));
     }
 }

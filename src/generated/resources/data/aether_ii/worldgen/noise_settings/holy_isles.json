@@ -18,7 +18,7 @@
     "size_vertical": 1
   },
   "noise_router": {
-    "barrier": 0.0,
+    "barrier": "aether_ii:holy_isles/lakes/lakes_waterfalls_frequency_determiner",
     "continents": "aether_ii:holy_isles/continents",
     "depth": "aether_ii:holy_isles/cave_biomes_rarity_mapper",
     "erosion": "aether_ii:holy_isles/erosion",

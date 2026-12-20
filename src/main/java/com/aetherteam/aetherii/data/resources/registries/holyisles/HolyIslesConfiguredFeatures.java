@@ -2290,6 +2290,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
@@ -2308,9 +2309,7 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        0.31,
                         BlockStateProvider.simple(AetherIIBlocks.QUICKSOIL.get()),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         BlockStateProvider.simple(Blocks.AIR),
                         false
                 ));
@@ -2320,6 +2319,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET_ARCTIC),
                         0.3,
                         ConstantInt.of(157),
@@ -2338,7 +2338,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        0.31,
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),
@@ -2355,7 +2354,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         new NoiseProvider(
                                 123L,
                                 new NormalNoise.NoiseParameters(-3, 1.25, 0.5, 0.0, 0.0, 0.0),
@@ -2378,6 +2376,7 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
@@ -2396,7 +2395,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState()
                                 )
                         ),
-                        0.275,
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),
@@ -2412,7 +2410,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.BRYALINN_MOSS_BLOCK.get().defaultBlockState()
                                 )
                         ),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         BlockStateProvider.simple(Blocks.AIR),
                         false
                 ));

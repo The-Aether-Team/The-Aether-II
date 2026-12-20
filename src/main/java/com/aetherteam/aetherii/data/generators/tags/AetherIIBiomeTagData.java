@@ -311,5 +311,10 @@ public class AetherIIBiomeTagData extends BiomeTagsProvider {
                 HolyIslesBiomes.IRRADIATED_UNDERCLOUD,
                 HolyIslesBiomes.HESTVEIL_CAVERNS
         );
+        this.tag(AetherIITags.Biomes.HOLY_ISLES_CARVER_BLACKLIST).add(
+                HolyIslesBiomes.SHIMMERING_BASIN,
+                HolyIslesBiomes.GLISTENING_SWAMP,
+                HolyIslesBiomes.FROZEN_LAKES
+        );
     }
 }

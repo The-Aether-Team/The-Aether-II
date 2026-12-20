@@ -74,8 +74,9 @@ public class AetherIIDensityFunctionBuilders {
     public static final ResourceKey<DensityFunction> LAKES_Y_OFFSET_ARCTIC = createKey("holy_isles/lakes/y_offset_arctic");
     public static final ResourceKey<DensityFunction> LAKES_FLOOR = createKey("holy_isles/lakes/lake_floor");
     public static final ResourceKey<DensityFunction> LAKES_BARRIER = createKey("holy_isles/lakes/lake_barrier");
-    public static final ResourceKey<DensityFunction> LAKES_SHORE = createKey("holy_isles/lakes/lake_shore");
-    public static final ResourceKey<DensityFunction> LAKES_WATERFALLS = createKey("holy_isles/lakes/lakes_waterfalls");
+    public static final ResourceKey<DensityFunction> LAKES_WATERFALLS = createKey("holy_isles/lakes/lake_waterfalls");
+    public static final ResourceKey<DensityFunction> LAKES_WATERFALLS_LAYER_TRANSITION = createKey("holy_isles/lakes/lakes_waterfalls_layer_transition");
+    public static final ResourceKey<DensityFunction> LAKES_WATERFALLS_FREQUENCY_DETERMINER = createKey("holy_isles/lakes/lakes_waterfalls_frequency_determiner");
 
     public static final ResourceKey<DensityFunction> ENVIRONMENTAL_SNOW = createKey("holy_isles/environmental/snow");
     public static final ResourceKey<DensityFunction> ENVIRONMENTAL_TREE_MOSS = createKey("holy_isles/environmental/tree_moss");
@@ -662,6 +663,37 @@ public class AetherIIDensityFunctionBuilders {
                 .addPoint(0.5525F, -112)
                 .addPoint(0.575F, -112)
                 .addPoint(0.57525F, -128)
+                .build();
+    }
+
+    public static DensityFunction buildLakeWaterfallFrequencyDeterminer(HolderGetter<DensityFunction> function) {
+        DensityFunctions.Spline.Coordinate elevation = new DensityFunctions.Spline.Coordinate(function.getOrThrow(ELEVATION_MAPPER));
+        return DensityFunctions.cacheOnce(DensityFunctions.spline(lakeWaterfallFrequencyDeterminer(elevation)));
+    }
+
+    public static <C, I extends BoundedFloatFunction<C>> CubicSpline<C, I> lakeWaterfallFrequencyDeterminer(I elevation) {
+        return CubicSpline.builder(elevation)
+                .addPoint(0.125F, 0)
+                .addPoint(0.15125F, 1)
+                .addPoint(0.1575F, 0)
+                .addPoint(0.225F, 0)
+                .addPoint(0.25125F, 1)
+                .addPoint(0.2575F, 0)
+                .addPoint(0.325F, 0)
+                .addPoint(0.35125F, 1)
+                .addPoint(0.3575F, 0)
+                .addPoint(0.425F, 0)
+                .addPoint(0.45125F, 1)
+                .addPoint(0.4575F, 0)
+                .addPoint(0.525F, 0)
+                .addPoint(0.55125F, 1)
+                .addPoint(0.5575F, 0)
+                .addPoint(0.625F, 0)
+                .addPoint(0.65125F, 1)
+                .addPoint(0.6575F, 0)
+                .addPoint(0.725F, 0)
+                .addPoint(0.75125F, 1)
+                .addPoint(0.7575F, 0)
                 .build();
     }
 

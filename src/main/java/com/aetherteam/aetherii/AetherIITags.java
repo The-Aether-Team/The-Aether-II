@@ -401,6 +401,7 @@ public class AetherIITags {
         public static final TagKey<Biome> AETHER_MUSIC = tag("aether_music");
         public static final TagKey<Biome> CAVE_DARKNESS = tag("cave_darkness");
         public static final TagKey<Biome> SUNRISE_SUNSET_MODIFICATION = tag("sunrise_sunset_modification");
+        public static final TagKey<Biome> HOLY_ISLES_CARVER_BLACKLIST = tag("holy_isles_carver_blacklist");
 
         private static TagKey<Biome> tag(String name) {
             return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(AetherII.MODID, name));

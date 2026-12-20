@@ -1,6 +1,8 @@
 {
   "type": "aether_ii:noise_lake",
   "config": {
+    "barrier_noise": "aether_ii:holy_isles/lakes/lake_barrier",
+    "floor_noise": "aether_ii:holy_isles/lakes/lake_floor",
     "frozen": true,
     "height": {
       "value": 157
@@ -40,11 +42,7 @@
         }
       ]
     },
-    "lake_barrier_noise": "aether_ii:holy_isles/lakes/lake_barrier",
-    "lake_floor_noise": "aether_ii:holy_isles/lakes/lake_floor",
-    "lake_noise": "aether_ii:holy_isles/lakes/noise",
-    "lake_waterfall_noise": "aether_ii:holy_isles/lakes/lakes_waterfalls",
-    "lake_y_offset_noise": "aether_ii:holy_isles/lakes/y_offset_arctic",
+    "noise": "aether_ii:holy_isles/lakes/noise",
     "noise_start_value": 0.3,
     "shore_block": {
       "type": "minecraft:dual_noise_provider",
@@ -88,8 +86,6 @@
         4
       ]
     },
-    "shore_noise": "aether_ii:holy_isles/lakes/lake_shore",
-    "shore_start_value": 0.31,
     "underwater_block": {
       "type": "minecraft:dual_noise_provider",
       "noise": {
@@ -128,6 +124,9 @@
         1,
         4
       ]
-    }
+    },
+    "waterfall_layer_transition_noise": "aether_ii:holy_isles/lakes/lakes_waterfalls_layer_transition",
+    "waterfall_noise": "aether_ii:holy_isles/lakes/lake_waterfalls",
+    "y_offset_noise": "aether_ii:holy_isles/lakes/y_offset_arctic"
   }
 }
