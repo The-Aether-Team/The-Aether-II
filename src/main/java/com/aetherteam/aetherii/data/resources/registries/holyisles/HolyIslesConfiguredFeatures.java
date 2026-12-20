@@ -95,7 +95,6 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH = createKey("aether_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_BUSH = createKey("blueberry_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = createKey("orange_tree_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PHYGTAIL = createKey("phygtail");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRETTL_PLANT = createKey("brettl_plant");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_PATCH = createKey("aether_bush_patch");
@@ -540,7 +539,6 @@ public class HolyIslesConfiguredFeatures {
         register(context, AETHER_BUSH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState())));
         register(context, BLUEBERRY_BUSH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState())));
         register(context, ORANGE_TREE, AetherIIFeatures.ORANGE_TREE.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ORANGE_TREE.get().defaultBlockState().setValue(OrangeTreeBlock.AGE, 4))));
-        register(context, PHYGTAIL, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PHYGTAIL.get().defaultBlockState())));
         register(context, BRETTL_PLANT, AetherIIFeatures.BRETTL_PLANT.get());
 
         register(context, AETHER_BUSH_PATCH, AetherIIFeatures.MERGED.get(), new MergedConfiguration(List.of(
@@ -595,9 +593,9 @@ public class HolyIslesConfiguredFeatures {
                                 new NormalNoise.NoiseParameters(-4, 1.0),
                                 0.75F,
                                 List.of(
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
@@ -702,6 +700,7 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
                                         AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PHYGTAIL.get().defaultBlockState(),
                                         AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState()
                                 )

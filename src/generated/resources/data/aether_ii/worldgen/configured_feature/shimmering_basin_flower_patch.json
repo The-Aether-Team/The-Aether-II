@@ -32,6 +32,12 @@
           }
         },
         {
+          "Name": "aether_ii:phygtail",
+          "Properties": {
+            "half": "lower"
+          }
+        },
+        {
           "Name": "aether_ii:pink_swingtip",
           "Properties": {
             "snow_layers": "0"
