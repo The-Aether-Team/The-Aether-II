@@ -112,6 +112,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_COOL_FLOWERS = createKey("verdant_woods_cool_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHROUDED_FOREST_FLOWER_PATCH = createKey("shroudest_forest_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWERS = createKey("shimmering_basin_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWERS = createKey("magnetic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
@@ -676,7 +677,7 @@ public class HolyIslesConfiguredFeatures {
                         )
                 )
         );
-        register(context, SHIMMERING_BASIN_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+        register(context, SHIMMERING_BASIN_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
                                 2345L,
@@ -685,14 +686,22 @@ public class HolyIslesConfiguredFeatures {
                                 List.of(
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-                                        AetherIIBlocks.PHYGTAIL.get().defaultBlockState(),
                                         AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState()
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.POPPY.defaultBlockState(), //todo concept art 1:4
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.RED_TULIP.defaultBlockState(), //todo concept art 1:5
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.ORANGE_TULIP.defaultBlockState(), //todo concept art 2:3
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState() //Blocks.DANDELION.defaultBlockState() //todo concept art 2:2
                                 )
                         )
                 )
-        ));
+        );
+        register(context, SHIMMERING_BASIN_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHIMMERING_BASIN_FLOWERS)))
+        );
         register(context, MAGNETIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
                         new DualNoiseProvider(
