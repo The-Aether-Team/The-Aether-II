@@ -81,7 +81,8 @@ public class AetherIIColorResolvers {
 
         event.register(List.of(
                 foliageColor(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue(), GRASS_COLORS)
-        ), AetherIIBlocks.AETHER_FERN.get(), AetherIIBlocks.POTTED_AETHER_FERN.get(), AetherIIBlocks.PINK_BELLS.get());
+        ), AetherIIBlocks.AETHER_FERN.get(), AetherIIBlocks.POTTED_AETHER_FERN.get(),
+                AetherIIBlocks.PHYGTAIL.get(),AetherIIBlocks.PINK_BELLS.get());
 
         event.register(List.of(
                         snowyFoliageColor(AetherIIEnvironmentAttributes.AETHER_GRASS_COLOR_LIGHT.get().defaultValue(), GRASS_COLORS)

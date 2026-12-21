@@ -239,7 +239,7 @@ public class AetherIIBlockModels extends AetherIIBlockModelSubProvider {
         this.createAetherFlower(AetherIIBlocks.TARABLOOM.get(), AetherIIBlocks.POTTED_TARABLOOM.get());
         this.createAetherFlower(AetherIIBlocks.PINK_SWINGTIP.get(), AetherIIBlocks.POTTED_PINK_SWINGTIP.get());
         this.createAetherFlower(AetherIIBlocks.ROUGE_TULIPS.get(), AetherIIBlocks.POTTED_ROUGE_TULIPS.get());
-        this.createDoublePlantWithDefaultItem(AetherIIBlocks.PHYGTAIL.get(), PlantType.NOT_TINTED);
+        this.createAetherTallFlower(AetherIIBlocks.PHYGTAIL.get());
         this.createAetherFlower(AetherIIBlocks.PURPLE_SWINGTIP.get(), AetherIIBlocks.POTTED_PURPLE_SWINGTIP.get());
         this.createLilichime(AetherIIBlocks.LILICHIME.get(), AetherIIBlocks.POTTED_LILICHIME.get());
         this.createPluracian(AetherIIBlocks.PLURACIAN.get(), AetherIIBlocks.POTTED_PLURACIAN.get());

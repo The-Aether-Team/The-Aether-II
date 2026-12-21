@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "aether_ii:item/phygtail"
+    "model": "aether_ii:item/phygtail_top",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -4849712
+      }
+    ]
   }
 }
