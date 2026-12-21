@@ -866,13 +866,13 @@ public class HolyIslesPlacedFeatures {
         );
         register(context, SHROUDED_FOREST_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHROUDED_FOREST_FLOWER_PATCH),
-                NoiseThresholdCountPlacement.of(0.8, 2, 3),
+                NoiseThresholdCountPlacement.of(0.8, 8, 10),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
-                BiomeFilter.biome(),
-                CountPlacement.of(45),
+                new UndercloudBiomeFilter(HolyIslesBiomes.HIGHFIELDS_UNDERCLOUD),
+                CountPlacement.of(64),
                 RandomOffsetPlacement.ofTriangle(8, 3),
-                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.not(BlockPredicate.matchesBlocks(AetherIIBlocks.ARCTIC_SNOW.get())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))
         );
         register(context, SHIMMERING_BASIN_FLOWER_PATCH,
                 configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHIMMERING_BASIN_FLOWER_PATCH),

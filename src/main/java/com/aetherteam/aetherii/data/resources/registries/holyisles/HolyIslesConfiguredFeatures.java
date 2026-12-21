@@ -657,93 +657,25 @@ public class HolyIslesConfiguredFeatures {
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VERDANT_WOODS_COOL_FLOWERS)))
         );
-        register(context, SHROUDED_FOREST_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+        register(context, SHROUDED_FOREST_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
-                        new NoiseProvider(
+                        new DualNoiseProvider(
+                                new InclusiveRange<>(1, 2),
+                                new NormalNoise.NoiseParameters(-3, 2.0, 0.5, 1.0),
+                                0.75F,
                                 2345L,
-                                new NormalNoise.NoiseParameters(-2, 1.0, 2.0),
-                                1.0F,
+                                new NormalNoise.NoiseParameters(-2, 2.0, 1.0),
+                                0.5F,
                                 List.of(
-                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
                                         AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState()
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState()
+
                                 )
                         )
                 )
-        ));
-//        register(context, VERDANT_WOODS_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
-//                new SimpleBlockConfiguration(
-//                        new DualNoiseProvider(
-//                                new InclusiveRange<>(1, 5),
-//                                new NormalNoise.NoiseParameters(-5, 1.0),
-//                                0.75F,
-//                                2345L,
-//                                new NormalNoise.NoiseParameters(-2, 1.0),
-//                                0.5F,
-//                                List.of(
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState()
-//
-//
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-////                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState()
-//
-//                                        AetherIIBlocks.BROWN_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.RED_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.ORANGE_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.YELLOW_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.LIME_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.LIGHT_BLUE_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.BLUE_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.PURPLE_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.MAGENTA_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.PINK_CLOUDWOOL.get().defaultBlockState()
-//                                )
-//                        )
-////                        new NoiseProvider(
-////                                2345L,
-////                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
-////                                1.0F,
-////                                List.of(
-////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-////                                        AetherIIBlocks.PHYGTAIL.get().defaultBlockState(),
-////                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
-////                                        Blocks.DANDELION.defaultBlockState(),
-////                                        Blocks.ORANGE_TULIP.defaultBlockState(),
-////                                        Blocks.RED_TULIP.defaultBlockState(),
-////                                        Blocks.POPPY.defaultBlockState()
-////                                )
-////                        )
-//                )
-//        ));
+        );
         register(context, SHIMMERING_BASIN_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
