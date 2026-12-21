@@ -3,8 +3,8 @@
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",
-      "above_noise": 10,
-      "below_noise": 8,
+      "above_noise": 5,
+      "below_noise": 3,
       "noise_level": 0.8
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 64
+      "count": 40
     },
     {
       "type": "minecraft:random_offset",

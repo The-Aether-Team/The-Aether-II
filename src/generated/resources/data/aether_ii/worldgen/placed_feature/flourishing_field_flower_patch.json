@@ -4,7 +4,7 @@
     {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 7,
-      "below_noise": 5,
+      "below_noise": 4,
       "noise_level": -0.5
     },
     {
@@ -19,7 +19,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 56
+      "count": 52
     },
     {
       "type": "minecraft:random_offset",
