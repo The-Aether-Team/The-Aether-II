@@ -2,35 +2,29 @@
   "feature": "aether_ii:mixed_arilum",
   "placement": [
     {
-      "type": "minecraft:heightmap",
-      "heightmap": "OCEAN_FLOOR"
+      "type": "minecraft:count",
+      "count": 64
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 190
+        },
+        "min_inclusive": {
+          "absolute": 90
+        }
+      }
     },
     {
       "type": "minecraft:noise_based_count",
       "noise_factor": 30.0,
       "noise_offset": 0.0,
-      "noise_to_count_ratio": 120
-    },
-    {
-      "type": "minecraft:block_predicate_filter",
-      "predicate": {
-        "type": "minecraft:all_of",
-        "predicates": [
-          {
-            "type": "minecraft:matching_block_tag",
-            "offset": [
-              0,
-              -1,
-              0
-            ],
-            "tag": "aether_ii:supports_arilum"
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:water"
-          }
-        ]
-      }
+      "noise_to_count_ratio": 40
     },
     {
       "type": "minecraft:random_offset",
@@ -45,6 +39,42 @@
         "max": 3,
         "min": -3,
         "plateau": 0
+      }
+    },
+    {
+      "type": "aether_ii:router_noise_filter",
+      "max": 5.0,
+      "min": 0.3,
+      "noise": "RIDGES"
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "direction_of_search": "down",
+      "max_steps": 8,
+      "target_condition": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "aether_ii:supports_arilum"
+      }
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": 0,
+      "y_spread": 1
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:water"
+      }
+    },
+    {
+      "type": "aether_ii:elevation_filter",
+      "max": {
+        "absolute": 190
+      },
+      "min": {
+        "absolute": 90
       }
     },
     {
