@@ -1,49 +1,25 @@
 {
-  "type": "aether_ii:aether_block",
+  "type": "minecraft:random_selector",
   "config": {
-    "to_place": {
-      "type": "minecraft:noise_provider",
-      "noise": {
-        "amplitudes": [
-          1.0,
-          2.0
-        ],
-        "firstOctave": -3
-      },
-      "scale": 1.0,
-      "seed": 2345,
-      "states": [
-        {
-          "Name": "aether_ii:hesperose",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:burstblossom",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:tarabloom",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:pink_swingtip",
-          "Properties": {
-            "snow_layers": "0"
-          }
-        },
-        {
-          "Name": "aether_ii:rouge_tulips",
-          "Properties": {
-            "snow_layers": "0"
-          }
+    "default": {
+      "feature": "aether_ii:verdant_woods_cool_flowers",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "aether_ii:verdant_woods_warm_flowers",
+          "placement": []
         }
-      ]
-    }
+      },
+      {
+        "chance": 0.15,
+        "feature": {
+          "feature": "aether_ii:phygtail",
+          "placement": []
+        }
+      }
+    ]
   }
 }

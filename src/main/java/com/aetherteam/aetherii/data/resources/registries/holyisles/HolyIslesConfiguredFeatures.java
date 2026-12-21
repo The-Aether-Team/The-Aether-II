@@ -108,6 +108,8 @@ public class HolyIslesConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_ISLES_FLOWER_PATCH = createKey("holy_isles_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOURISHING_FIELD_FLOWER_PATCH = createKey("flourishing_field_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_WARM_FLOWERS = createKey("verdant_woods_warm_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_COOL_FLOWERS = createKey("verdant_woods_cool_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHROUDED_FOREST_FLOWER_PATCH = createKey("shroudest_forest_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
@@ -586,23 +588,23 @@ public class HolyIslesConfiguredFeatures {
                 placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BLUEBERRY_BUSH_PATCH)
         )));
 
-        register(context, HOLY_ISLES_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+        register(context, HOLY_ISLES_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                         .add(AetherIIBlocks.AECHOR_CUTTING.get().defaultBlockState(), 2)
                         .add(AetherIIBlocks.CARRION_CUTTING.get().defaultBlockState(), 1)
                         .build()
                 ))
-        ));
-        register(context, FLOURISHING_FIELD_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+        );
+        register(context, FLOURISHING_FIELD_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
                                 5432L,
                                 new NormalNoise.NoiseParameters(-4, 1.0),
                                 0.75F,
                                 List.of(
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
-                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //todo
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
@@ -616,11 +618,64 @@ public class HolyIslesConfiguredFeatures {
                                 )
                         )
                 )
-        ));
-        register(context, VERDANT_WOODS_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+        );
+        register(context, VERDANT_WOODS_WARM_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 0.5, -3),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.POPPY.defaultBlockState(), //todo concept art 1:4
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.RED_TULIP.defaultBlockState(), //todo concept art 1:5
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.ORANGE_TULIP.defaultBlockState(), //todo concept art 2:3
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState() //Blocks.DANDELION.defaultBlockState() //todo concept art 2:2
+                                )
+                        )
+                )
+        );
+        register(context, VERDANT_WOODS_COOL_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, -0.5, 3.5),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, VERDANT_WOODS_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VERDANT_WOODS_WARM_FLOWERS)), 0.3F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VERDANT_WOODS_COOL_FLOWERS)))
+        );
+        register(context, SHROUDED_FOREST_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState()
+                                )
+                        )
+                )
+        ));
+//        register(context, VERDANT_WOODS_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
+//                new SimpleBlockConfiguration(
 //                        new DualNoiseProvider(
-//                                new InclusiveRange<>(1, 4),
+//                                new InclusiveRange<>(1, 5),
 //                                new NormalNoise.NoiseParameters(-5, 1.0),
 //                                0.75F,
 //                                2345L,
@@ -658,6 +713,7 @@ public class HolyIslesConfiguredFeatures {
 ////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
 ////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState()
 //
+//                                        AetherIIBlocks.BROWN_CLOUDWOOL.get().defaultBlockState(),
 //                                        AetherIIBlocks.RED_CLOUDWOOL.get().defaultBlockState(),
 //                                        AetherIIBlocks.ORANGE_CLOUDWOOL.get().defaultBlockState(),
 //                                        AetherIIBlocks.YELLOW_CLOUDWOOL.get().defaultBlockState(),
@@ -665,38 +721,29 @@ public class HolyIslesConfiguredFeatures {
 //                                        AetherIIBlocks.LIGHT_BLUE_CLOUDWOOL.get().defaultBlockState(),
 //                                        AetherIIBlocks.BLUE_CLOUDWOOL.get().defaultBlockState(),
 //                                        AetherIIBlocks.PURPLE_CLOUDWOOL.get().defaultBlockState(),
-//                                        AetherIIBlocks.MAGENTA_CLOUDWOOL.get().defaultBlockState()
+//                                        AetherIIBlocks.MAGENTA_CLOUDWOOL.get().defaultBlockState(),
+//                                        AetherIIBlocks.PINK_CLOUDWOOL.get().defaultBlockState()
 //                                )
 //                        )
-                        new NoiseProvider(
-                                2345L,
-                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
-                                1.0F,
-                                List.of(
-                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState()
-                                )
-                        )
-                )
-        ));
-        register(context, SHROUDED_FOREST_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
-                new SimpleBlockConfiguration(
-                        new NoiseProvider(
-                                2345L,
-                                new NormalNoise.NoiseParameters(-2, 1.0, 2.0),
-                                1.0F,
-                                List.of(
-                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
-                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState()
-                                )
-                        )
-                )
-        ));
+////                        new NoiseProvider(
+////                                2345L,
+////                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+////                                1.0F,
+////                                List.of(
+////                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+////                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+////                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+////                                        AetherIIBlocks.PHYGTAIL.get().defaultBlockState(),
+////                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
+////                                        Blocks.DANDELION.defaultBlockState(),
+////                                        Blocks.ORANGE_TULIP.defaultBlockState(),
+////                                        Blocks.RED_TULIP.defaultBlockState(),
+////                                        Blocks.POPPY.defaultBlockState()
+////                                )
+////                        )
+//                )
+//        ));
         register(context, SHIMMERING_BASIN_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
