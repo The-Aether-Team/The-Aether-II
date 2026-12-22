@@ -1223,7 +1223,10 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
         );
         this.add(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_EXPLOSION,
                 definition().with(
-                        sound("aether_ii:entity/detonation_sentry/boom_baked")
+                        sound("aether_ii:entity/detonation_sentry/boom_baked"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked2"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked3"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked4")
                 ).subtitle("subtitles.aether_ii.entity.detonation_sentry.explosion")
         );
 

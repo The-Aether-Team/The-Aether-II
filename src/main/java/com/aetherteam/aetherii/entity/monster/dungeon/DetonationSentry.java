@@ -211,7 +211,7 @@ public class DetonationSentry extends PathfinderMob {
 
     public void ignite() {
         this.entityData.set(DATA_IS_IGNITED, true);
-        this.playSound(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_BEEP.get(), 1.0F, 1.0F);
+        this.playSound(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_BEEP.get(), 0.7F, 1.0F);
     }
 
     @Override
