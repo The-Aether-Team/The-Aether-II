@@ -1218,8 +1218,16 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
         );
         this.add(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_BEEP,
                 definition().with(
-                        sound("minecraft:note/bit")
+                        sound("aether_ii:entity/detonation_sentry/fuse")
                 ).subtitle("subtitles.aether_ii.entity.detonation_sentry.beep")
+        );
+        this.add(AetherIISoundEvents.ENTITY_DETONATION_SENTRY_EXPLOSION,
+                definition().with(
+                        sound("aether_ii:entity/detonation_sentry/boom_baked"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked2"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked3"),
+                        sound("aether_ii:entity/detonation_sentry/boom_baked4")
+                ).subtitle("subtitles.aether_ii.entity.detonation_sentry.explosion")
         );
 
         this.add(AetherIISoundEvents.ENTITY_SENTRY_GOLEM_DEATH,

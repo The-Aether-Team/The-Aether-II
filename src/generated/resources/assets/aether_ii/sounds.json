@@ -558,7 +558,7 @@
   },
   "entity.detonation_sentry.beep": {
     "sounds": [
-      "note/bit"
+      "aether_ii:entity/detonation_sentry/fuse"
     ],
     "subtitle": "subtitles.aether_ii.entity.detonation_sentry.beep"
   },
@@ -572,6 +572,12 @@
       "step/stone6"
     ],
     "subtitle": "subtitles.aether_ii.entity.detonation_sentry.death"
+  },
+  "entity.detonation_sentry.explosion": {
+    "sounds": [
+      "aether_ii:entity/detonation_sentry/boom_baked"
+    ],
+    "subtitle": "subtitles.aether_ii.entity.detonation_sentry.explosion"
   },
   "entity.detonation_sentry.hurt": {
     "sounds": [
