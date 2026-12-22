@@ -1,6 +1,7 @@
 package com.aetherteam.aetherii.entity.monster;
 
 import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDamageTypes;
 import com.aetherteam.aetherii.effect.AetherIIMobEffects;
@@ -151,7 +152,7 @@ public class CarrionSprout extends PlantMob implements PlantCuttingMob {
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().getBlockState(this.blockPosition().below()).is(AetherIITags.Blocks.CARRION_SPROUT_SURVIVES_ON) && !this.isPassenger()) {
+        if (!AetherIIBlocks.CARRION_CUTTING.get().defaultBlockState().canSurvive(this.level(), this.blockPosition()) && !this.isPassenger()) {
             if (this.level() instanceof ServerLevel serverLevel) {
                 this.kill(serverLevel);
             }
