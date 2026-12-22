@@ -96,6 +96,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_BUSH = createKey("blueberry_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = createKey("orange_tree_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PHYGTAIL = createKey("phygtail");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CYAN_REEDS = createKey("cyan_reeds");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRETTL_PLANT = createKey("brettl_plant");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_PATCH = createKey("aether_bush_patch");
@@ -114,11 +115,15 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHROUDED_FOREST_FLOWER_PATCH = createKey("shroudest_forest_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWERS = createKey("shimmering_basin_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWERS = createKey("magnetic_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_PLURACIAN = createKey("magnetic_pluracian");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SCAR_FLOWERS = createKey("magnetic_scar_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SCAR_FLOWER_PATCH = createKey("magnetic_scar_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TURQUOISE_FOREST_FLOWERS = createKey("turquoise_forest_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TURQUOISE_FOREST_FLOWER_PATCH = createKey("turquoise_forest_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWERS = createKey("glistening_swamp_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWER_PATCH = createKey("glistening_swamp_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWERS = createKey("violet_highwoods_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWERS = createKey("arctic_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_HOLPUPEA = createKey("arctic_holpupea");
@@ -467,6 +472,10 @@ public class HolyIslesConfiguredFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
+        WeightedList.Builder<BlockState> pluracian = new WeightedList.Builder<>();
+        for (Direction facing : FacingCountFlowerBlock.FACING.getPossibleValues()) {
+            pluracian.add(AetherIIBlocks.PLURACIAN.get().defaultBlockState().setValue(FacingCountFlowerBlock.FACING, facing), 1);
+        }
         WeightedList.Builder<BlockState> goldshoot = new WeightedList.Builder<>();
         for (Direction facing : FacingCountFlowerBlock.FACING.getPossibleValues()) {
             for (int amount : FacingCountFlowerBlock.AMOUNT.getPossibleValues()) {
@@ -549,6 +558,7 @@ public class HolyIslesConfiguredFeatures {
         register(context, BLUEBERRY_BUSH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState())));
         register(context, ORANGE_TREE, AetherIIFeatures.ORANGE_TREE.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ORANGE_TREE.get().defaultBlockState().setValue(OrangeTreeBlock.AGE, 4))));
         register(context, PHYGTAIL, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PHYGTAIL.get().defaultBlockState())));
+        register(context, CYAN_REEDS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.CYAN_REEDS.get().defaultBlockState())));
         register(context, BRETTL_PLANT, AetherIIFeatures.BRETTL_PLANT.get());
 
         register(context, AETHER_BUSH_PATCH, AetherIIFeatures.MERGED.get(), new MergedConfiguration(List.of(
@@ -702,46 +712,100 @@ public class HolyIslesConfiguredFeatures {
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHIMMERING_BASIN_FLOWERS)))
         );
-        register(context, MAGNETIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+        register(context, MAGNETIC_PLURACIAN, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(pluracian)));
+        register(context, MAGNETIC_GOLDSHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(goldshoot)));
+        register(context, MAGNETIC_SCAR_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
-                        new DualNoiseProvider(
-                                new InclusiveRange<>(1, 3),
-                                new NormalNoise.NoiseParameters(-5, 1.0),
-                                1.0F,
+                        new NoiseProvider(
+                                5432L,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, MAGNETIC_SCAR_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.05F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.075F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_SCAR_FLOWERS)))
+        );
+        register(context, TURQUOISE_FOREST_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
                                 2345L,
-                                new NormalNoise.NoiseParameters(-1, 1.0),
-                                1.0F,
+                                new NormalNoise.NoiseParameters(-2, 0.5, -3),
+                                0.75F,
                                 List.of(
                                         AetherIIBlocks.POASPROUT.get().defaultBlockState(),
-                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.LILICHIME.get().defaultBlockState(),
-                                        AetherIIBlocks.PLURACIAN.get().defaultBlockState(),
-                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
                                         AetherIIBlocks.QUICKSHOOT.get().defaultBlockState()
                                 )
                         )
                 )
         );
-        register(context, MAGNETIC_GOLDSHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(goldshoot)));
-        register(context, MAGNETIC_SCAR_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
-                new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
-        );
         register(context, TURQUOISE_FOREST_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.2F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.175F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TURQUOISE_FOREST_FLOWERS)))
+        );
+        register(context, GLISTENING_SWAMP_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
+                                )
+                        )
+                )
         );
         register(context, GLISTENING_SWAMP_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.25F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GLISTENING_SWAMP_FLOWERS)))
+        );
+        register(context, VIOLET_HIGHWOODS_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new DualNoiseProvider(
+                                new InclusiveRange<>(1, 2),
+                                new NormalNoise.NoiseParameters(-3, 2.0, 0.5, 1.0),
+                                0.75F,
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, 2.0, 1.0),
+                                0.5F,
+                                List.of(
+                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
+
+                                )
+                        )
+                )
         );
         register(context, VIOLET_HIGHWOODS_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.2F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.2F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(CYAN_REEDS)), 0.05F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VIOLET_HIGHWOODS_FLOWERS)))
         );
         register(context, ARCTIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(

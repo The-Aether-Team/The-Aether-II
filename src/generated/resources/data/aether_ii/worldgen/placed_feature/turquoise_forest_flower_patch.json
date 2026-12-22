@@ -4,7 +4,7 @@
     {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 3,
-      "below_noise": 1,
+      "below_noise": 2,
       "noise_level": 0.8
     },
     {
@@ -19,7 +19,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 40
+      "count": 26
     },
     {
       "type": "minecraft:random_offset",
@@ -62,13 +62,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
-              "type": "minecraft:matching_blocks",
-              "blocks": "aether_ii:arctic_snow"
-            }
           },
           {
             "type": "minecraft:replaceable"

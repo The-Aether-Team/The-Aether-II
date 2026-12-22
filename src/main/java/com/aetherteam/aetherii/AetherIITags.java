@@ -116,6 +116,7 @@ public class AetherIITags {
         public static final TagKey<Block> SUPPORTS_SKYROOT_TWIG = tag("supports_skyroot_twig");
         public static final TagKey<Block> SUPPORTS_HOLYSTONE_ROCK = tag("supports_holystone_rock");
         public static final TagKey<Block> SUPPORTS_BOULDER = tag("supports_boulder");
+        public static final TagKey<Block> SUPPORTS_CYAN_REEDS = tag("supports_cyan_reeds");
         public static final TagKey<Block> SUPPORTS_BRETTL_PLANT = tag("supports_brettl_plant");
         public static final TagKey<Block> SUPPORTS_SKY_ROOTS = tag("supports_sky_roots");
         public static final TagKey<Block> SUPPORTS_ICE_CRYSTAL = tag("supports_ice_crystal");

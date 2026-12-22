@@ -384,6 +384,14 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                 AetherIITags.Blocks.HOLYSTONE
         );
+        this.tag(AetherIITags.Blocks.SUPPORTS_CYAN_REEDS).add(
+                AetherIIBlocks.FERROSITE_SAND.get(),
+                AetherIIBlocks.FERROSITE_MUD.get(),
+                AetherIIBlocks.SHIMMERING_SILT.get(),
+                AetherIIBlocks.COARSE_AETHER_DIRT.get()
+        ).addTags(
+                AetherIITags.Blocks.SUPPORTS_AETHER_PLANT
+        );
         this.tag(AetherIITags.Blocks.SUPPORTS_BRETTL_PLANT).add(
                 AetherIIBlocks.QUICKSOIL.get(),
                 AetherIIBlocks.FERROSITE_SAND.get()

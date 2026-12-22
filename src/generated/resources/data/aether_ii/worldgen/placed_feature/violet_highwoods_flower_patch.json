@@ -3,9 +3,9 @@
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",
-      "above_noise": 4,
+      "above_noise": 3,
       "below_noise": 2,
-      "noise_level": 0.35
+      "noise_level": 0.8
     },
     {
       "type": "minecraft:in_square"
@@ -15,11 +15,12 @@
       "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "minecraft:biome"
+      "type": "aether_ii:undercloud_biome_filter",
+      "biome_exception": "aether_ii:highfields_undercloud"
     },
     {
       "type": "minecraft:count",
-      "count": 96
+      "count": 32
     },
     {
       "type": "minecraft:random_offset",
@@ -62,13 +63,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
-              "type": "minecraft:matching_blocks",
-              "blocks": "aether_ii:arctic_snow"
-            }
           },
           {
             "type": "minecraft:replaceable"
