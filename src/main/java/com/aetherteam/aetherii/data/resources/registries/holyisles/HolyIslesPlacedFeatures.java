@@ -1526,12 +1526,12 @@ public class HolyIslesPlacedFeatures {
                 BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.AERCLOUDS))),
                 BiomeFilter.biome());
         register(context, WATER_SPRING, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.WATER_SPRING),
-                CountPlacement.of(15),
+                CountPlacement.of(16),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(32), VerticalAnchor.aboveBottom(256)),
                 BiomeFilter.biome());
         register(context, BONUS_WATER_SPRING, configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.WATER_SPRING),
-                CountPlacement.of(20),
+                CountPlacement.of(64),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(128), VerticalAnchor.aboveBottom(200)),
                 BiomeFilter.biome());
