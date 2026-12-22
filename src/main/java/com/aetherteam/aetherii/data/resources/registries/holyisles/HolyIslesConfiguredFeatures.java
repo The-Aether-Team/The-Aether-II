@@ -935,7 +935,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
         register(context, LARGE_AMBEROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -947,7 +952,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
         register(context, SINGULAR_AMBEROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -959,7 +969,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
 
         register(context, AMBEROOT_SNOWY, Feature.TREE,
@@ -1114,7 +1129,12 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
                         )).build());
         register(context, SHORT_SKYROOT, Feature.TREE,
@@ -1138,7 +1158,12 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
                         )).build());
         register(context, LARGE_SKYROOT, Feature.TREE,
@@ -1162,7 +1187,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
                         )).build());
         register(context, NEST_SKYROOT, Feature.TREE,
@@ -1225,7 +1255,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.15F, 0.15F),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyplaneLeafLitter))))
                         )).build());
         register(context, WISPROOT, Feature.TREE,
@@ -1249,7 +1284,12 @@ public class HolyIslesConfiguredFeatures {
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
                                 new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(wisprootLeafLitter))))
                         )).build());
         register(context, GREATOAK, Feature.TREE,
@@ -1307,7 +1347,12 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
-                                new GroundBlockDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
                                 new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatoakLeafLitter)))),
                                 new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), ConstantInt.of(1))
                         )).build());

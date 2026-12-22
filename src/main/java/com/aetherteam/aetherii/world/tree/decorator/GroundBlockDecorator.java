@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
@@ -73,7 +74,7 @@ public class GroundBlockDecorator extends TreeDecorator {
 
     private void placeBlockAt(TreeDecorator.Context context, BlockPos pos) {
         BlockPos blockpos = pos.above();
-        if (context.level().getBlockState(pos).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS) && context.isAir(blockpos)) {
+        if (context.level().getBlockState(pos).is(AetherIITags.Blocks.AETHER_GROUND_BLOCKS) && context.checkBlock(blockpos, BlockBehaviour.BlockStateBase::canBeReplaced)) {
             context.setBlock(blockpos, this.blockProvider.getState(context.level(), context.random(), pos));
         }
     }
