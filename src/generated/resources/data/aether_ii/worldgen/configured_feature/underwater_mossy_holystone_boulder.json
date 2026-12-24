@@ -8,7 +8,7 @@
           "data": {
             "Name": "aether_ii:mossy_holystone"
           },
-          "weight": 5
+          "weight": 2
         },
         {
           "data": {
@@ -18,11 +18,10 @@
         }
       ]
     },
-    "radius": 0.5,
-    "variation": {
+    "radius": {
       "type": "minecraft:uniform",
-      "max_exclusive": 1.25,
-      "min_inclusive": 0.0
+      "max_exclusive": 1.75,
+      "min_inclusive": 0.5
     },
     "vegetation_chance": 1.0,
     "vegetation_feature": {
@@ -32,11 +31,8 @@
           "default": "aether_ii:holystone_rocks_underwater",
           "features": [
             {
-              "chance": 0.6,
-              "feature": {
-                "feature": "aether_ii:disk_bryalinn_moss",
-                "placement": []
-              }
+              "chance": 0.35,
+              "feature": "aether_ii:bryalinn_moss_cover_underwater_patch"
             }
           ]
         }
@@ -48,6 +44,12 @@
             "type": "minecraft:uniform",
             "max_inclusive": 3,
             "min_inclusive": 1
+          }
+        },
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:replaceable"
           }
         }
       ]

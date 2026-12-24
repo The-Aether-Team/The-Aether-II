@@ -167,6 +167,13 @@ public class AetherIISoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SKYROOT_LIZARD_HURT = register("entity.skyroot_lizard.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SKYROOT_LIZARD_STEP = register("entity.skyroot_lizard.step");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHERUB_AMBIENT = register("entity.cherub.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHERUB_DEATH = register("entity.cherub.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHERUB_HURT = register("entity.cherub.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHERUB_STEP = register("entity.cherub.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_CHERUB_FLY = register("entity.cherub.fly");
+
+
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_AECHOR_PLANT_SHOOT = register("entity.aechor_plant.shoot");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_AECHOR_PLANT_DEATH = register("entity.aechor_plant.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_AECHOR_PLANT_HURT = register("entity.aechor_plant.hurt");

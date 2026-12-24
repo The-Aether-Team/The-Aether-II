@@ -1,0 +1,116 @@
+{
+  "type": "minecraft:cache_once",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "aether_ii:holy_isles/terrain/base/elevation_mapper",
+      "points": [
+        {
+          "derivative": 0.0,
+          "location": 0.125,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.15125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.1575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.225,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.25125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.2575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.325,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.35125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.3575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.425,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.45125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.4575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.525,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.55125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.5575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.625,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.65125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.6575,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.725,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.75125,
+          "value": 1.0
+        },
+        {
+          "derivative": 0.0,
+          "location": 0.7575,
+          "value": 0.0
+        }
+      ]
+    }
+  }
+}

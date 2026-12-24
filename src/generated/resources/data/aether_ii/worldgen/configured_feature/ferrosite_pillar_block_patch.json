@@ -1,0 +1,86 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "aether_ii:short_aether_grass",
+            "Properties": {
+              "grass_type": "default",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "aether_ii:medium_aether_grass",
+            "Properties": {
+              "grass_type": "default",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "aether_ii:tall_aether_grass",
+            "Properties": {
+              "grass_type": "default",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 12
+        },
+        {
+          "data": {
+            "Name": "aether_ii:poasprout",
+            "Properties": {
+              "snow_layers": "0"
+            }
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "aether_ii:lilichime",
+            "Properties": {
+              "snow_layers": "0"
+            }
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "aether_ii:pluracian",
+            "Properties": {
+              "facing": "north",
+              "snow_layers": "0"
+            }
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "aether_ii:aether_bush",
+            "Properties": {
+              "waterlogged": "false"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "aether_ii:blueberry_bush",
+            "Properties": {
+              "waterlogged": "false"
+            }
+          },
+          "weight": 3
+        }
+      ]
+    }
+  }
+}

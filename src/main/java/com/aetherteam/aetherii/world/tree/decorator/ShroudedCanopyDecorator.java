@@ -1,21 +1,17 @@
 package com.aetherteam.aetherii.world.tree.decorator;
 
-import com.aetherteam.aetherii.block.natural.BottomedVineBlock;
 import com.aetherteam.aetherii.data.resources.registries.holyisles.HolyIslesConfiguredFeatures;
 import com.google.common.collect.HashMultimap;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.VineBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -29,8 +25,6 @@ public class ShroudedCanopyDecorator extends TreeDecorator {
     public static final MapCodec<ShroudedCanopyDecorator> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             BlockStateProvider.CODEC.fieldOf("canopy_top_state").forGetter((decorator) -> decorator.canopyTopState),
             BlockStateProvider.CODEC.fieldOf("canopy_branch_state").forGetter((decorator) -> decorator.canopyBranchState),
-            BlockStateProvider.CODEC.fieldOf("moss_carpet_state").forGetter((decorator) -> decorator.mossCarpetState),
-            BlockStateProvider.CODEC.fieldOf("moss_vine_state").forGetter((decorator) -> decorator.mossVineState),
             IntProviders.CODEC.fieldOf("canopy_radius").forGetter((decorator) -> decorator.canopyRadius),
             IntProviders.CODEC.fieldOf("branch_amount").forGetter((decorator) -> decorator.branchAmount),
             IntProviders.CODEC.fieldOf("branch_height").forGetter((decorator) -> decorator.branchHeight),
@@ -39,18 +33,14 @@ public class ShroudedCanopyDecorator extends TreeDecorator {
 
     private final BlockStateProvider canopyTopState;
     private final BlockStateProvider canopyBranchState;
-    private final BlockStateProvider mossCarpetState;
-    private final BlockStateProvider mossVineState;
     private final IntProvider canopyRadius;
     private final IntProvider branchAmount;
     private final IntProvider branchHeight;
     private final double nestChance;
 
-    public ShroudedCanopyDecorator(BlockStateProvider canopyTopState, BlockStateProvider canopyBranchState, BlockStateProvider mossCarpetState, BlockStateProvider mossVineState, IntProvider canopyRadius, IntProvider branchAmount, IntProvider branchHeight, double nestChance) {
+    public ShroudedCanopyDecorator(BlockStateProvider canopyTopState, BlockStateProvider canopyBranchState, IntProvider canopyRadius, IntProvider branchAmount, IntProvider branchHeight, double nestChance) {
         this.canopyTopState = canopyTopState;
         this.canopyBranchState = canopyBranchState;
-        this.mossCarpetState = mossCarpetState;
-        this.mossVineState = mossVineState;
         this.canopyRadius = canopyRadius;
         this.branchAmount = branchAmount;
         this.branchHeight = branchHeight;
@@ -195,49 +185,12 @@ public class ShroudedCanopyDecorator extends TreeDecorator {
                 for (BlockPos pos : branchPositions) {
                     context.setBlock(pos, blockState);
                 }
-
-                for (BlockPos pos : branchPositions) {
-                    if (context.random().nextBoolean()) {
-                        if (context.isAir(pos.above())) {
-                            context.setBlock(pos.above(), this.mossCarpetState.getState(context.level(), context.random(), pos.above()));
-                        }
-                    }
-
-                    if (context.random().nextInt(3) == 0) {
-                        if (context.isAir(pos.above())) {
-                            context.setBlock(pos.above(), this.mossCarpetState.getState(context.level(), context.random(), pos.above()));
-                        }
-                        this.createVines(context, pos);
-                    }
-                }
             }
         }
     }
 
     private boolean isValidBranchPos(Context context, BlockPos pos) {
         return context.isAir(pos) || context.checkBlock(pos, state -> state.is(BlockTags.LEAVES));
-    }
-
-    private void createVines(Context context, BlockPos pos) {
-        for (Direction offsetDirection : Direction.Plane.HORIZONTAL.stream().toList()) {
-            BlockPos newPos = pos.relative(offsetDirection);
-            if (context.isAir(newPos)) {
-                Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(context.random());
-                if (context.level().isStateAtPosition(newPos.relative(direction), BlockBehaviour.BlockStateBase::isSolid)) {
-                    BlockState vineState = this.mossVineState.getState(context.level(), context.random(), newPos);
-                    vineState = vineState.setValue(VineBlock.getPropertyForFace(direction), true);
-                    if (context.random().nextInt(4) == 0) {
-                        vineState = vineState.setValue(BottomedVineBlock.AGE, 25);
-                    } else {
-                        vineState = vineState.setValue(BottomedVineBlock.AGE, 20 + context.random().nextInt(5));
-                    }
-                    BlockState finalBlockState = vineState;
-                    if (context.level().isStateAtPosition(newPos.above(), (state) -> !state.is(finalBlockState.getBlock()) || (state.hasProperty(BottomedVineBlock.AGE) && state.getValue(BottomedVineBlock.AGE) < 25))) {
-                        MossDecorator.addHangingVine(context, newPos, vineState);
-                    }
-                }
-            }
-        }
     }
 
     @Override

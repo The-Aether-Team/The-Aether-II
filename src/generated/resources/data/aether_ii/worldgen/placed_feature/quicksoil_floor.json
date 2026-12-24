@@ -1,0 +1,25 @@
+{
+  "feature": "aether_ii:quicksoil_floor",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 30
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "aether_ii:elevation_filter",
+      "max": {
+        "below_top": 0
+      },
+      "min": {
+        "above_bottom": 148
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

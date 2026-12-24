@@ -1,5 +1,5 @@
 {
-  "feature": "aether_ii:fallen_skyroot_log",
+  "feature": "aether_ii:fallen_bryalinn_skyroot_tree",
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",
@@ -20,7 +20,7 @@
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "OCEAN_FLOOR"
+      "heightmap": "OCEAN_FLOOR_WG"
     },
     {
       "type": "minecraft:block_predicate_filter",

@@ -5,6 +5,9 @@ import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.attachment.player.SwetLatchAttachment;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.AetherIIFluids;
+import com.aetherteam.aetherii.block.natural.AetherGrassBlock;
+import com.aetherteam.aetherii.block.natural.ArcticSnowLayerBlock;
+import com.aetherteam.aetherii.block.natural.Snowable;
 import com.aetherteam.aetherii.blockentity.AetherIIBlockEntityTypes;
 import com.aetherteam.aetherii.client.renderer.accessory.AccessoryLayer;
 import com.aetherteam.aetherii.client.renderer.accessory.GlovesLayer;
@@ -26,6 +29,7 @@ import com.aetherteam.aetherii.client.renderer.entity.model.taegore.TaegoreBabyM
 import com.aetherteam.aetherii.client.renderer.entity.model.taegore.TaegoreModel;
 import com.aetherteam.aetherii.client.renderer.item.model.*;
 import com.aetherteam.aetherii.client.renderer.level.DungeonBlockOverlayRenderer;
+import com.aetherteam.aetherii.client.renderer.level.SnowSectionRenderer;
 import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
 import com.aetherteam.aetherii.entity.passive.Aerbunny;
 import com.aetherteam.aetherii.entity.passive.Moa;
@@ -35,7 +39,6 @@ import com.aetherteam.aetherii.inventory.container.AccessoryContainer;
 import com.google.common.reflect.TypeToken;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -43,22 +46,24 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -77,36 +82,28 @@ public class AetherIIRenderers {
     public static final ContextKey<ItemStack> HANDWEAR_EQUIPMENT_KEY = new ContextKey<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "handwear_equipment"));
     public static final ContextKey<ItemStack> ACCESSORY_EQUIPMENT_KEY = new ContextKey<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "accessory_equipment"));
 
-    public static void registerAddLayer(EntityRenderersEvent.AddLayers event) { //todo clean up this generic nightmare
+    public static void registerAddLayer(EntityRenderersEvent.AddLayers event) {
         event.getSkins().forEach(model -> {
             boolean slim = model == PlayerModelType.SLIM;
-            if (event.getPlayerRenderer(model) instanceof LivingEntityRenderer livingEntityRenderer) {
-                registerLivingEntityLayers(event.getContext(), livingEntityRenderer);
-                livingEntityRenderer.addLayer(new AccessoryLayer(livingEntityRenderer, event.getContext().getEquipmentRenderer()));
-                livingEntityRenderer.addLayer(new GlovesLayer<>(
-                        livingEntityRenderer,
-                        GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_THIRD_PERSON_SLIM : AetherIIModelLayers.GLOVES_THIRD_PERSON, event.getContext().getModelSet(), GlovesModel::new),
-                        GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_FIRST_PERSON_SLIM : AetherIIModelLayers.GLOVES_FIRST_PERSON, event.getContext().getModelSet(), GlovesModel::new),
-                        event.getContext().getEquipmentRenderer()));
-                AvatarRenderer playerRenderer = (AvatarRenderer) livingEntityRenderer;
-                playerRenderer.addLayer(new ProjectilesStuckLayer<>(playerRenderer, event.getContext()));
-            }
-            if (event.getMannequinRenderer(model) instanceof LivingEntityRenderer livingEntityRenderer) {
-                registerLivingEntityLayers(event.getContext(), livingEntityRenderer);
-                livingEntityRenderer.addLayer(new AccessoryLayer(livingEntityRenderer, event.getContext().getEquipmentRenderer()));
-                livingEntityRenderer.addLayer(new GlovesLayer<>(
-                        livingEntityRenderer,
-                        GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_THIRD_PERSON_SLIM : AetherIIModelLayers.GLOVES_THIRD_PERSON, event.getContext().getModelSet(), GlovesModel::new),
-                        GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_FIRST_PERSON_SLIM : AetherIIModelLayers.GLOVES_FIRST_PERSON, event.getContext().getModelSet(), GlovesModel::new),
-                        event.getContext().getEquipmentRenderer()));
-                AvatarRenderer playerRenderer = (AvatarRenderer) livingEntityRenderer;
-                playerRenderer.addLayer(new ProjectilesStuckLayer<>(playerRenderer, event.getContext()));
-            }
+            registerAvatarLayers(event.getContext(), event.getPlayerRenderer(model), slim);
+            registerAvatarLayers(event.getContext(), event.getMannequinRenderer(model), slim);
         });
     }
 
-    private static <T extends LivingEntity, S extends LivingEntityRenderState, M extends EntityModel<? super S>> void registerLivingEntityLayers(EntityRendererProvider.Context context, LivingEntityRenderer<T, S, M> livingEntityRenderer) {
-        livingEntityRenderer.addLayer(new SwetLatchLayer<>(livingEntityRenderer));
+    public static void registerAvatarLayers(EntityRendererProvider.Context context, AvatarRenderer<?> renderer, boolean slim) {
+        if (renderer != null) {
+            renderer.addLayer(new SwetLatchLayer<>(renderer));
+            renderer.addLayer(new AccessoryLayer<>(renderer, context.getEquipmentRenderer()));
+            renderer.addLayer(new GlovesLayer<>(
+                    renderer,
+                    GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_THIRD_PERSON_SLIM : AetherIIModelLayers.GLOVES_THIRD_PERSON, context.getModelSet(), GlovesModel::new),
+                    GlovesModelSet.bake(slim ? AetherIIModelLayers.GLOVES_FIRST_PERSON_SLIM : AetherIIModelLayers.GLOVES_FIRST_PERSON, context.getModelSet(), GlovesModel::new),
+                    context.getEquipmentRenderer()));
+            renderer.addLayer(new ProjectilesStuckLayer<>(renderer, context, AetherIIEntityTypes.SCATTERGLASS_BOLT.get(), Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/projectile/scatterglass_bolt.png")));
+            renderer.addLayer(new ProjectilesStuckLayer<>(renderer, context, AetherIIEntityTypes.AMBER_DART.get(), Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/projectile/amber_dart.png")));
+            renderer.addLayer(new ProjectilesStuckLayer<>(renderer, context, AetherIIEntityTypes.TOXIC_DART.get(), Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/projectile/toxic_dart.png")));
+            renderer.addLayer(new ProjectilesStuckLayer<>(renderer, context, AetherIIEntityTypes.VENOMOUS_DART.get(), Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/projectile/venomous_dart.png"), Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/projectile/venomous_dart_emissive.png")));
+        }
     }
 
     public static void registerRenderStateModifier(RegisterRenderStateModifiersEvent event) {
@@ -433,24 +430,31 @@ public class AetherIIRenderers {
         DungeonBlockOverlayRenderer.submitDungeonBlockOverlays(poseStack, submitNodeCollector, cameraRenderState.pos, cameraRenderState.cullFrustum, Minecraft.getInstance());
     }
 
+    public static void addSectionGeometryRendering(AddSectionGeometryEvent event) {
+        BlockPos origin = event.getSectionOrigin();
+        LevelChunk chunk = event.getLevel().getChunkAt(origin);
+        LevelChunkSection section = chunk.getSection(chunk.getSectionIndex(origin.getY()));
+
+        if (section.maybeHas(AetherGrassBlock::plantIsSnowed)) {
+            event.addRenderer(new SnowSectionRenderer(origin));
+        }
+    }
+
+    public static void extractLevelRenderState(ExtractLevelRenderStateEvent event) {
+        event.getRenderState().blockBreakingRenderStates.replaceAll((renderState) -> {
+            if (renderState.blockState().getValueOrElse(Snowable.SNOW_LAYERS, 0) > 0) {
+                return new BlockBreakingRenderState(renderState.blockPos(), AetherIIBlocks.ARCTIC_SNOW.get().defaultBlockState().setValue(ArcticSnowLayerBlock.LAYERS, renderState.blockState().getValue(Snowable.SNOW_LAYERS)), renderState.progress());
+            }
+            return renderState;
+        });
+    }
+
     public static boolean isFastBlock(BlockState state) {
         List<Block> fastBlocks = List.of(
-                AetherIIBlocks.SKYROOT_LEAF_PILE.get(),
-                AetherIIBlocks.SKYPLANE_LEAF_PILE.get(),
-                AetherIIBlocks.SKYBIRCH_LEAF_PILE.get(),
-                AetherIIBlocks.SKYPINE_LEAF_PILE.get(),
-                AetherIIBlocks.WISPROOT_LEAF_PILE.get(),
-                AetherIIBlocks.WISPTOP_LEAF_PILE.get(),
-                AetherIIBlocks.GREATROOT_LEAF_PILE.get(),
-                AetherIIBlocks.GREATOAK_LEAF_PILE.get(),
-                AetherIIBlocks.GREATBOA_LEAF_PILE.get(),
-                AetherIIBlocks.AMBEROOT_LEAF_PILE.get(),
-                AetherIIBlocks.CRYSTALROOT_LEAF_PILE.get(),
                 AetherIIBlocks.AETHER_BUSH.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH.get(),
                 AetherIIBlocks.POTTED_AETHER_BUSH.get(),
                 AetherIIBlocks.POTTED_BLUEBERRY_BUSH.get(),
-                AetherIIBlocks.TANGLED_BRANCHES.get(),
                 AetherIIBlocks.UNDERGROWTH_LEAVES.get());
         return fastBlocks.contains(state.getBlock());
     }

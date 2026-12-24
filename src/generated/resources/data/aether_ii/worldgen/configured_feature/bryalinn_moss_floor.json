@@ -10,36 +10,19 @@
         "Name": "aether_ii:bryalinn_moss_block"
       }
     },
-    "replaceable": "#aether_ii:aether_underground_blocks",
+    "replaceable": "#aether_ii:aether_ground_blocks",
     "surface": "floor",
     "vegetation_chance": 0.925,
     "vegetation_feature": {
       "feature": {
         "type": "minecraft:random_selector",
         "config": {
-          "default": {
-            "feature": "aether_ii:bryalinn_moss_vines",
-            "placement": [
-              {
-                "type": "minecraft:count",
-                "count": 16
-              },
-              {
-                "type": "minecraft:random_offset",
-                "xz_spread": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 1,
-                  "min_inclusive": -1
-                },
-                "y_spread": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 1,
-                  "min_inclusive": -1
-                }
-              }
-            ]
-          },
+          "default": "aether_ii:bryalinn_moss_vines_patch",
           "features": [
+            {
+              "chance": 0.15,
+              "feature": "aether_ii:bryalinn_moss_cover_floor_patch"
+            },
             {
               "chance": 0.2,
               "feature": "aether_ii:bryalinn_moss_carpet_patch"

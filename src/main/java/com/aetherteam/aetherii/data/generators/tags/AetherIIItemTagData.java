@@ -621,17 +621,32 @@ public class AetherIIItemTagData extends ItemTagsProvider {
         this.tag(ItemTags.BEE_FOOD).add(
                 AetherIIBlocks.BLADE_POA.asItem(),
                 AetherIIBlocks.HESPEROSE.asItem(),
+                AetherIIBlocks.BURSTBLOSSOM.asItem(),
                 AetherIIBlocks.TARABLOOM.asItem(),
-                AetherIIBlocks.POASPROUT.asItem(),
+                AetherIIBlocks.PINK_SWINGTIP.asItem(),
+                AetherIIBlocks.ROUGE_TULIPS.asItem(),
+                AetherIIBlocks.PHYGTAIL.asItem(),
+                AetherIIBlocks.PURPLE_SWINGTIP.asItem(),
                 AetherIIBlocks.LILICHIME.asItem(),
                 AetherIIBlocks.PLURACIAN.asItem(),
+                AetherIIBlocks.QUICKSHOOT.asItem(),
+                AetherIIBlocks.MINT_SWINGTIP.asItem(),
+                AetherIIBlocks.GOLDSHOOT.asItem(),
+                AetherIIBlocks.POASPROUT.asItem(),
+                AetherIIBlocks.CYAN_REEDS.asItem(),
                 AetherIIBlocks.SATIVAL_SHOOT.asItem(),
-                AetherIIBlocks.AECHOR_CUTTING.asItem(),
-                AetherIIBlocks.CARRION_CUTTING.asItem(),
-                AetherIIBlocks.BRETTL_FLOWER.asItem(),
+                AetherIIBlocks.SPIKESPRING.asItem(),
+                AetherIIBlocks.NEST_EGG.asItem(),
+                AetherIIBlocks.PIROUETTE.asItem(),
+                AetherIIBlocks.PINK_BLOSSOM.asItem(),
+                AetherIIBlocks.NEVERBLOOM.asItem(),
                 AetherIIBlocks.HOLPUPEA.asItem(),
+                AetherIIBlocks.PINK_BELLS.asItem(),
                 AetherIIBlocks.BRYALINN_MOSS_FLOWERS.asItem(),
-                AetherIIBlocks.TARAHESP_FLOWERS.asItem()
+                AetherIIBlocks.TARAHESP_FLOWERS.asItem(),
+                AetherIIBlocks.BRETTL_FLOWER.asItem(),
+                AetherIIBlocks.AECHOR_CUTTING.asItem(),
+                AetherIIBlocks.CARRION_CUTTING.asItem()
         );
         this.tag(ItemTags.EGGS).add(
                 AetherIIItems.PRISMALLARD_EGG.get()

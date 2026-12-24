@@ -9,11 +9,27 @@
       },
       {
         "model": "aether_ii:block/blade_poa",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/blade_poa_mirrored",
+        "y": 90
+      },
+      {
+        "model": "aether_ii:block/blade_poa",
         "y": 180
       },
       {
         "model": "aether_ii:block/blade_poa_mirrored",
         "y": 180
+      },
+      {
+        "model": "aether_ii:block/blade_poa",
+        "y": 270
+      },
+      {
+        "model": "aether_ii:block/blade_poa_mirrored",
+        "y": 270
       }
     ]
   }

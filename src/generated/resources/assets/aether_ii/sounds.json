@@ -473,6 +473,55 @@
     ],
     "subtitle": "subtitles.aether_ii.entity.carrion_sprout.trap"
   },
+  "entity.cherub.ambient": {
+    "sounds": [
+      "mob/parrot/idle1",
+      "mob/parrot/idle2",
+      "mob/parrot/idle3",
+      "mob/parrot/idle4",
+      "mob/parrot/idle5"
+    ],
+    "subtitle": "subtitles.aether_ii.entity.cherub.ambient"
+  },
+  "entity.cherub.death": {
+    "sounds": [
+      "mob/parrot/death1",
+      "mob/parrot/death2",
+      "mob/parrot/death3",
+      "mob/parrot/death4"
+    ],
+    "subtitle": "subtitles.aether_ii.entity.cherub.death"
+  },
+  "entity.cherub.fly": {
+    "sounds": [
+      "mob/parrot/fly1",
+      "mob/parrot/fly2",
+      "mob/parrot/fly3",
+      "mob/parrot/fly4",
+      "mob/parrot/fly5",
+      "mob/parrot/fly6",
+      "mob/parrot/fly7",
+      "mob/parrot/fly8"
+    ],
+    "subtitle": "subtitles.aether_ii.entity.cherub.fly"
+  },
+  "entity.cherub.hurt": {
+    "sounds": [
+      "mob/parrot/hurt1",
+      "mob/parrot/hurt2"
+    ],
+    "subtitle": "subtitles.aether_ii.entity.cherub.hurt"
+  },
+  "entity.cherub.step": {
+    "sounds": [
+      "mob/parrot/step1",
+      "mob/parrot/step2",
+      "mob/parrot/step3",
+      "mob/parrot/step4",
+      "mob/parrot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
   "entity.cockatrice.ambient": {
     "sounds": [
       "aether_ii:entity/cockatrice/say"

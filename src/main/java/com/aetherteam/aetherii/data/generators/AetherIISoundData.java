@@ -844,6 +844,52 @@ public class AetherIISoundData extends SoundDefinitionsProvider {
                 ).subtitle("subtitles.block.generic.footsteps")
         );
 
+        this.add(AetherIISoundEvents.ENTITY_CHERUB_AMBIENT,
+                definition().with(
+                        sound("minecraft:mob/parrot/idle1"),
+                        sound("minecraft:mob/parrot/idle2"),
+                        sound("minecraft:mob/parrot/idle3"),
+                        sound("minecraft:mob/parrot/idle4"),
+                        sound("minecraft:mob/parrot/idle5")
+                ).subtitle("subtitles.aether_ii.entity.cherub.ambient")
+        );
+        this.add(AetherIISoundEvents.ENTITY_CHERUB_HURT,
+                definition().with(
+                        sound("minecraft:mob/parrot/hurt1"),
+                        sound("minecraft:mob/parrot/hurt2")
+                ).subtitle("subtitles.aether_ii.entity.cherub.hurt")
+        );
+        this.add(AetherIISoundEvents.ENTITY_CHERUB_DEATH,
+                definition().with(
+                        sound("minecraft:mob/parrot/death1"),
+                        sound("minecraft:mob/parrot/death2"),
+                        sound("minecraft:mob/parrot/death3"),
+                        sound("minecraft:mob/parrot/death4")
+                ).subtitle("subtitles.aether_ii.entity.cherub.death")
+        );
+        this.add(AetherIISoundEvents.ENTITY_CHERUB_FLY,
+                definition().with(
+                        sound("minecraft:mob/parrot/fly1"),
+                        sound("minecraft:mob/parrot/fly2"),
+                        sound("minecraft:mob/parrot/fly3"),
+                        sound("minecraft:mob/parrot/fly4"),
+                        sound("minecraft:mob/parrot/fly5"),
+                        sound("minecraft:mob/parrot/fly6"),
+                        sound("minecraft:mob/parrot/fly7"),
+                        sound("minecraft:mob/parrot/fly8")
+                ).subtitle("subtitles.aether_ii.entity.cherub.fly")
+        );
+        this.add(AetherIISoundEvents.ENTITY_CHERUB_STEP,
+                definition().with(
+                        sound("minecraft:mob/parrot/step1"),
+                        sound("minecraft:mob/parrot/step2"),
+                        sound("minecraft:mob/parrot/step3"),
+                        sound("minecraft:mob/parrot/step4"),
+                        sound("minecraft:mob/parrot/step5")
+                ).subtitle("subtitles.block.generic.footsteps")
+        );
+
+
         this.add(AetherIISoundEvents.ENTITY_AECHOR_PLANT_SHOOT,
                 definition().with(sound("minecraft:random/bow"))
                         .subtitle("subtitles.aether_ii.entity.aechor_plant.shoot")

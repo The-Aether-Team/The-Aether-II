@@ -1,0 +1,37 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          0.5,
+          -3.0
+        ],
+        "firstOctave": -2
+      },
+      "scale": 0.75,
+      "seed": 2345,
+      "states": [
+        {
+          "Name": "aether_ii:poasprout",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:lilichime",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:quickshoot",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        }
+      ]
+    }
+  }
+}

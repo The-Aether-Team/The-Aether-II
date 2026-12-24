@@ -11,11 +11,10 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import java.util.Optional;
 
-public record BoulderConfiguration(BlockStateProvider block, float radius, FloatProvider variation, Optional<Holder<PlacedFeature>> vegetationFeature, float vegetationChance) implements FeatureConfiguration {
+public record BoulderConfiguration(BlockStateProvider block, FloatProvider radius, Optional<Holder<PlacedFeature>> vegetationFeature, float vegetationChance) implements FeatureConfiguration {
     public static final Codec<BoulderConfiguration> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
             BlockStateProvider.CODEC.fieldOf("block").forGetter(BoulderConfiguration::block),
-            Codec.FLOAT.fieldOf("radius").forGetter(BoulderConfiguration::radius),
-            FloatProviders.CODEC.fieldOf("variation").forGetter(BoulderConfiguration::variation),
+            FloatProviders.CODEC.fieldOf("radius").forGetter(BoulderConfiguration::radius),
             PlacedFeature.CODEC.optionalFieldOf("vegetation_feature").forGetter(BoulderConfiguration::vegetationFeature),
             Codec.floatRange(0.0F, 1.0F).fieldOf("vegetation_chance").forGetter(BoulderConfiguration::vegetationChance)
     ).apply(instance, BoulderConfiguration::new));

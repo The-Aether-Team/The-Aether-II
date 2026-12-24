@@ -25,9 +25,9 @@
         }
       ]
     },
-    "replaceable": "#aether_ii:coarse_aether_dirt_replaceable",
+    "replaceable": "#aether_ii:mycelial_aether_dirt_replaceable",
     "surface": "floor",
-    "vegetation_chance": 0.25,
+    "vegetation_chance": 0.3,
     "vegetation_feature": {
       "feature": {
         "type": "minecraft:random_selector",
@@ -40,6 +40,10 @@
                 "feature": "aether_ii:small_magnetic_shroom",
                 "placement": []
               }
+            },
+            {
+              "chance": 0.3,
+              "feature": "aether_ii:mycelial_sprouts_patch"
             }
           ]
         }

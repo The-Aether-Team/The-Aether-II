@@ -7,37 +7,21 @@
         "Name": "aether_ii:holystone"
       }
     },
-    "radius": 0.5,
-    "variation": {
+    "radius": {
       "type": "minecraft:uniform",
-      "max_exclusive": 1.25,
-      "min_inclusive": 0.0
+      "max_exclusive": 1.75,
+      "min_inclusive": 0.5
     },
     "vegetation_chance": 1.0,
     "vegetation_feature": {
       "feature": {
         "type": "minecraft:random_selector",
         "config": {
-          "default": {
-            "feature": "aether_ii:underwater_holystone_rocks",
-            "placement": [
-              {
-                "type": "minecraft:count",
-                "count": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 4,
-                  "min_inclusive": 1
-                }
-              }
-            ]
-          },
+          "default": "aether_ii:holystone_rocks_underwater",
           "features": [
             {
-              "chance": 0.6,
-              "feature": {
-                "feature": "aether_ii:disk_shayelinn_moss",
-                "placement": []
-              }
+              "chance": 0.35,
+              "feature": "aether_ii:shayelinn_moss_cover_underwater_patch"
             }
           ]
         }
@@ -49,6 +33,12 @@
             "type": "minecraft:uniform",
             "max_inclusive": 3,
             "min_inclusive": 1
+          }
+        },
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:replaceable"
           }
         }
       ]

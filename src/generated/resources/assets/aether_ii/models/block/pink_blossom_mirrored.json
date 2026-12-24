@@ -1,0 +1,8 @@
+{
+  "parent": "aether_ii:block/asymmetrical_cross_even_mirrored",
+  "textures": {
+    "cross": "aether_ii:block/pink_blossom",
+    "cross_other": "aether_ii:block/pink_blossom_other",
+    "particle": "aether_ii:block/pink_blossom"
+  }
+}

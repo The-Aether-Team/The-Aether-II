@@ -1,11 +1,7 @@
 {
   "type": "aether_ii:arctic_spike_coast",
   "config": {
-    "additional_height": 5,
-    "additional_radius": 1,
     "avoid_blocks": "minecraft:ice",
-    "base_height": 15,
-    "base_radius": 3.25,
     "crystal_block": {
       "type": "minecraft:weighted_state_provider",
       "entries": [
@@ -41,12 +37,18 @@
         }
       ]
     },
+    "height": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 20,
+      "min_inclusive": 15
+    },
     "main_block": {
       "type": "minecraft:simple_state_provider",
       "state": {
         "Name": "aether_ii:arctic_packed_ice"
       }
     },
+    "radius": 3.25,
     "sphere_block": {
       "type": "minecraft:simple_state_provider",
       "state": {

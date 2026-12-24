@@ -5,13 +5,15 @@ import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.block.AetherIIBlockStateProperties;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.natural.*;
+import com.aetherteam.aetherii.data.resources.registries.AetherIIConfiguredFeatures;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunctions;
 import com.aetherteam.aetherii.world.density.DensityTest;
 import com.aetherteam.aetherii.world.feature.AetherIIFeatures;
 import com.aetherteam.aetherii.world.feature.StructureCoverFeature;
 import com.aetherteam.aetherii.world.feature.configuration.*;
-import com.aetherteam.aetherii.world.feature.predicate.MossyPredicate;
+import com.aetherteam.aetherii.world.feature.predicate.DoubleTreeSurfacePredicate;
 import com.aetherteam.aetherii.world.feature.stateprovider.DensityFunctionProvider;
+import com.aetherteam.aetherii.world.ruletest.StripedPosRuleTest;
 import com.aetherteam.aetherii.world.tree.decorator.*;
 import com.aetherteam.aetherii.world.tree.foliage.AetherBushFoliagePlacer;
 import com.aetherteam.aetherii.world.tree.foliage.amberoot.AmberootFoliagePlacer;
@@ -39,6 +41,7 @@ import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HugeMushroomBlock;
+import net.minecraft.world.level.block.LeafLitterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -50,11 +53,12 @@ import net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeature
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.*;
+import net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLogsDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.PlaceOnGroundDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.GiantTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.material.Fluids;
 
@@ -70,13 +74,12 @@ public class HolyIslesConfiguredFeatures {
     // Surface
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_TWIGS = createKey("skyroot_twigs");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLYSTONE_ROCKS = createKey("holystone_rocks");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERWATER_HOLYSTONE_ROCKS = createKey("underwater_holystone_rocks");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MOSSY_HOLYSTONE_BOULDER = createKey("mossy_holystone_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERWATER_MOSSY_HOLYSTONE_BOULDER = createKey("underwater_mossy_holystone_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICESTONE_BOULDER = createKey("icestone_boulder");
     public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERWATER_ARCTIC_HOLYSTONE_BOULDER = createKey("underwater_arctic_holystone_boulder");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_SKYROOT_LOG = createKey("fallen_skyroot_log");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_WISPROOT_LOG = createKey("fallen_wisproot_log");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HOLYSTONE_LOGAN_ROCK = createKey("holystone_logan_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ICESTONE_LOGAN_ROCK = createKey("icestone_logan_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MOA_NEST = createKey("moa_nest");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANIMAL_DEN = createKey("animal_den");
 
@@ -87,26 +90,58 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEDIUM_GRASS = createKey("medium_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_GRASS = createKey("large_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> IRRADIATED_GRASS = createKey("irradiated_grass");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYCELIAL_SPROUTS = createKey("mycelial_sprouts");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_FERN = createKey("aether_fern");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VALKYRIE_SPROUT = createKey("valkyrie_sprout");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH = createKey("aether_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_BUSH = createKey("blueberry_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = createKey("orange_tree_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PHYGTAIL = createKey("phygtail");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CYAN_REEDS = createKey("cyan_reeds");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PINK_BELLS = createKey("pink_bells");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRETTL_PLANT = createKey("brettl_plant");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_PATCH = createKey("aether_bush_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_HEDGE = createKey("aether_bush_hedge");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_BUSH = createKey("skyroot_bush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WISPTOP_BUSH = createKey("wisptop_bush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREATROOT_BUSH = createKey("greatroot_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREATBOA_BUSH = createKey("greatboa_bush");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUEBERRY_BUSH_PATCH = createKey("blueberry_bush_patch");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLY_ISLES_FLOWER_PATCH = createKey("holy_isles_flower_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_FLOWER_PATCH = createKey("highfields_flower_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_FLOWER_FIELD = createKey("highfields_flower_field");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_FLOWER_PATCH = createKey("magnetic_flower_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWER_PATCH = createKey("arctic_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOURISHING_FIELD_FLOWER_PATCH = createKey("flourishing_field_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_WARM_FLOWERS = createKey("verdant_woods_warm_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_COOL_FLOWERS = createKey("verdant_woods_cool_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VERDANT_WOODS_FLOWER_PATCH = createKey("verdant_woods_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHROUDED_FOREST_FLOWER_PATCH = createKey("shroudest_forest_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWERS = createKey("shimmering_basin_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHIMMERING_BASIN_FLOWER_PATCH = createKey("shimmering_basin_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_PLURACIAN = createKey("magnetic_pluracian");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_GOLDSHOOT = createKey("magnetic_goldshoot");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SCAR_FLOWERS = createKey("magnetic_scar_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SCAR_FLOWER_PATCH = createKey("magnetic_scar_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TURQUOISE_FOREST_FLOWERS = createKey("turquoise_forest_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TURQUOISE_FOREST_FLOWER_PATCH = createKey("turquoise_forest_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWERS = createKey("glistening_swamp_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWER_PATCH = createKey("glistening_swamp_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWERS = createKey("violet_highwoods_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SATIVAL_SHOOT = createKey("arctic_satival_shoot");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_HOLPUPEA = createKey("arctic_holpupea");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SPIKESPRING = createKey("arctic_spikespring");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRIGID_SIERRA_FLOWER_PATCH = createKey("frigid_sierra_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_DARK_FLOWERS = createKey("enduring_woodland_dark_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_LIGHT_FLOWERS = createKey("enduring_woodland_light_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_FLOWER_PATCH = createKey("enduring_woodland_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_LAKES_FLOWERS = createKey("frozen_lakes_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_LAKES_FLOWER_PATCH = createKey("frozen_lakes_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHEER_TUNDRA_FLOWERS = createKey("sheer_tundra_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHEER_TUNDRA_FLOWER_PATCH = createKey("sheer_tundra_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_FLOWER_PATCH = createKey("bryalinn_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_BLOCK_PATCH = createKey("ferrosite_pillar_block_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_VEGETATION_PATCH = createKey("ferrosite_pillar_vegetation_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("highfields_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("magnetic_crystal_island_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH = createKey("arctic_crystal_island_flower_patch");
@@ -121,6 +156,8 @@ public class HolyIslesConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_GRASS_BONEMEAL = createKey("aether_grass_bonemeal");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARILUM_BONEMEAL = createKey("arilum_bonemeal");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLOOMING_ARILUM_BONEMEAL = createKey("blooming_arilum_bonemeal");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARILUM_RANDOM_BONEMEAL = createKey("arilum_random_bonemeal");
 
 
     // Trees
@@ -144,25 +181,28 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRYSTALROOT = createKey("crystalroot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRYSTALROOT_SAPLING = createKey("crystalroot_sapling");
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_BRYALINN_SKYROOT_TREE = createKey("fallen_bryalinn_skyroot_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_SHAYELINN_SKYROOT_TREE = createKey("fallen_shayelinn_skyroot_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_WISPROOT_TREE = createKey("fallen_wisproot_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FALLEN_OVERGROWN_WISPROOT_TREE = createKey("fallen_overgrown_wisproot_tree");
+
     // Highfields
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT = createKey("skyroot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_WITH_FERNS = createKey("skyroot_with_ferns");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SKYROOT_WITH_LEAF_PILES = createKey("skyroot_with_leaf_piles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_SKYROOT = createKey("short_skyroot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_SKYROOT_WITH_FERNS = createKey("short_skyroot_with_ferns");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_SKYROOT = createKey("large_skyroot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_SKYROOT_WITH_FERNS = createKey("large_skyroot_with_ferns");
     public static final ResourceKey<ConfiguredFeature<?, ?>> NEST_SKYROOT = createKey("nest_skyroot");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NEST_SKYROOT_WITH_LEAF_PILES = createKey("nest_skyroot_with_leaf_piles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYPLANE = createKey("skyplane");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYPLANE_PATCH = createKey("skyplane_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_SKYPLANE = createKey("short_skyplane");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_SKYPLANE_WITH_FERNS = createKey("short_skyplane_with_ferns");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISPROOT = createKey("wisproot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISPROOT_WITH_FERNS = createKey("wisproot_with_ferns");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WISPROOT_WITH_LEAF_PILES = createKey("wisproot_with_leaf_piles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREATOAK = createKey("greatoak");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GREATOAK_WITH_LEAF_PILES = createKey("greatoak_with_leaf_piles");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_GREATOAK = createKey("tall_greatoak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_GREATOAK_WITH_LEAF_PILES = createKey("tall_greatoak_with_leaf_piles");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_GREATOAK = createKey("short_greatoak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_GREATOAK_WITH_FERNS = createKey("short_greatoak_with_ferns");
 
@@ -175,6 +215,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYBIRCH = createKey("skybirch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISPTOP = createKey("wisptop");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WISPTOP_WITH_LEAF_PILES = createKey("wisptop_with_leaf_piles");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WISPTOP_WITH_FERROSITE_SAND = createKey("wisptop_with_ferrosite_sand");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GREATROOT = createKey("greatroot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SWAMP_GREATROOT = createKey("swamp_greatroot");
 
@@ -223,27 +264,34 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_CRYSTALS = createKey("ice_crystals");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POINTED_HOLYSTONE = createKey("pointed_holystone");
     public static final ResourceKey<ConfiguredFeature<?, ?>> POINTED_ICHORITE = createKey("pointed_ichorite");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POINTED_HOLYSTONE_PATCH = createKey("pointed_holystone_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POINTED_ICHORITE_PATCH = createKey("pointed_ichorite_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GRASS_BLOCKS = createKey("grass_blocks");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ENCHANTED_GRASS_BLOCKS = createKey("enchanted_grass_blocks");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GRASS_AND_DIRT_FLOOR = createKey("grass_and_dirt_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ENCHANTED_GRASS_AND_DIRT_FLOOR = createKey("enchanted_grass_and_dirt_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> QUICKSOIL_FLOOR = createKey("quicksoil_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SMALL_MYCELIUM_FLOOR = createKey("small_mycelium_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_MYCELIUM_FLOOR = createKey("big_mycelium_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_FLOOR = createKey("coarse_aether_dirt_floor");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_CEILING = createKey("coarse_aether_dirt_ceiling");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_FROSTED_CEILING = createKey("coarse_aether_dirt_frosted_ceiling");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_CEILING = createKey("ice_ceiling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_CARPET = createKey("bryalinn_moss_carpet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_COVER = createKey("bryalinn_moss_cover");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_FLOWERS = createKey("bryalinn_moss_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_VINES = createKey("bryalinn_moss_vines");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_FLOOR = createKey("bryalinn_moss_floor");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_FLOOR_SWAMP = createKey("bryalinn_moss_floor_swamp");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERCLOUD_BRYALINN_MOSS_FLOOR = createKey("undercloud_bryalinn_moss_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_MOSS_FLOOR_LOGAN_ROCK = createKey("bryalinn_moss_floor_logan_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_CARPET = createKey("shayelinn_moss_carpet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_COVER = createKey("shayelinn_moss_cover");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_FLOWERS = createKey("shayelinn_moss_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_VINES = createKey("shayelinn_moss_vines");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_FLOOR = createKey("shayelinn_moss_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERCLOUD_SHAYELINN_MOSS_FLOOR = createKey("undercloud_shayelinn_moss_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHAYELINN_MOSS_FLOOR_LOGAN_ROCK = createKey("shayelinn_moss_floor_logan_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBRELINN_MOSS_CARPET = createKey("ambrelinn_moss_carpet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBRELINN_MOSS_COVER = createKey("ambrelinn_moss_cover");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBRELINN_MOSS_FLOWERS = createKey("ambrelinn_moss_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBRELINN_MOSS_VINES = createKey("ambrelinn_moss_vines");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBRELINN_MOSS_FLOOR = createKey("ambrelinn_moss_floor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERCLOUD_AMBRELINN_MOSS_FLOOR = createKey("undercloud_ambrelinn_moss_floor");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> UNSTABLE_HOLYSTONE = createKey("unstable_holystone");
     public static final ResourceKey<ConfiguredFeature<?, ?>> UNSTABLE_UNDERSHALE = createKey("unstable_undershale");
@@ -266,15 +314,10 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GRAVITITE = createKey("ore_gravitite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_CORROBONITE = createKey("ore_corrobonite");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_OPEN = createKey("ore_hestveil_open");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HESTVEIL_BURIED = createKey("ore_hestveil_buried");
 
 
     // Worldgen
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COARSE_AETHER_DIRT_SURFACE = createKey("coarse_aether_dirt_surface");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DISK_BRYALINN_MOSS = createKey("disk_bryalinn_moss");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DISK_SHAYELINN_MOSS = createKey("disk_shayelinn_moss");
-
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_QUICKSOIL = createKey("coast_quicksoil");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_FERROSITE_SAND = createKey("coast_ferrosite_sand");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COAST_ARCTIC_SPIKE = createKey("coast_arctic_spike");
@@ -287,27 +330,19 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> NOISE_LAKE_SWAMP = createKey("noise_lake_swamp");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR = createKey("ferrosite_pillar");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_TURF_TOP = createKey("ferrosite_pillar_turf_top");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_PILLAR_TURF = createKey("ferrosite_pillar_turf");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE = createKey("ferrosite_spike");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FERROSITE_SPIKE_SMALL = createKey("ferrosite_spike_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SPIKE = createKey("arctic_spike");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FREEZE_TOP_LAYER_ARCTIC = createKey("freeze_top_layer_arctic");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FREEZE_TOP_LAYER_TUNDRA = createKey("freeze_top_layer_tundra");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRATER = createKey("crater");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND = createKey("highfields_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF = createKey("highfields_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP = createKey("highfields_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND = createKey("magnetic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF = createKey("magnetic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_CRYSTAL_ISLAND_TURF_TOP = createKey("magnetic_crystal_island_turf_top");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND = createKey("arctic_crystal_island");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF = createKey("arctic_crystal_island_turf");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_CRYSTAL_ISLAND_TURF_TOP = createKey("arctic_crystal_island_turf_top");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUDBED = createKey("cloudbed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUD_SEA = createKey("cloud_sea");
 
 
     // Air
@@ -367,6 +402,7 @@ public class HolyIslesConfiguredFeatures {
     private static void bootstrapSurface(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
+        HolderGetter<DensityFunction> function = context.lookup(Registries.DENSITY_FUNCTION);
 
         WeightedList.Builder<BlockState> twigs = new WeightedList.Builder<>();
         for (Direction facing : TwigBlock.FACING.getPossibleValues()) {
@@ -382,70 +418,64 @@ public class HolyIslesConfiguredFeatures {
             }
         }
 
-        WeightedList.Builder<BlockState> underwaterRocks = new WeightedList.Builder<>();
-        for (Direction facing : RockBlock.FACING.getPossibleValues()) {
-            for (int amount : RockBlock.AMOUNT.getPossibleValues()) {
-                underwaterRocks.add(AetherIIBlocks.HOLYSTONE_ROCK.get().defaultBlockState().setValue(RockBlock.FACING, facing).setValue(RockBlock.AMOUNT, amount).setValue(RockBlock.WATERLOGGED, true), amount);
-            }
-        }
-
-        register(context, SKYROOT_TWIGS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(twigs))));
-        register(context, HOLYSTONE_ROCKS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(rocks))));
-        register(context, UNDERWATER_HOLYSTONE_ROCKS, Feature.SIMPLE_BLOCK, (new SimpleBlockConfiguration(new WeightedStateProvider(underwaterRocks))));
+        register(context, SKYROOT_TWIGS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(twigs)));
+        register(context, HOLYSTONE_ROCKS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(rocks)));
         register(context, MOSSY_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 new WeightedStateProvider(WeightedList.<BlockState>builder()
                         .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 4)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 1)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.0F),
-                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 6)))),
-                1.0F));
+                UniformFloat.of(0.5F, 1.5F),
+                Optional.of(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_BOULDER)),
+                0.5F));
         register(context, UNDERWATER_MOSSY_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 new WeightedStateProvider(WeightedList.<BlockState>builder()
-                        .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 5)
+                        .add(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), 2)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 1)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.25F),
+                UniformFloat.of(0.5F, 1.75F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                        List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(DISK_BRYALINN_MOSS)), 0.6F)),
+                        List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_COVER_UNDERWATER_PATCH), 0.35F)),
                         placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_UNDERWATER)
-                ), CountPlacement.of(UniformInt.of(1, 3)))),
+                ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
         register(context, ICESTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 new WeightedStateProvider(WeightedList.<BlockState>builder()
                         .add(AetherIIBlocks.ICESTONE.get().defaultBlockState(), 1)
                         .add(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 3)
                         .build()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.0F),
-                Optional.empty(),
+                UniformFloat.of(0.5F, 1.5F),
+                Optional.of(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_BOULDER)),
                 0.0F));
         register(context, UNDERWATER_ARCTIC_HOLYSTONE_BOULDER, AetherIIFeatures.BOULDER.get(), new BoulderConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
-                0.5F,
-                UniformFloat.of(0.0F, 1.25F),
+                UniformFloat.of(0.5F, 1.75F),
                 Optional.of(PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                        List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(DISK_SHAYELINN_MOSS)), 0.6F)),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(UNDERWATER_HOLYSTONE_ROCKS), CountPlacement.of(UniformInt.of(1, 4)))
-                ), CountPlacement.of(UniformInt.of(1, 3)))),
+                        List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_COVER_UNDERWATER_PATCH), 0.35F)),
+                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_UNDERWATER)
+                ), CountPlacement.of(UniformInt.of(1, 3)), BlockPredicateFilter.forPredicate(BlockPredicate.replaceable()))),
                 1.0F));
-        register(context, FALLEN_SKYROOT_LOG, AetherIIFeatures.FALLEN_LOG.get(), new FallenLogConfiguration(
-                BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get()),
-                UniformInt.of(2, 4),
-                Optional.empty(),
-                0.0F,
-                AetherIITags.Blocks.SUPPORTS_FALLEN_LOG
+        register(context, HOLYSTONE_LOGAN_ROCK, AetherIIFeatures.LOGAN_ROCK.get(), new LoganRockConfiguration(
+                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS)),
+                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRYALINN_MOSS_FLOOR_LOGAN_ROCK)),
+                new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 0.0, 1.0), new DensityTest(AetherIIBlocks.MOSSY_HOLYSTONE.get().defaultBlockState(), -1.0, 0.0)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_MOSSY_HOLYSTONE)),
+                UniformInt.of(6, 16),
+                AetherIITags.Blocks.SUPPORTS_BOULDER,
+                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_HOLYSTONE_FORMATION),
+                0.15F,
+                0.15F
         ));
-        register(context, FALLEN_WISPROOT_LOG, AetherIIFeatures.FALLEN_LOG.get(), new FallenLogConfiguration(
-                BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get()),
-                UniformInt.of(3, 6),
-                Optional.empty(),
-                0.0F,
-                AetherIITags.Blocks.SUPPORTS_FALLEN_LOG
+        register(context, ICESTONE_LOGAN_ROCK, AetherIIFeatures.LOGAN_ROCK.get(), new LoganRockConfiguration(
+                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HOLYSTONE_ROCKS)),
+                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.SHAYELINN_MOSS_FLOOR_LOGAN_ROCK)),
+                new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.ICESTONE.get().defaultBlockState(), -1.0, 0), new DensityTest(AetherIIBlocks.HOLYSTONE.get().defaultBlockState(), 0, 1.0)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_ARCTIC_PACKED_ICE)),
+                UniformInt.of(6, 16),
+                AetherIITags.Blocks.SUPPORTS_BOULDER,
+                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_HOLYSTONE_FORMATION),
+                0.15F,
+                0.15F
         ));
-        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), 1.5F, 2, true));
+        register(context, MOA_NEST, AetherIIFeatures.MOA_NEST.get(), new MoaNestConfiguration(BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()), UniformInt.of(1, 2), true));
         register(context, ANIMAL_DEN, AetherIIFeatures.ANIMAL_DEN.get(), new NoneFeatureConfiguration());
     }
 
@@ -453,6 +483,16 @@ public class HolyIslesConfiguredFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
+        WeightedList.Builder<BlockState> pluracian = new WeightedList.Builder<>();
+        for (Direction facing : FacingCountFlowerBlock.FACING.getPossibleValues()) {
+            pluracian.add(AetherIIBlocks.PLURACIAN.get().defaultBlockState().setValue(FacingCountFlowerBlock.FACING, facing), 1);
+        }
+        WeightedList.Builder<BlockState> goldshoot = new WeightedList.Builder<>();
+        for (Direction facing : FacingCountFlowerBlock.FACING.getPossibleValues()) {
+            for (int amount : FacingCountFlowerBlock.AMOUNT.getPossibleValues()) {
+                goldshoot.add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState().setValue(FacingCountFlowerBlock.AMOUNT, amount).setValue(FacingCountFlowerBlock.FACING, facing), amount);
+            }
+        }
         WeightedList.Builder<BlockState> holpupea = new WeightedList.Builder<>();
         for (Direction facing : MossFlowersBlock.FACING.getPossibleValues()) {
             for (int amount : MossFlowersBlock.AMOUNT.getPossibleValues()) {
@@ -467,7 +507,7 @@ public class HolyIslesConfiguredFeatures {
             }
         }
 
-        register(context, GRASS_FIELD, AetherIIFeatures.AETHER_GRASS.get(), (
+        register(context, GRASS_FIELD, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
                                 2345L,
@@ -483,7 +523,7 @@ public class HolyIslesConfiguredFeatures {
                         )
                 )
         ));
-        register(context, SMALL_GRASS, AetherIIFeatures.AETHER_GRASS.get(), (
+        register(context, SMALL_GRASS, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>()
                                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 2)
@@ -491,7 +531,7 @@ public class HolyIslesConfiguredFeatures {
                                 .build())
                 )
         ));
-        register(context, MEDIUM_GRASS, AetherIIFeatures.AETHER_GRASS.get(), (
+        register(context, MEDIUM_GRASS, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>()
                                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 2)
@@ -500,7 +540,7 @@ public class HolyIslesConfiguredFeatures {
                                 .build())
                 )
         ));
-        register(context, LARGE_GRASS, AetherIIFeatures.AETHER_GRASS.get(), (
+        register(context, LARGE_GRASS, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>()
                                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 2)
@@ -510,7 +550,7 @@ public class HolyIslesConfiguredFeatures {
                                 .build())
                 )
         ));
-        register(context, IRRADIATED_GRASS, AetherIIFeatures.AETHER_GRASS.get(), (
+        register(context, IRRADIATED_GRASS, AetherIIFeatures.AETHER_BLOCK.get(), (
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>()
                                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 1)
@@ -522,12 +562,16 @@ public class HolyIslesConfiguredFeatures {
                                 .build())
                 )
         ));
-        register(context, AETHER_FERN, AetherIIFeatures.AETHER_GRASS.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get().defaultBlockState())));
-        register(context, VALKYRIE_SPROUT, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.VALKYRIE_SPROUT.get().defaultBlockState().setValue(ValkyrieSproutBlock.AGE, 2))));
-        register(context, AETHER_BUSH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState())));
-        register(context, BLUEBERRY_BUSH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState())));
+        register(context, MYCELIAL_SPROUTS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.MYCELIAL_SPROUTS.get().defaultBlockState())));
+        register(context, AETHER_FERN, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get().defaultBlockState())));
+        register(context, VALKYRIE_SPROUT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.VALKYRIE_SPROUT.get().defaultBlockState().setValue(ValkyrieSproutBlock.AGE, 2))));
+        register(context, AETHER_BUSH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState())));
+        register(context, BLUEBERRY_BUSH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState())));
         register(context, ORANGE_TREE, AetherIIFeatures.ORANGE_TREE.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ORANGE_TREE.get().defaultBlockState().setValue(OrangeTreeBlock.AGE, 4))));
-        register(context, BRETTL_PLANT, AetherIIFeatures.BRETTL_PLANT.get(), new NoneFeatureConfiguration());
+        register(context, PHYGTAIL, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PHYGTAIL.get().defaultBlockState())));
+        register(context, CYAN_REEDS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.CYAN_REEDS.get().defaultBlockState())));
+        register(context, PINK_BELLS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PINK_BELLS.get().defaultBlockState())));
+        register(context, BRETTL_PLANT, AetherIIFeatures.BRETTL_PLANT.get());
 
         register(context, AETHER_BUSH_PATCH, AetherIIFeatures.MERGED.get(), new MergedConfiguration(List.of(
                 placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BUSH_FERNS_PATCH),
@@ -538,6 +582,20 @@ public class HolyIslesConfiguredFeatures {
                 BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get()),
                 new StraightTrunkPlacer(1, 0, 0),
                 BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get()),
+                new AetherBushFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
+                new TwoLayersFeatureSize(0, 0, 0))
+                .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
+        register(context, WISPTOP_BUSH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get()),
+                new StraightTrunkPlacer(1, 0, 0),
+                BlockStateProvider.simple(AetherIIBlocks.WISPTOP_LEAVES.get()),
+                new AetherBushFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
+                new TwoLayersFeatureSize(0, 0, 0))
+                .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
+        register(context, GREATROOT_BUSH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get()),
+                new StraightTrunkPlacer(1, 0, 0),
+                BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get()),
                 new AetherBushFoliagePlacer(ConstantInt.of(1), ConstantInt.of(0), 1),
                 new TwoLayersFeatureSize(0, 0, 0))
                 .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
@@ -553,98 +611,327 @@ public class HolyIslesConfiguredFeatures {
                 placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BLUEBERRY_BUSH_PATCH)
         )));
 
-        register(context, HOLY_ISLES_FLOWER_PATCH, AetherIIFeatures.AETHER_FLOWER.get(), (
+        register(context, HOLY_ISLES_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                         .add(AetherIIBlocks.AECHOR_CUTTING.get().defaultBlockState(), 2)
                         .add(AetherIIBlocks.CARRION_CUTTING.get().defaultBlockState(), 1)
                         .build()
                 ))
-        ));
-        register(context, HIGHFIELDS_FLOWER_PATCH, AetherIIFeatures.AETHER_FLOWER.get(), (
+        );
+        register(context, FLOURISHING_FIELD_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
-                        new DualNoiseProvider(
-                                new InclusiveRange<>(1, 3),
-                                new NormalNoise.NoiseParameters(-5, 1.0),
-                                1.0F,
-                                2345L,
-                                new NormalNoise.NoiseParameters(-1, 1.0),
-                                1.0F,
+                        new NoiseProvider(
+                                5432L,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
                                 List.of(
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.DANDELION.defaultBlockState()  //todo concept art 2:2
                                         AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.TARABLOOM.get().defaultBlockState()
                                 )
                         )
                 )
-        ));
-        register(context, HIGHFIELDS_FLOWER_FIELD, AetherIIFeatures.AETHER_GRASS.get(), (
+        );
+        register(context, VERDANT_WOODS_WARM_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 0.5, -3),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.POPPY.defaultBlockState(), //todo concept art 1:4
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.RED_TULIP.defaultBlockState(), //todo concept art 1:5
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.ORANGE_TULIP.defaultBlockState(), //todo concept art 2:3
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState() //Blocks.DANDELION.defaultBlockState() //todo concept art 2:2
+                                )
+                        )
+                )
+        );
+        register(context, VERDANT_WOODS_COOL_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, -0.5, 3.5),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, VERDANT_WOODS_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VERDANT_WOODS_WARM_FLOWERS)), 0.3F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VERDANT_WOODS_COOL_FLOWERS)))
+        );
+        register(context, SHROUDED_FOREST_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new DualNoiseProvider(
+                                new InclusiveRange<>(1, 2),
+                                new NormalNoise.NoiseParameters(-3, 2.0, 0.5, 1.0),
+                                0.75F,
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, 2.0, 1.0),
+                                0.5F,
+                                List.of(
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState()
+
+                                )
+                        )
+                )
+        );
+        register(context, SHIMMERING_BASIN_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
+                                        AetherIIBlocks.BURSTBLOSSOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(),
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.POPPY.defaultBlockState(), //todo concept art 1:4
+                                        AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), //Blocks.RED_TULIP.defaultBlockState(), //todo concept art 1:5
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), //Blocks.ORANGE_TULIP.defaultBlockState(), //todo concept art 2:3
+                                        AetherIIBlocks.GOLDSHOOT.get().defaultBlockState() //Blocks.DANDELION.defaultBlockState() //todo concept art 2:2
+                                )
+                        )
+                )
+        );
+        register(context, SHIMMERING_BASIN_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PHYGTAIL)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHIMMERING_BASIN_FLOWERS)))
+        );
+        register(context, MAGNETIC_PLURACIAN, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(pluracian)));
+        register(context, MAGNETIC_GOLDSHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(goldshoot)));
+        register(context, MAGNETIC_SCAR_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
                         new NoiseProvider(
                                 5432L,
-                                new NormalNoise.NoiseParameters(0, 1.0),
-                                0.1F,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
                                 List.of(
-                                        Blocks.AIR.defaultBlockState(),
-                                        AetherIIBlocks.HESPEROSE.get().defaultBlockState(),
-                                        Blocks.AIR.defaultBlockState(),
-                                        AetherIIBlocks.TARABLOOM.get().defaultBlockState(),
-                                        Blocks.AIR.defaultBlockState()
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
                                 )
                         )
                 )
-        ));
-        register(context, MAGNETIC_FLOWER_PATCH, AetherIIFeatures.AETHER_FLOWER.get(), (
+        );
+        register(context, MAGNETIC_SCAR_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.05F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.075F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_SCAR_FLOWERS)))
+        );
+        register(context, TURQUOISE_FOREST_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
-                        new DualNoiseProvider(
-                                new InclusiveRange<>(1, 3),
-                                new NormalNoise.NoiseParameters(-5, 1.0),
-                                1.0F,
+                        new NoiseProvider(
                                 2345L,
-                                new NormalNoise.NoiseParameters(-1, 1.0),
-                                1.0F,
+                                new NormalNoise.NoiseParameters(-2, 0.5, -3),
+                                0.75F,
                                 List.of(
                                         AetherIIBlocks.POASPROUT.get().defaultBlockState(),
                                         AetherIIBlocks.LILICHIME.get().defaultBlockState(),
-                                        AetherIIBlocks.PLURACIAN.get().defaultBlockState()
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState()
                                 )
                         )
                 )
-        ));
-        register(context,
-                ARCTIC_FLOWER_PATCH,
-                Feature.RANDOM_SELECTOR,
+        );
+        register(context, TURQUOISE_FOREST_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(AetherIIFeatures.AETHER_FLOWER.get(),
-                                new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(
-                                                BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT),
-                                                new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.replaceable(), BlockPredicate.noFluid()))), 0.5F)
-
-                ), PlacementUtils.inlinePlaced(AetherIIFeatures.AETHER_FLOWER.get(),
-                        new SimpleBlockConfiguration(
-                                new DualNoiseProvider(
-                                        new InclusiveRange<>(1, 3),
-                                        new NormalNoise.NoiseParameters(-5, 1.0),
-                                        1.0F,
-                                        2345L,
-                                        new NormalNoise.NoiseParameters(-1, 1.0),
-                                        1.0F,
-                                        List.of(
-                                                AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState()
-                                        )
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_GOLDSHOOT)), 0.2F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.175F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TURQUOISE_FOREST_FLOWERS)))
+        );
+        register(context, GLISTENING_SWAMP_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.MINT_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
                                 )
-                        ), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.anyOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), new MossyPredicate(Vec3i.ZERO.below())), BlockPredicate.replaceable(), BlockPredicate.noFluid())))
+                        )
                 )
+        );
+        register(context, GLISTENING_SWAMP_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.25F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GLISTENING_SWAMP_FLOWERS)))
+        );
+        register(context, VIOLET_HIGHWOODS_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new DualNoiseProvider(
+                                new InclusiveRange<>(1, 2),
+                                new NormalNoise.NoiseParameters(-3, 2.0, 0.5, 1.0),
+                                0.75F,
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, 2.0, 1.0),
+                                0.5F,
+                                List.of(
+                                        AetherIIBlocks.PURPLE_SWINGTIP.get().defaultBlockState(),
+                                        AetherIIBlocks.LILICHIME.get().defaultBlockState(),
+                                        AetherIIBlocks.POASPROUT.get().defaultBlockState()
+
+                                )
+                        )
+                )
+        );
+        register(context, VIOLET_HIGHWOODS_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_PLURACIAN)), 0.2F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(CYAN_REEDS)), 0.05F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VIOLET_HIGHWOODS_FLOWERS)))
+        );
+        register(context, ARCTIC_SATIVAL_SHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(SimpleStateProvider.simple(AetherIIBlocks.SATIVAL_SHOOT.get())));
+        register(context, ARCTIC_HOLPUPEA, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)));
+        register(context, ARCTIC_SPIKESPRING, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(SimpleStateProvider.simple(AetherIIBlocks.SPIKESPRING.get())));
+        register(context, FRIGID_SIERRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_SATIVAL_SHOOT)), 0.35F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)))
+        );
+        register(context, ENDURING_WOODLAND_DARK_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-4, -0.5, 3.5),
+                                0.875F,
+                                List.of(
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, ENDURING_WOODLAND_LIGHT_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-5, 0.5, -3),
+                                0.875F,
+                                List.of(
+                                        AetherIIBlocks.NEST_EGG.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_BLOSSOM.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, ENDURING_WOODLAND_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.025F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PINK_BELLS)), 0.125F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENDURING_WOODLAND_DARK_FLOWERS)), 0.3F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENDURING_WOODLAND_LIGHT_FLOWERS)))
+        );
+        register(context, FROZEN_LAKES_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, FROZEN_LAKES_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.3F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PINK_BELLS)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FROZEN_LAKES_FLOWERS)))
+        );
+        register(context, SHEER_TUNDRA_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                5432L,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState()
+                                )
+                        )
+                )
+        );
+        register(context, SHEER_TUNDRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.4F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHEER_TUNDRA_FLOWERS)))
         );
         register(context, MAGNETIC_SHROOM_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM.get().defaultBlockState())));
         register(context, BRYALINN_FLOWER_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(bryallinMossFlowers)));
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_GRASS.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        register(context, FERROSITE_PILLAR_BLOCK_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 12)
+                .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 12)
+                .add(AetherIIBlocks.TALL_AETHER_GRASS.get().defaultBlockState(), 12)
+                .add(AetherIIBlocks.POASPROUT.get().defaultBlockState(), 4)
+                .add(AetherIIBlocks.LILICHIME.get().defaultBlockState(), 4)
+                .add(AetherIIBlocks.PLURACIAN.get().defaultBlockState(), 4)
+                .add(AetherIIBlocks.AETHER_BUSH.get().defaultBlockState(), 3)
+                .add(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), 3)))
+        );
+        register(context, FERROSITE_PILLAR_VEGETATION_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.0065F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.003F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get())), 0.0085F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_BLOCK_PATCH)))
+        );
+        register(context, HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.HESPEROSE.get().defaultBlockState(), 3)
                 .add(AetherIIBlocks.TARABLOOM.get().defaultBlockState(), 3)
+                .add(AetherIIBlocks.PINK_SWINGTIP.get().defaultBlockState(), 3)
+                .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 3)
                 .add(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), 2)
         )));
-        register(context, MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_GRASS.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        register(context, MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 10)
                 .add(AetherIIBlocks.POASPROUT.get().defaultBlockState(), 2)
@@ -652,7 +939,7 @@ public class HolyIslesConfiguredFeatures {
                 .add(AetherIIBlocks.PLURACIAN.get().defaultBlockState(), 2)
                 .add(AetherIIBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), 2)
         )));
-        register(context, ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_GRASS.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        register(context, ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 20)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 20)
                 .add(AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(), 8)
@@ -665,30 +952,22 @@ public class HolyIslesConfiguredFeatures {
         register(context, BLOOMING_ARILUM, AetherIIFeatures.ARILUM.get(), new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM_PLANT.get()), UniformInt.of(1, 3), UniformInt.of(4, 6)));
         register(context, MIXED_ARILUM, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BLOOMING_ARILUM)), 0.6F),
-        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_ARILUM)), 0.15F)
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_ARILUM)), 0.15F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARILUM))));
         register(context, POND_ARILUM, AetherIIFeatures.ARILUM.get(), new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.ARILUM_PLANT.get()), UniformInt.of(0, 3), ConstantInt.of(0)));
 
         register(context, TREE_MOSS_COVER, AetherIIFeatures.TREE_MOSS_COVER.get());
 
-        register(context, AETHER_GRASS_BONEMEAL, AetherIIFeatures.AETHER_GRASS.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+        register(context, AETHER_GRASS_BONEMEAL, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(AetherIIBlocks.SHORT_AETHER_GRASS.get().defaultBlockState(), 1)
                 .add(AetherIIBlocks.MEDIUM_AETHER_GRASS.get().defaultBlockState(), 1)
                 .add(AetherIIBlocks.TALL_AETHER_GRASS.get().defaultBlockState(), 1)
         )));
-        register(context, ARILUM_BONEMEAL, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.ARILUM.get(),
-                                new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.ARILUM_PLANT.get()), UniformInt.of(1, 7), ConstantInt.of(0)),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER)))
-                        ), 0.5F)),
-                        PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.ARILUM.get(),
-                                new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM_PLANT.get()), UniformInt.of(1, 3), UniformInt.of(4, 6)),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARILUM), BlockPredicate.matchesBlocks(Blocks.WATER))))
-                )
-        );
-
+        register(context, ARILUM_BONEMEAL, AetherIIFeatures.ARILUM.get(), new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.ARILUM_PLANT.get()), UniformInt.of(1, 7), ConstantInt.of(0)));
+        register(context, BLOOMING_ARILUM_BONEMEAL, AetherIIFeatures.ARILUM.get(), new ArilumConfiguration(SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM.get()), SimpleStateProvider.simple(AetherIIBlocks.BLOOMING_ARILUM_PLANT.get()), UniformInt.of(1, 3), UniformInt.of(4, 6)));
+        register(context, ARILUM_RANDOM_BONEMEAL, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARILUM_BONEMEAL)), 0.5F)
+        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BLOOMING_ARILUM_BONEMEAL))));
     }
 
     private static void bootstrapTrees(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -715,6 +994,21 @@ public class HolyIslesConfiguredFeatures {
             }
         }
 
+        WeightedList.Builder<BlockState> skyrootLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.SKYROOT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> skyplaneLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.SKYPLANE_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> skybirchLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.SKYBIRCH_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> skypineLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.SKYPINE_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> wisprootLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.WISPROOT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> wisptopLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.WISPTOP_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> greatrootLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.GREATROOT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> greatoakLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.GREATOAK_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> greatboaLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.GREATBOA_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> amberootLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.AMBEROOT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> crystalrootLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.CRYSTALROOT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> irradiatedFlatLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.IRRADIATED_FLAT_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> irradiatedSpikedLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.IRRADIATED_SPIKED_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+        WeightedList.Builder<BlockState> irradiatedNeedleLeafLitter = AetherIIConfiguredFeatures.segmentedBlockPatchBuilder(AetherIIBlocks.IRRADIATED_NEEDLE_LEAF_LITTER.get(), 1, 4, LeafLitterBlock.AMOUNT, LeafLitterBlock.FACING);
+
         register(context, AMBEROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.AMBEROOT_DEPOSIT.get().defaultBlockState(), 3).add(AetherIIBlocks.AMBEROOT_LOG.get().defaultBlockState(), 2).build()),
@@ -722,7 +1016,10 @@ public class HolyIslesConfiguredFeatures {
                         new AmberootFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))))
+                        ).build());
         register(context, LARGE_AMBEROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.AMBEROOT_DEPOSIT.get().defaultBlockState(), 3).add(AetherIIBlocks.AMBEROOT_LOG.get().defaultBlockState(), 2).build()),
@@ -730,7 +1027,10 @@ public class HolyIslesConfiguredFeatures {
                         new LargeAmberootFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
                         new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(3)))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter))))
+                        )).build());
         register(context, SINGULAR_AMBEROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.AMBEROOT_DEPOSIT.get().defaultBlockState(), 3).add(AetherIIBlocks.AMBEROOT_LOG.get().defaultBlockState(), 2).build()),
@@ -738,7 +1038,10 @@ public class HolyIslesConfiguredFeatures {
                         new SingularAmberootFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter))))
+                        )).build());
 
         register(context, AMBEROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -749,7 +1052,13 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
         register(context, LARGE_AMBEROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -760,7 +1069,13 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
         register(context, SINGULAR_AMBEROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -771,7 +1086,13 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter)))),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4)
                         )).build());
 
         register(context, AMBEROOT_SNOWY, Feature.TREE,
@@ -783,9 +1104,11 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new AlterGroundTagDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()), AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE),
-                                new SnowDecorator(),
-                                new GroundFeatureDecorator(new WeightedStateProvider(twigs), 50),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F))).build());
+                                new SnowyLeavesDecorator(),
+                                new GroundBlockDecorator(new WeightedStateProvider(twigs), 50),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.5F, 0.33F, 0.4F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter))))
+                        )).build());
         register(context, LARGE_AMBEROOT_SNOWY, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.AMBEROOT_DEPOSIT.get().defaultBlockState(), 3).add(AetherIIBlocks.AMBEROOT_LOG.get().defaultBlockState(), 2).build()),
@@ -795,9 +1118,11 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new AlterGroundTagDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()), AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE),
-                                new SnowDecorator(),
-                                new GroundFeatureDecorator(new WeightedStateProvider(twigs), 50),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F))).build());
+                                new SnowyLeavesDecorator(),
+                                new GroundBlockDecorator(new WeightedStateProvider(twigs), 50),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter))))
+                        )).build());
         register(context, SINGULAR_AMBEROOT_SNOWY, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.AMBEROOT_DEPOSIT.get().defaultBlockState(), 3).add(AetherIIBlocks.AMBEROOT_LOG.get().defaultBlockState(), 2).build()),
@@ -807,9 +1132,11 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new AlterGroundTagDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()), AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE),
-                                new SnowDecorator(),
-                                new GroundFeatureDecorator(new WeightedStateProvider(twigs), 50),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F))).build());
+                                new SnowyLeavesDecorator(),
+                                new GroundBlockDecorator(new WeightedStateProvider(twigs), 50),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.AMBEROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.1F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(amberootLeafLitter))))
+                        )).build());
 
         register(context, TREES_AMBEROOT_FIELDS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SINGULAR_AMBEROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.3F),
@@ -837,7 +1164,8 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new CrystalApplesDecorator(),
-                                new CrystalTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_WOOD.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_TRUNK.get().defaultBlockState()))
+                                new CrystalTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_WOOD.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_TRUNK.get().defaultBlockState())),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(crystalrootLeafLitter))))
                         )).build());
         register(context, CRYSTALROOT_SAPLING, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -846,7 +1174,56 @@ public class HolyIslesConfiguredFeatures {
                         new CrystalrootFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_TRUNK.get().defaultBlockState()), 0.33F, 0.0F, 0.0F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.CRYSTALROOT_TRUNK.get().defaultBlockState()), 0.33F, 0.0F, 0.0F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(crystalrootLeafLitter))))
+                        )).build());
+
+        register(context, FALLEN_BRYALINN_SKYROOT_TREE, AetherIIFeatures.FALLEN_TREE.get(), new AetherFallenTreeConfiguration.FallenTreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get()),
+                ConstantInt.of(1),
+                UniformInt.of(4, 7)
+        ).logDecorators(ImmutableList.of(
+                new PlaceOnGroundDecorator(5, 1, 1, BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get())),
+                new MossFallenLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), 0.45F)
+        )).stumpDecorators(ImmutableList.of(
+                new MossFallenStumpsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), 1.0F)
+        )).build());
+        register(context, FALLEN_SHAYELINN_SKYROOT_TREE, AetherIIFeatures.FALLEN_TREE.get(), new AetherFallenTreeConfiguration.FallenTreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get()),
+                ConstantInt.of(1),
+                UniformInt.of(4, 7)
+        ).logDecorators(ImmutableList.of(
+                new PlaceOnGroundDecorator(4, 1, 1, BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_CARPET.get())),
+                new MossFallenLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_VINES.get()), 0.35F)
+        )).stumpDecorators(ImmutableList.of(
+                new MossFallenStumpsDecorator(BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_VINES.get()), 1.0F)
+        )).build());
+        register(context, FALLEN_WISPROOT_TREE, AetherIIFeatures.FALLEN_TREE.get(), new AetherFallenTreeConfiguration.FallenTreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get()),
+                UniformInt.of(1, 2),
+                UniformInt.of(4, 11)
+        ).logDecorators(ImmutableList.of(
+                new PlaceOnGroundDecorator(5, 1, 1, BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get())),
+                new MossFallenLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), 0.45F)
+        )).stumpDecorators(ImmutableList.of(
+                new MossFallenStumpsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), 1.0F)
+        )).build());
+        register(context, FALLEN_OVERGROWN_WISPROOT_TREE, AetherIIFeatures.FALLEN_TREE.get(), new AetherFallenTreeConfiguration.FallenTreeConfigurationBuilder(
+                BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get()),
+                UniformInt.of(1, 3),
+                UniformInt.of(4, 11)
+        ).logDecorators(ImmutableList.of(
+                new PlaceOnGroundDecorator(10, 1, 1, BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get())),
+                new AttachedToLogsDecorator(0.1F, BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM.get()), List.of(Direction.UP)),
+                new AttachedToLogsDecorator(0.5F, BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), List.of(Direction.UP)),
+                new MossCoverLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_COVER.get()), 1.0F),
+                new HorizontalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(1, 3))
+        )).stumpDecorators(ImmutableList.of(
+                new AttachedToLogsDecorator(1.0F, BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), List.of(Direction.UP)),
+                new MossCoverLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_COVER.get()), 1.0F),
+                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), ConstantInt.of(3))
+        )).build());
 
         // Highfields
         register(context, SKYROOT, Feature.TREE,
@@ -856,7 +1233,10 @@ public class HolyIslesConfiguredFeatures {
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
                         new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                         new TwoLayersFeatureSize(1, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
         register(context, SKYROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -865,16 +1245,16 @@ public class HolyIslesConfiguredFeatures {
                         new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6))).build());
-        register(context, SKYROOT_WITH_LEAF_PILES, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(4, 2, 1),
-                        BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
-                        new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                        new TwoLayersFeatureSize(1, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3))).build());
+                        .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
         register(context, SHORT_SKYROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -882,7 +1262,10 @@ public class HolyIslesConfiguredFeatures {
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
                         new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                         new TwoLayersFeatureSize(1, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
         register(context, SHORT_SKYROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -891,16 +1274,17 @@ public class HolyIslesConfiguredFeatures {
                         new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6))).build());
+                        .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
         register(context, LARGE_SKYROOT, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(7, 6, 0), BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
-                        new LargeSkyrootFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
-                        new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(3)))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F))).build());
-        register(context, LARGE_SKYROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
                         new StraightTrunkPlacer(7, 6, 0), BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
@@ -909,7 +1293,25 @@ public class HolyIslesConfiguredFeatures {
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(64, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
+        register(context, LARGE_SKYROOT_WITH_FERNS, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
+                        new StraightTrunkPlacer(7, 6, 0), BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
+                        new LargeSkyrootFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
+                        new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(3)))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
                         )).build());
         register(context, NEST_SKYROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -918,15 +1320,10 @@ public class HolyIslesConfiguredFeatures {
                         new NestSkyrootFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
                         new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(4)))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.6F, 0.7F))).build());
-        register(context, NEST_SKYROOT_WITH_LEAF_PILES, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(12, 3, 0), BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAVES.get().defaultBlockState()),
-                        new NestSkyrootFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
-                        new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(4)))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3), new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.5F, 0.7F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.75F, 0.6F, 0.7F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyrootLeafLitter))))
+                        )).build());
         register(context, SKYPLANE, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -934,7 +1331,10 @@ public class HolyIslesConfiguredFeatures {
                         new SkyplaneFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.35F, 0.2F, 0.3F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.35F, 0.2F, 0.3F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyplaneLeafLitter))))
+                        )).build());
         register(context, SKYPLANE_PATCH, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -943,12 +1343,10 @@ public class HolyIslesConfiguredFeatures {
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYPLANE_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3),
+                                new PlaceOnGroundDecorator(256, 4, 3, new WeightedStateProvider(skyplaneLeafLitter)),
                                 new ShroudedCanopyDecorator(
                                         BlockStateProvider.simple(AetherIIBlocks.WOVEN_SKYROOT_STICKS.get().defaultBlockState()),
                                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_WOOD.get().defaultBlockState()),
-                                        BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get().defaultBlockState()),
-                                        BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get().defaultBlockState()),
                                         UniformInt.of(2, 5),
                                         UniformInt.of(4, 7),
                                         UniformInt.of(2, 4),
@@ -961,7 +1359,10 @@ public class HolyIslesConfiguredFeatures {
                         new SkyplaneFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.15F, 0.15F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.15F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyplaneLeafLitter))))
+                        )).build());
         register(context, SHORT_SKYPLANE_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
@@ -970,103 +1371,145 @@ public class HolyIslesConfiguredFeatures {
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
                                 new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.15F, 0.15F),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skyplaneLeafLitter))))
                         )).build());
         register(context, WISPROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(11, 4, 0), BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAVES.get().defaultBlockState()),
-                        new WisprootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
-                        new TwoLayersFeatureSize(2, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).decorators(List.of(new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())))).build());
-        register(context, WISPROOT_WITH_FERNS, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(11, 4, 0), BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAVES.get().defaultBlockState()),
+                        new StraightTrunkPlacer(12, 4, 0), BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAVES.get().defaultBlockState()),
                         new WisprootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(2, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
-                                new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(wisprootLeafLitter))))
                         )).build());
-        register(context, WISPROOT_WITH_LEAF_PILES, Feature.TREE,
+        register(context, WISPROOT_WITH_FERNS, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(11, 4, 0), BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAVES.get().defaultBlockState()),
+                        new StraightTrunkPlacer(12, 4, 0), BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAVES.get().defaultBlockState()),
                         new WisprootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(2, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).decorators(List.of(
-                                new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3))).build());
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(wisprootLeafLitter))))
+                        )).build());
         register(context, GREATOAK, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(16, 2, 1), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
-                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
-                        new TwoLayersFeatureSize(1, 1, 2))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
-        register(context, GREATOAK_WITH_LEAF_PILES, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(20, 15, 4), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(17, 2, 1), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
                         new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 1, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3))).build());
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatoakLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 3))
+                        )).build());
+        register(context, TALL_GREATOAK, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
+                        new GiantTrunkPlacer(21, 2, 4), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new TwoLayersFeatureSize(1, 1, 2))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatoakLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(2, 5)),
+                                new HangingLeavesDecorator(BlockStateProvider.simple(AetherIIBlocks.HANGING_GREATOAK_LEAVES.get()), 0.35F)
+                        )).build());
+        register(context, TALL_GREATOAK_WITH_LEAF_PILES, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
+                        new GiantTrunkPlacer(21, 2, 4), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new TwoLayersFeatureSize(1, 1, 2))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new PlaceOnGroundDecorator(128, 4, 3, new WeightedStateProvider(greatoakLeafLitter)),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(2, 5)),
+                                new HangingLeavesDecorator(BlockStateProvider.simple(AetherIIBlocks.HANGING_GREATOAK_LEAVES.get()), 0.35F)
+                        )).build());
         register(context, SHORT_GREATOAK, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(12, 2, 0), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
-                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
-                        new TwoLayersFeatureSize(1, 0, 2))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
-        register(context, SHORT_GREATOAK_WITH_FERNS, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(12, 2, 0), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(13, 2, 0), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
                         new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_FERN.get()), 6)))
-                        .build());
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatoakLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), ConstantInt.of(1))
+                        )).build());
+        register(context, SHORT_GREATOAK_WITH_FERNS, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
+                        new GiantTrunkPlacer(13, 2, 0), BlockStateProvider.simple(AetherIIBlocks.GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new TwoLayersFeatureSize(1, 0, 2))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new GroundFeatureDecorator(configuredFeatures.getOrThrow(MOSSY_HOLYSTONE_BOULDER), 100),
+                                new GroundBlockDecorator(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                                        .add(AetherIIBlocks.AETHER_FERN.get().defaultBlockState(), 10)
+                                        .add(AetherIIBlocks.GOLDSHOOT.get().defaultBlockState(), 1) //todo concept art 2:3
+                                        .add(AetherIIBlocks.ROUGE_TULIPS.get().defaultBlockState(), 1)
+                                        .build()
+                                ), 4),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatoakLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), ConstantInt.of(1))
+                        )).build());
 
         register(context, TREES_BIOME_FLOURISHING_FIELD, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.1F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(LARGE_SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.3F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYPLANE_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPLANE_SAPLING.get())), 0.01F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.2F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATOAK_SAPLING.get())), 0.005F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK_WITH_FERNS), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATOAK_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.005F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_FIELDS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.1F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get()))));
         register(context, TREES_BIOME_VERDANT_WOODS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(LARGE_SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.6F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(NEST_SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.015F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_BRYALINN_SKYROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.15F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_WISPROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.015F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPLANE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPLANE_SAPLING.get())), 0.01F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.1F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATOAK_SAPLING.get())), 0.005F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATOAK_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.005F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_DENSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.05F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get()))));
         register(context, TREES_BIOME_SHROUDED_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPLANE_PATCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.1F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.025F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT_WITH_LEAF_PILES), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.015F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(NEST_SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.0015F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(NEST_SKYROOT_WITH_LEAF_PILES), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.0005F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_BRYALINN_SKYROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.01F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.015F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPROOT_WITH_LEAF_PILES), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.005F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATOAK), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATOAK_SAPLING.get())), 0.015F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATOAK_WITH_LEAF_PILES), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATOAK_SAPLING.get())), 0.005F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TALL_GREATOAK), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATOAK_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.02F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TALL_GREATOAK_WITH_LEAF_PILES), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATOAK_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.01F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.01F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPLANE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPLANE_SAPLING.get()))));
         register(context, TREES_BIOME_SHIMMERING_BASIN, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.6F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(LARGE_SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.3F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYPLANE_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPLANE_SAPLING.get())), 0.05F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATOAK_SAPLING.get())), 0.025F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_FIELDS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.1F)
-        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYROOT_WITH_FERNS), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get()))));
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.6F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(LARGE_SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.3F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYPLANE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPLANE_SAPLING.get())), 0.05F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_GREATOAK), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATOAK_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.025F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.1F)
+        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHORT_SKYROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get()))));
 
         // Magnetic
         register(context, SKYBIRCH, Feature.TREE,
@@ -1076,14 +1519,21 @@ public class HolyIslesConfiguredFeatures {
                         new SkybirchFoliagePlacer(ConstantInt.of(1), ConstantInt.of(2)),
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.1F, 0.2F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.1F, 0.2F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skybirchLeafLitter))))
+                        )).build());
         register(context, WISPTOP, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
                         new StraightTrunkPlacer(13, 6, 0), BlockStateProvider.simple(AetherIIBlocks.WISPTOP_LEAVES.get().defaultBlockState()),
                         new WisptopFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(2, 0, 1))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).decorators(List.of(new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())))).build());
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(List.of(
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(wisptopLeafLitter))))
+                        )).build());
         register(context, WISPTOP_WITH_LEAF_PILES, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
@@ -1091,23 +1541,46 @@ public class HolyIslesConfiguredFeatures {
                         new WisptopFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(2, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).decorators(List.of(
-                                new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())),
-                                new GroundFeatureDecorator(BlockStateProvider.simple(AetherIIBlocks.WISPTOP_LEAF_PILE.get().defaultBlockState().setValue(AetherLeafPileBlock.PERSISTENT, true)), 3))).build());
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 2)),
+                                new PlaceOnGroundDecorator(128, 4, 3, new WeightedStateProvider(wisptopLeafLitter)),
+                                new WisptopSandDecorator(BlockStateProvider.simple(AetherIIBlocks.FERROSITE_SAND.get()), 0.15F),
+                                new MossCoverLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_COVER.get().defaultBlockState()), 1.0F)
+                        )).build());
+        register(context, WISPTOP_WITH_FERROSITE_SAND, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
+                        new StraightTrunkPlacer(13, 6, 0), BlockStateProvider.simple(AetherIIBlocks.WISPTOP_LEAVES.get().defaultBlockState()),
+                        new WisptopFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new TwoLayersFeatureSize(2, 0, 1))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).decorators(List.of(
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 2)),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(wisptopLeafLitter)))),
+                                new WisptopSandDecorator(BlockStateProvider.simple(AetherIIBlocks.FERROSITE_SAND.get()), 0.15F),
+                                new MossCoverLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_COVER.get().defaultBlockState()), 1.0F)
+                        )).build());
         register(context, GREATROOT, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(6, 2, 5), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get().defaultBlockState()),
-                        new GreatrootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
-                        new TwoLayersFeatureSize(1, 0, 2))
-                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get())).build());
-        register(context, SWAMP_GREATROOT, Feature.TREE,
-                new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(7, 2, 6), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(7, 2, 3), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get().defaultBlockState()),
                         new GreatrootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(ImmutableList.of(new MossDecorator(AetherIIBlockStateProperties.Mossy.BRYALINN, SimpleStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(bryallinMossFlowers))))).belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get().defaultBlockState())).build());
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatrootLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 2))
+                        )).build());
+        register(context, SWAMP_GREATROOT, Feature.TREE,
+                new TreeConfiguration.TreeConfigurationBuilder(
+                        BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
+                        new GiantTrunkPlacer(7, 1, 1), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LEAVES.get().defaultBlockState()),
+                        new GreatrootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new TwoLayersFeatureSize(1, 0, 2))
+                        .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
+                        .decorators(ImmutableList.of(
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.BRYALINN, SimpleStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(bryallinMossFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatrootLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), ConstantInt.of(1))
+                        )).belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get().defaultBlockState())).build());
 
         register(context, SMALL_MAGNETIC_SHROOM, AetherIIFeatures.SMALL_MAGNETIC_SHROOM.get(), new BigMagneticShroomConfiguration(
                 new NoiseThresholdProvider(
@@ -1183,12 +1656,14 @@ public class HolyIslesConfiguredFeatures {
 
         register(context, TREES_BIOME_MAGNETIC_SCAR, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.35F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATROOT_SAPLING.get())), 0.01F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATROOT_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.01F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.025F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get()))));
         register(context, TREES_BIOME_TURQUOISE_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_BRYALINN_SKYROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.025F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.0075F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATROOT_SAPLING.get())), 0.05F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_WISPROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.0075F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATROOT_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.05F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_DENSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.005F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get()))));
         register(context, TREES_BIOME_GLISTENING_SWAMP, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
@@ -1197,68 +1672,80 @@ public class HolyIslesConfiguredFeatures {
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get()))));
         register(context, TREES_BIOME_VIOLET_HIGHWOODS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP_WITH_LEAF_PILES), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPTOP_SAPLING.get())), 0.25F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_OVERGROWN_WISPROOT_TREE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPROOT_SAPLING.get())), 0.25F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYBIRCH), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYBIRCH_SAPLING.get())), 0.005F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATROOT_SAPLING.get())), 0.002F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATROOT), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATROOT_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.002F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SPARSE), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.0025F)
-        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPTOP_SAPLING.get()))));
+        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(WISPTOP_WITH_FERROSITE_SAND), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.WISPTOP_SAPLING.get()))));
         register(context, MAGNETIC_SHROOMS_BIOME_GLISTENING_SWAMP, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HUGE_MAGNETIC_SHROOM), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.TALL_AETHER_GRASS.get())), 0.15F),
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MEDIUM_MAGNETIC_SHROOM), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.TALL_AETHER_GRASS.get())), 0.35F)
-        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SMALL_MAGNETIC_SHROOM), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.TALL_AETHER_GRASS.get()))));
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HUGE_MAGNETIC_SHROOM), BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Vec3i.ZERO.below(), AetherIIBlocks.FERROSITE_MUD.get()))), 0.15F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MEDIUM_MAGNETIC_SHROOM), BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Vec3i.ZERO.below(), AetherIIBlocks.FERROSITE_MUD.get()))), 0.35F)
+        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SMALL_MAGNETIC_SHROOM), BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Vec3i.ZERO.below(), AetherIIBlocks.FERROSITE_MUD.get())))));
 
         // Arctic
         register(context, SKYPINE, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(6, 4, 1), BlockStateProvider.simple(AetherIIBlocks.SKYPINE_LEAVES.get().defaultBlockState()),
-                        new SkypineFoliagePlacer(UniformInt.of(3, 5), ConstantInt.of(2)),
+                        new StraightTrunkPlacer(6, 4, 2), BlockStateProvider.simple(AetherIIBlocks.SKYPINE_LEAVES.get().defaultBlockState()),
+                        new SkypineFoliagePlacer(UniformInt.of(3, 6), ConstantInt.of(2)),
                         new TwoLayersFeatureSize(2, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .decorators(List.of(new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F))).build());
+                        .decorators(List.of(
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skypineLeafLitter))))
+                        )).build());
         register(context, SKYPINE_DECORATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(6, 4, 1), BlockStateProvider.simple(AetherIIBlocks.SKYPINE_LEAVES.get().defaultBlockState()),
-                        new SkypineFoliagePlacer(UniformInt.of(3, 5), ConstantInt.of(2)),
+                        new StraightTrunkPlacer(6, 4, 2), BlockStateProvider.simple(AetherIIBlocks.SKYPINE_LEAVES.get().defaultBlockState()),
+                        new SkypineFoliagePlacer(UniformInt.of(3, 6), ConstantInt.of(2)),
                         new TwoLayersFeatureSize(2, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new AlterGroundTagDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()), AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE),
-                                new SnowDecorator(),
-                                new GroundFeatureDecorator(new WeightedStateProvider(twigs), 50),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F)))
-                        .build());
+                                new SnowyLeavesDecorator(),
+                                new GroundBlockDecorator(new WeightedStateProvider(twigs), 50),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(skypineLeafLitter))))
+                        )).build());
         register(context, GREATBOA, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(15, 3, 8), BlockStateProvider.simple(AetherIIBlocks.GREATBOA_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(17, 3, 4), BlockStateProvider.simple(AetherIIBlocks.GREATBOA_LEAVES.get().defaultBlockState()),
                         new GreatboaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 2, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
-                        .build());
+                        .decorators(List.of(
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatboaLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 3))
+                        )).build());
         register(context, GREATBOA_DECORATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(15, 3, 8), BlockStateProvider.simple(AetherIIBlocks.GREATBOA_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(17, 3, 4), BlockStateProvider.simple(AetherIIBlocks.GREATBOA_LEAVES.get().defaultBlockState()),
                         new GreatboaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 2, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(List.of(
                                 new AlterGroundTagDecorator(BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()), AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE),
-                                new SnowDecorator(),
-                                new GroundFeatureDecorator(new WeightedStateProvider(twigs), 50)))
-                        .build());
+                                new SnowyLeavesDecorator(),
+                                new GroundBlockDecorator(new WeightedStateProvider(twigs), 50),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(greatboaLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 3))
+                        )).build());
 
         register(context, TREES_BIOME_FRIGID_SIERRA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPINE_DECORATED), BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE))), 0.1F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_SHAYELINN_SKYROOT_TREE), BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE))), 0.05F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPINE_DECORATED), BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE))), 0.33F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SNOWY), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.0025F)
-        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE)))));
+        ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE))))));
         register(context, TREES_BIOME_ENDURING_WOODLANDS, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATBOA_SAPLING.get())), 0.03F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FALLEN_SHAYELINN_SKYROOT_TREE), BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(BlockPos.ZERO.below(), AetherIITags.Blocks.SUPPORTS_ARCTIC_TREE))), 0.025F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATBOA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.03F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SNOWY), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.00375F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPINE_DECORATED), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPINE_SAPLING.get()))));
         register(context, TREES_BIOME_FROZEN_LAKES, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
-                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.GREATBOA_SAPLING.get())), 0.35F),
+                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_DECORATED), BlockPredicateFilter.forPredicate(new DoubleTreeSurfacePredicate(BlockPredicate.wouldSurvive(AetherIIBlocks.GREATBOA_SAPLING.get().defaultBlockState(), BlockPos.ZERO)))), 0.35F),
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(TREES_AMBEROOT_SNOWY), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.AMBEROOT_SAPLING.get())), 0.0075F)
         ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKYPINE_DECORATED), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYPINE_SAPLING.get()))));
 
@@ -1271,8 +1758,9 @@ public class HolyIslesConfiguredFeatures {
                         new TwoLayersFeatureSize(1, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter))))))
                         .build());
         register(context, LARGE_SKYROOT_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -1282,9 +1770,10 @@ public class HolyIslesConfiguredFeatures {
                         new TwoLayersFeatureSize(0, 0, 0, OptionalInt.of(3)))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F)))
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.5F, 0.35F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter))))))
                         .build());
         register(context, SKYPLANE_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -1294,9 +1783,10 @@ public class HolyIslesConfiguredFeatures {
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.35F, 0.2F, 0.3F)))
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.35F, 0.2F, 0.3F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedSpikedLeafLitter))))))
                         .build());
         register(context, SKYBIRCH_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -1306,33 +1796,36 @@ public class HolyIslesConfiguredFeatures {
                         new ThreeLayersFeatureSize(1, 1, 0, 1, 0, OptionalInt.empty()))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.1F, 0.2F)))
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.25F, 0.1F, 0.2F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedSpikedLeafLitter))))))
                         .build());
         register(context, SKYPINE_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.SKYROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(6, 4, 1), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_SKYPINE_LEAVES.get().defaultBlockState()),
-                        new SkypineFoliagePlacer(UniformInt.of(3, 5), ConstantInt.of(2)),
+                        new StraightTrunkPlacer(6, 4, 2), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_SKYPINE_LEAVES.get().defaultBlockState()),
+                        new SkypineFoliagePlacer(UniformInt.of(3, 6), ConstantInt.of(2)),
                         new TwoLayersFeatureSize(2, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
-                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F)))
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new SimpleTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.SKYROOT_TRUNK.get().defaultBlockState()), 0.2F, 0.2F, 0.15F),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedNeedleLeafLitter))))))
                         .build());
         register(context, WISPROOT_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.WISPROOT_LOG.get().defaultBlockState()),
-                        new StraightTrunkPlacer(11, 4, 0), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_WISPROOT_LEAVES.get().defaultBlockState()),
+                        new StraightTrunkPlacer(12, 4, 0), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_WISPROOT_LEAVES.get().defaultBlockState()),
                         new WisprootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(2, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())),
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter))))))
                         .build());
         register(context, WISPTOP_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
@@ -1342,43 +1835,50 @@ public class HolyIslesConfiguredFeatures {
                         new TwoLayersFeatureSize(2, 0, 1))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new WisprootTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState())),
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
+                                new VerticalMossyWisprootLogsDecorator(BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.MOSSY_WISPROOT_LOG_BASE.get().defaultBlockState()), UniformInt.of(0, 1)),
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedSpikedLeafLitter))))))
                         .build());
         register(context, GREATROOT_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(6, 2, 5), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(7, 2, 3), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES.get().defaultBlockState()),
                         new GreatrootFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
-                        .build());
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 2))
+                        )).build());
         register(context, GREATOAK_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(12, 2, 0), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES.get().defaultBlockState()),
+                        new GiantTrunkPlacer(13, 2, 0), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES.get().defaultBlockState()),
                         new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 0, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
-                        .build());
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), ConstantInt.of(1))
+                        )).build());
         register(context, GREATBOA_IRRADIATED, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
                         BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()),
-                        new GiantTrunkPlacer(15, 3, 8), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES.get().defaultBlockState()),
-                        new GreatoakFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
+                        new GiantTrunkPlacer(17, 3, 4), BlockStateProvider.simple(AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES.get().defaultBlockState()),
+                        new GreatboaFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0)),
                         new TwoLayersFeatureSize(1, 2, 2))
                         .ignoreVines().belowTrunkProvider(BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()))
                         .decorators(ImmutableList.of(
-                                new IrradiationTreeDecorator(),
-                                new MossDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers)))))
-                        .build());
+                                new IrradiatedLeavesDecorator(),
+                                new MossyLeavesDecorator(AetherIIBlockStateProperties.Mossy.AMBRELINN, SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get()), SimpleStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_VINES.get()), Optional.of(new WeightedStateProvider(tarahespFlowers))),
+                                new RandomDecorator(0.6F, List.of(new PlaceOnGroundDecorator(32, 4, 3, new WeightedStateProvider(irradiatedFlatLeafLitter)))),
+                                new GiantTrunkTreeDecorator(BlockStateProvider.simple(AetherIIBlocks.GREATROOT_LOG.get().defaultBlockState()), BlockStateProvider.simple(AetherIIBlocks.GREATROOT_TRUNK.get().defaultBlockState()), UniformInt.of(1, 3))
+                        )).build());
 
         register(context, TREES_IRRADIATED, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(LARGE_SKYROOT_IRRADIATED), PlacementUtils.filteredByBlockSurvival(AetherIIBlocks.SKYROOT_SAPLING.get())), 0.4F),
@@ -1446,6 +1946,18 @@ public class HolyIslesConfiguredFeatures {
                 bryalinnFlowers.add(AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get().defaultBlockState().setValue(MossFlowersBlock.AMOUNT, i).setValue(MossFlowersBlock.FACING, direction), 1);
             }
         }
+        WeightedList.Builder<BlockState> holpupea = new WeightedList.Builder<>();
+        for (Direction facing : MossFlowersBlock.FACING.getPossibleValues()) {
+            for (int amount : MossFlowersBlock.AMOUNT.getPossibleValues()) {
+                holpupea.add(AetherIIBlocks.HOLPUPEA.get().defaultBlockState().setValue(MossFlowersBlock.AMOUNT, amount).setValue(MossFlowersBlock.FACING, facing), amount);
+            }
+        }
+        WeightedList.Builder<BlockState> tarahespFlowers = WeightedList.builder();
+        for (int i = 1; i <= 4; i++) {
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                tarahespFlowers.add(AetherIIBlocks.TARAHESP_FLOWERS.get().defaultBlockState().setValue(MossFlowersBlock.AMOUNT, i).setValue(MossFlowersBlock.FACING, direction), 1);
+            }
+        }
 
         register(context, SKY_ROOTS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.SKY_ROOTS.get().defaultBlockState())));
         register(context, FROSTED_SKY_ROOTS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.SKY_ROOTS.get().defaultBlockState().setValue(AetherHangingRootsBlock.SNOWY, true))));
@@ -1460,31 +1972,29 @@ public class HolyIslesConfiguredFeatures {
                 )
         ));
 
-        register(context, POINTED_HOLYSTONE, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(
+        register(context, POINTED_HOLYSTONE, AetherIIFeatures.POINTED_STONE.get(), new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_HOLYSTONE.get()), 0.2F, 0.7F, 0.5F, 0.5F));
+        register(context, POINTED_ICHORITE, AetherIIFeatures.POINTED_STONE.get(), new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.ICHORITE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_ICHORITE.get()), 0.2F, 0.7F, 0.5F, 0.5F));
+        register(context, POINTED_HOLYSTONE_PATCH, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(
                 HolderSet.direct(
                         PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.POINTED_STONE.get(),
-                                new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_HOLYSTONE.get()), 0.2F, 0.7F, 0.5F, 0.5F),
+                                configuredFeatures.getOrThrow(POINTED_HOLYSTONE),
                                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(1))
                         ),
                         PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.POINTED_STONE.get(),
-                                new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_HOLYSTONE.get()), 0.2F, 0.7F, 0.5F, 0.5F),
+                                configuredFeatures.getOrThrow(POINTED_HOLYSTONE),
                                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(-1))
                         ))));
-        register(context, POINTED_ICHORITE, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(
+        register(context, POINTED_ICHORITE_PATCH, Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(
                 HolderSet.direct(
                         PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.POINTED_STONE.get(),
-                                new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.ICHORITE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_ICHORITE.get()), 0.2F, 0.7F, 0.5F, 0.5F),
+                                configuredFeatures.getOrThrow(POINTED_ICHORITE),
                                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(1))
                         ),
                         PlacementUtils.inlinePlaced(
-                                AetherIIFeatures.POINTED_STONE.get(),
-                                new PointedStoneConfiguration(BlockStateProvider.simple(AetherIIBlocks.ICHORITE.get()), BlockStateProvider.simple(AetherIIBlocks.POINTED_ICHORITE.get()), 0.2F, 0.7F, 0.5F, 0.5F),
+                                configuredFeatures.getOrThrow(POINTED_ICHORITE),
                                 EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, 12),
                                 RandomOffsetPlacement.vertical(ConstantInt.of(-1))
                         ))));
@@ -1492,47 +2002,29 @@ public class HolyIslesConfiguredFeatures {
         register(context, ENCHANTED_GRASS_BLOCKS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK.get().defaultBlockState())));
         register(
                 context,
-                GRASS_AND_DIRT_FLOOR,
+                QUICKSOIL_FLOOR,
                 Feature.VEGETATION_PATCH,
                 new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_BLOCKS),
-                                        CountPlacement.of(20),
-                                        RandomOffsetPlacement.ofTriangle(4, 4),
-                                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE), BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)))
-                                ), 0.25F)),
-                                placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH))),
+                        AetherIITags.Blocks.QUICKSOIL_REPLACEABLE,
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-2, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.QUICKSOIL.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSOIL.get().defaultBlockState(),
+                                        AetherIIBlocks.QUICKSOIL.get().defaultBlockState(),
+                                        AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState(),
+                                        AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState()
+                                )
+                        ),
+                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRETTL_PATCH),
                         CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
+                        UniformInt.of(2, 3),
+                        0.5F,
                         3,
-                        0.65F,
-                        UniformInt.of(2, 5),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                ENCHANTED_GRASS_AND_DIRT_FLOOR,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENCHANTED_GRASS_BLOCKS),
-                                        CountPlacement.of(20),
-                                        RandomOffsetPlacement.ofTriangle(4, 4),
-                                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(AetherIITags.Blocks.GRASS_AND_DIRT_REPLACEABLE), BlockPredicate.matchesBlocks(Vec3i.ZERO.above(), Blocks.AIR)))
-                                ), 0.25F)),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(IRRADIATED_GRASS)))),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        3,
-                        0.9F,
-                        UniformInt.of(2, 5),
+                        0.05F,
+                        UniformInt.of(2, 3),
                         0.75F
                 )
         );
@@ -1541,16 +2033,17 @@ public class HolyIslesConfiguredFeatures {
                 SMALL_MYCELIUM_FLOOR,
                 Feature.VEGETATION_PATCH,
                 new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
+                        AetherIITags.Blocks.MYCELIAL_AETHER_DIRT_REPLACEABLE,
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(AetherIIBlocks.COARSE_AETHER_DIRT.get().defaultBlockState(), 10).add(AetherIIBlocks.MYCELIAL_AETHER_DIRT.get().defaultBlockState(), 15).build()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SMALL_MAGNETIC_SHROOM)), 0.2F)),
-                                placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_MAGNETIC_SHROOM_PATCH))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SMALL_MAGNETIC_SHROOM)), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_SPROUTS_PATCH), 0.3F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_MAGNETIC_SHROOM_PATCH))),
                         CaveSurface.FLOOR,
                         UniformInt.of(1, 3),
                         0.25F,
                         3,
-                        0.25F,
+                        0.3F,
                         UniformInt.of(2, 5),
                         0.75F
                 )
@@ -1565,98 +2058,40 @@ public class HolyIslesConfiguredFeatures {
                         PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SMALL_MAGNETIC_SHROOM)), 0.2F),
                                 new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MEDIUM_MAGNETIC_SHROOM)), 0.15F),
-                                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HUGE_MAGNETIC_SHROOM)), 0.1F)),
-                                placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_MAGNETIC_SHROOM_PATCH))),
+                                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HUGE_MAGNETIC_SHROOM)), 0.1F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_SPROUTS_PATCH), 0.3F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.MYCELIAL_MAGNETIC_SHROOM_PATCH))),
                         CaveSurface.FLOOR,
                         UniformInt.of(1, 3),
                         0.25F,
                         3,
-                        0.1F,
+                        0.15F,
                         UniformInt.of(2, 5),
                         0.75F
                 )
         );
-        register(
-                context,
-                COARSE_AETHER_DIRT_FLOOR,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        placedFeatures.getOrThrow(HolyIslesPlacedFeatures.HOLYSTONE_ROCKS_FLOOR),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.035F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                COARSE_AETHER_DIRT_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SKY_ROOTS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.125F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                COARSE_AETHER_DIRT_FROSTED_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FROSTED_SKY_ROOTS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_SKY_ROOTS), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        3,
-                        0.125F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(
-                context,
-                ICE_CEILING,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.ARCTIC_ICE_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.ARCTIC_PACKED_ICE.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ICE_CRYSTALS),
-                                CountPlacement.of(20),
-                                RandomOffsetPlacement.ofTriangle(4, 4),
-                                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.above(), AetherIITags.Blocks.SUPPORTS_ICE_CRYSTAL), BlockPredicate.ONLY_IN_AIR_PREDICATE))
-                        ),
-                        CaveSurface.CEILING,
-                        UniformInt.of(1, 2),
-                        0.35F,
-                        3,
-                        0.35F,
-                        UniformInt.of(1, 3),
-                        0.75F
-                )
-        );
         register(context, BRYALINN_MOSS_CARPET, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_CARPET.get().defaultBlockState())));
+        register(context, BRYALINN_MOSS_COVER, Feature.MULTIFACE_GROWTH, new MultifaceGrowthConfiguration(
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
+                20,
+                true,
+                true,
+                true,
+                0.8F,
+                HolderSet.direct(
+                        Block::builtInRegistryHolder,
+                        AetherIIBlocks.HOLYSTONE.get(),
+                        AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                        AetherIIBlocks.UNDERSHALE.get(),
+                        AetherIIBlocks.AGIOSITE.get(),
+                        AetherIIBlocks.AETHER_DIRT.get(),
+                        AetherIIBlocks.SHIMMERING_SILT.get(),
+                        AetherIIBlocks.QUICKSOIL.get(),
+                        AetherIIBlocks.FERROSITE_SAND.get(),
+                        AetherIIBlocks.FERROSITE_MUD.get(),
+                        AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()
+                )
+        ));
         register(context, BRYALINN_MOSS_FLOWERS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(bryalinnFlowers)));
         register(context,
                 BRYALINN_MOSS_VINES,
@@ -1668,15 +2103,14 @@ public class HolyIslesConfiguredFeatures {
                 BRYALINN_MOSS_FLOOR,
                 Feature.VEGETATION_PATCH,
                 new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS,
+                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                         BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
@@ -1693,23 +2127,90 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                         BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_COVER_FLOOR_PATCH), 0.1F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.1F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.05F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
                         3,
                         0.925F,
-                        UniformInt.of(3, 5),
+                        UniformInt.of(1, 2),
                         0.65F
                 )
         );
+        register(
+                context,
+                UNDERCLOUD_BRYALINN_MOSS_FLOOR,
+                Feature.VEGETATION_PATCH,
+                new VegetationPatchConfiguration(
+                        AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS,
+                        BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_VINES_PATCH))),
+                        CaveSurface.FLOOR,
+                        ConstantInt.of(1),
+                        0.35F,
+                        5,
+                        0.925F,
+                        UniformInt.of(1, 4),
+                        0.5F
+                )
+        );
+        register(
+                context,
+                BRYALINN_MOSS_FLOOR_LOGAN_ROCK,
+                Feature.VEGETATION_PATCH,
+                new VegetationPatchConfiguration(
+                        AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS,
+                        BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
+                                List.of(
+                                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_COVER), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))), 0.15F),
+                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
+                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
+                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BUSH_FERNS_PATCH), 0.15F),
+                                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(AETHER_BUSH_HEDGE), CountPlacement.of(2)), 0.15F)
+                                ),
+                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        CaveSurface.FLOOR,
+                        ConstantInt.of(1),
+                        0.35F,
+                        5,
+                        0.925F,
+                        UniformInt.of(1, 4),
+                        0.5F
+                )
+        );
         register(context, SHAYELINN_MOSS_CARPET, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_CARPET.get().defaultBlockState())));
+        register(context, SHAYELINN_MOSS_COVER, Feature.MULTIFACE_GROWTH, new MultifaceGrowthConfiguration(
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
+                20,
+                true,
+                true,
+                true,
+                0.8F,
+                HolderSet.direct(
+                        Block::builtInRegistryHolder,
+                        AetherIIBlocks.HOLYSTONE.get(),
+                        AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                        AetherIIBlocks.ICESTONE.get(),
+                        AetherIIBlocks.ARCTIC_PACKED_ICE.get(),
+                        AetherIIBlocks.UNDERSHALE.get(),
+                        AetherIIBlocks.AGIOSITE.get(),
+                        AetherIIBlocks.AETHER_DIRT.get(),
+                        AetherIIBlocks.SHIMMERING_SILT.get(),
+                        AetherIIBlocks.QUICKSOIL.get(),
+                        AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()
+                )
+        ));
+        register(context, SHAYELINN_MOSS_FLOWERS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)));
         register(context,
                 SHAYELINN_MOSS_VINES,
                 AetherIIFeatures.MOSS_VINES.get(),
@@ -1722,12 +2223,56 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                         BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.4F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHAYELINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.4F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_VINES_PATCH))),
+                        CaveSurface.FLOOR,
+                        ConstantInt.of(1),
+                        0.35F,
+                        5,
+                        0.925F,
+                        UniformInt.of(1, 4),
+                        0.5F
+                )
+        );
+        register(
+                context,
+                UNDERCLOUD_SHAYELINN_MOSS_FLOOR,
+                Feature.VEGETATION_PATCH,
+                new VegetationPatchConfiguration(
+                        AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS,
+                        BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_VINES_PATCH))),
+                        CaveSurface.FLOOR,
+                        ConstantInt.of(1),
+                        0.35F,
+                        5,
+                        0.925F,
+                        UniformInt.of(1, 4),
+                        0.5F
+                )
+        );
+        register(
+                context,
+                SHAYELINN_MOSS_FLOOR_LOGAN_ROCK,
+                Feature.VEGETATION_PATCH,
+                new VegetationPatchConfiguration(
+                        AetherIITags.Blocks.SHAYELINN_MOSS_REPLACEABLE,
+                        BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_FLOWER_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F),
+                                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_BUSH), CountPlacement.of(2)), 0.15F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
@@ -1738,6 +2283,26 @@ public class HolyIslesConfiguredFeatures {
                 )
         );
         register(context, AMBRELINN_MOSS_CARPET, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_CARPET.get().defaultBlockState())));
+        register(context, AMBRELINN_MOSS_COVER, Feature.MULTIFACE_GROWTH, new MultifaceGrowthConfiguration(
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
+                20,
+                true,
+                true,
+                true,
+                0.8F,
+                HolderSet.direct(
+                        Block::builtInRegistryHolder,
+                        AetherIIBlocks.HOLYSTONE.get(),
+                        AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                        AetherIIBlocks.IRRADIATED_HOLYSTONE.get(),
+                        AetherIIBlocks.UNDERSHALE.get(),
+                        AetherIIBlocks.AGIOSITE.get(),
+                        AetherIIBlocks.AETHER_DIRT.get(),
+                        AetherIIBlocks.QUICKSOIL.get(),
+                        AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()
+                )
+        ));
+        register(context, AMBRELINN_MOSS_FLOWERS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(tarahespFlowers)));
         register(context,
                 AMBRELINN_MOSS_VINES,
                 AetherIIFeatures.MOSS_VINES.get(),
@@ -1750,12 +2315,34 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                         BlockStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_CARPET_PATCH), 0.4F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(AMBRELINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_VINES_PATCH))),
+                        CaveSurface.FLOOR,
+                        ConstantInt.of(1),
+                        0.35F,
+                        5,
+                        0.925F,
+                        UniformInt.of(1, 4),
+                        0.5F
+                )
+        );
+        register(
+                context,
+                UNDERCLOUD_AMBRELINN_MOSS_FLOOR,
+                Feature.VEGETATION_PATCH,
+                new VegetationPatchConfiguration(
+                        AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS,
+                        BlockStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
@@ -1804,8 +2391,8 @@ public class HolyIslesConfiguredFeatures {
         register(context, ALKAHEST_POOL, AetherIIFeatures.ALKAHEST_POOL.get(), new AlkahestPoolConfiguration(UniformInt.of(1, 4), UniformInt.of(4, 6), UniformInt.of(-4, 2)));
 
         register(context, ORE_SCATTERGLASS, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.CRUDE_SCATTERGLASS.get().defaultBlockState(), 24));
-        register(context, ORE_ICESTONE, Feature.ORE, new OreConfiguration(HOLYSTONE_ORE_TEST, AetherIIBlocks.ICESTONE.get().defaultBlockState(), 32));
-        register(context, ORE_ICESTONE_SMALL, Feature.ORE, new OreConfiguration(HOLYSTONE_ORE_TEST, AetherIIBlocks.ICESTONE.get().defaultBlockState(), 16));
+        register(context, ORE_ICESTONE, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 56));
+        register(context, ORE_ICESTONE_SMALL, AetherIIFeatures.PROCESSOR_ORE.get(), new ProcessorOreConfiguration(new ProcessorRule(HOLYSTONE_ORE_TEST, AlwaysTrueTest.INSTANCE, new StripedPosRuleTest(), AetherIIBlocks.ICESTONE.get().defaultBlockState()), 48));
         register(context, ORE_AGIOSITE, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 64));
         register(context, ORE_AGIOSITE_SMALL, Feature.ORE, new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.AGIOSITE.get().defaultBlockState(), 32));
 
@@ -1819,45 +2406,19 @@ public class HolyIslesConfiguredFeatures {
         register(context, ORE_GRAVITITE, Feature.ORE, new OreConfiguration(gravitite, 5));
         register(context, ORE_CORROBONITE, AetherIIFeatures.CORROBONITE_ORE.get(), new OreConfiguration(UNDERSHALE_ORE_TEST, AetherIIBlocks.CORROBONITE_ORE.get().defaultBlockState(), 5));
 
-        register(context, ORE_HESTVEIL_OPEN, AetherIIFeatures.HESTVEIL.get());
-        register(context, ORE_HESTVEIL_BURIED, Feature.ORE, new OreConfiguration(UNDERGROUND_TEST, AetherIIBlocks.HESTVEIL.get().defaultBlockState(), 16, 1.0F));
+        register(context, ORE_HESTVEIL_BURIED, AetherIIFeatures.HESTVEIL.get());
     }
 
     @SuppressWarnings("deprecation")
     private static void bootstrapWorldgen(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
         HolderGetter<DensityFunction> function = context.lookup(Registries.DENSITY_FUNCTION);
-
-        register(
-                context,
-                COARSE_AETHER_DIRT_SURFACE,
-                Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.SUPPORTS_AETHER_PLANT,
-                        BlockStateProvider.simple(AetherIIBlocks.COARSE_AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HOLYSTONE_ROCKS)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(1, 2),
-                        0.1F,
-                        2,
-                        0.0F,
-                        UniformInt.of(1, 4),
-                        0.75F
-                )
-        );
-        register(context, DISK_BRYALINN_MOSS, Feature.DISK, new DiskConfiguration(
-                BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()), BlockPredicate.matchesTag(AetherIITags.Blocks.BRYALINN_MOSS_REPLACEABLE), UniformInt.of(1, 2), 1
-        ));
-        register(context, DISK_SHAYELINN_MOSS, Feature.DISK, new DiskConfiguration(
-                BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()), BlockPredicate.matchesTag(AetherIITags.Blocks.SHAYELINN_MOSS_REPLACEABLE), UniformInt.of(1, 2), 1
-        ));
 
         register(context, COAST_QUICKSOIL, AetherIIFeatures.QUICKSOIL_COAST.get(), new CoastConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.QUICKSOIL.get()),
                 0.5F,
-                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRETTL_PLANT),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BRETTL_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                Optional.of(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRETTL_PATCH)),
                 0.00375F,
                 AetherIITags.Blocks.SHAPES_COASTS,
                 AetherIITags.Blocks.COAST_SOILS
@@ -1865,9 +2426,7 @@ public class HolyIslesConfiguredFeatures {
         register(context, COAST_FERROSITE_SAND, AetherIIFeatures.FERROSITE_SAND_COAST.get(), new CoastConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.FERROSITE_SAND.get()),
                 0.45F,
-                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.BRETTL_PLANT),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_BRETTL_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                Optional.of(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRETTL_PATCH)),
                 0.00375F,
                 AetherIITags.Blocks.SHAPES_COASTS,
                 AetherIITags.Blocks.COAST_SOILS
@@ -1884,10 +2443,8 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.LARGE_ARCTIC_ICE_CRYSTAL.get().defaultBlockState().setValue(IceCrystalBlock.FACING, Direction.DOWN), 1)
                         .build()),
                 BlockStateProvider.simple(AetherIIBlocks.ICESTONE.get()),
-                3.25F,
-                1,
-                15,
-                5,
+                ConstantFloat.of(3.25F),
+                UniformInt.of(15, 20),
                 AetherIITags.Blocks.SHAPES_ARCTIC_COASTS,
                 BlockTags.ICE
         ));
@@ -1916,6 +2473,8 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
                         new DualNoiseProvider(
@@ -1933,9 +2492,7 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        0.31,
                         BlockStateProvider.simple(AetherIIBlocks.QUICKSOIL.get()),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         BlockStateProvider.simple(Blocks.AIR),
                         false
                 ));
@@ -1945,8 +2502,10 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET_ARCTIC),
                         0.3,
-                        ConstantInt.of(124),
+                        ConstantInt.of(157),
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),
@@ -1962,7 +2521,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        0.31,
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),
@@ -1979,7 +2537,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.SHIMMERING_SILT.get().defaultBlockState()
                                 )
                         ),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         new NoiseProvider(
                                 123L,
                                 new NormalNoise.NoiseParameters(-3, 1.25, 0.5, 0.0, 0.0, 0.0),
@@ -2002,6 +2559,8 @@ public class HolyIslesConfiguredFeatures {
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_FLOOR),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_BARRIER),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_WATERFALLS_LAYER_TRANSITION),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_Y_OFFSET),
                         0.3,
                         ConstantInt.of(124),
                         new DualNoiseProvider(
@@ -2019,7 +2578,6 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState()
                                 )
                         ),
-                        0.275,
                         new DualNoiseProvider(
                                 new InclusiveRange<>(1, 4),
                                 new NormalNoise.NoiseParameters(-6, 1.0),
@@ -2035,52 +2593,61 @@ public class HolyIslesConfiguredFeatures {
                                         AetherIIBlocks.BRYALINN_MOSS_BLOCK.get().defaultBlockState()
                                 )
                         ),
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.LAKES_SHORE),
                         BlockStateProvider.simple(Blocks.AIR),
                         false
                 ));
 
         register(context, FERROSITE_PILLAR, AetherIIFeatures.FERROSITE_PILLAR.get(), new FerrositePillarConfiguration(
-                new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
-                4.5F,
-                6,
-                40,
-                24,
-                AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON
-        ));
-        register(context, FERROSITE_PILLAR_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GRASS_FIELD)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.005F,
-                        ConstantInt.of(12),
-                        0.3F
-                )
-        );
-        register(context, FERROSITE_PILLAR_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.FERROSITE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FERROSITE_PILLAR_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
+                new NoiseProvider(
+                        123L,
+                        new NormalNoise.NoiseParameters(-2, 1, -1),
                         1.0F,
-                        ConstantInt.of(12),
-                        0.3F
-                )
-        );
+                        List.of(
+                                AetherIIBlocks.FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState()
+                        )
+                ),
+                new NoiseProvider(
+                        123L,
+                        new NormalNoise.NoiseParameters(-2, 1, -1),
+                        1.0F,
+                        List.of(
+                                AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState(),
+                                AetherIIBlocks.FERROSITE_SAND.get().defaultBlockState()
+                        )
+                ),
+                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE),
+                UniformFloat.of(4.5F, 9.5F),
+                UniformInt.of(64, 96),
+                AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON,
+                Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.FERROSITE_PILLAR_VEGETATION_PATCH), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                0.5F
+        ));
         register(context, FERROSITE_SPIKE, AetherIIFeatures.FERROSITE_SPIKE.get(), new FerrositeSpikeConfiguration(
                 new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
-                2.5F,
-                3,
-                AetherIITags.Blocks.FERROSITE_SPIKE_GENERATES_ON
+                UniformInt.of(4, 20),
+                AetherIITags.Blocks.FERROSITE_SPIKE_GENERATES_ON,
+                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_MAGNETIC_FORMATION_CRACK),
+                0.15F,
+                0.15F
+        ));
+        register(context, FERROSITE_SPIKE_SMALL, AetherIIFeatures.FERROSITE_SPIKE.get(), new FerrositeSpikeConfiguration(
+                new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
+                UniformInt.of(3, 9),
+                AetherIITags.Blocks.FERROSITE_SPIKE_GENERATES_ON,
+                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_MAGNETIC_FORMATION_CRACK),
+                0.15F,
+                0.15F
         ));
         register(context, ARCTIC_SPIKE, AetherIIFeatures.ARCTIC_SPIKE.get(), new ArcticIceSpikeConfiguration(
                 BlockStateProvider.simple(AetherIIBlocks.ARCTIC_PACKED_ICE.get()),
@@ -2094,16 +2661,13 @@ public class HolyIslesConfiguredFeatures {
                         .add(AetherIIBlocks.LARGE_ARCTIC_ICE_CRYSTAL.get().defaultBlockState().setValue(IceCrystalBlock.FACING, Direction.DOWN), 1)
                         .build()),
                 BlockStateProvider.simple(AetherIIBlocks.ICESTONE.get()),
-                3.25F,
-                1,
-                13,
-                3,
+                ConstantFloat.of(3.25F),
+                UniformInt.of(13, 16),
                 AetherIITags.Blocks.ARCTIC_ICE_SPIKE_GENERATES_ON,
                 BlockTags.ICE
         ));
 
         register(context, FREEZE_TOP_LAYER_ARCTIC, AetherIIFeatures.FREEZE_TOP_LAYER_ARCTIC.get());
-        register(context, FREEZE_TOP_LAYER_TUNDRA, AetherIIFeatures.FREEZE_TOP_LAYER_TUNDRA.get());
 
         register(context, CRATER, AetherIIFeatures.CRATER.get(), new CraterConfiguration(
                 UniformInt.of(4, 5),
@@ -2115,158 +2679,68 @@ public class HolyIslesConfiguredFeatures {
 
         register(context, HIGHFIELDS_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_TURF),
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, HIGHFIELDS_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.HIGHFIELDS_CRYSTAL_ISLAND_FLOWER_PATCH), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F
                 )
         );
         register(context, MAGNETIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         new DensityFunctionProvider(List.of(new DensityTest(AetherIIBlocks.FERROSITE.get().defaultBlockState(), -0.1, 1.0), new DensityTest(AetherIIBlocks.RUSTED_FERROSITE.get().defaultBlockState(), -1.0, -0.1)), AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.STRATA_FERROSITE)),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_TURF),
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, MAGNETIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.MAGNETIC_CRYSTAL_ISLAND_FLOWER_PATCH), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F
                 )
         );
         register(context, ARCTIC_CRYSTAL_ISLAND, AetherIIFeatures.CRYSTAL_ISLAND.get(),
                 new CrystalIslandConfiguration(
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
+                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
                         BlockStateProvider.simple(AetherIIBlocks.HOLYSTONE.get()),
                         new WeightedStateProvider(new WeightedList.Builder<BlockState>().add(Blocks.AIR.defaultBlockState(), 35).add(AetherIIBlocks.AMBROSIUM_ORE.get().defaultBlockState(), 3).add(AetherIIBlocks.GLINT_ORE.get().defaultBlockState(), 1).build()),
                         AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_CRYSTAL_ISLAND),
+                        ConstantFloat.of(6.0F),
+                        ConstantInt.of(8),
+                        ConstantFloat.of(0.15F),
+                        ConstantFloat.of(0.15F),
                         configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.CRYSTALROOT),
-                        configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_TURF),
-                        6.0F,
-                        8,
-                        0.15F,
-                        0.15F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.CRYSTAL_ISLAND_TURF_REPLACEABLE,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_DIRT.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_TURF_TOP)),
-                        CaveSurface.FLOOR,
-                        UniformInt.of(3, 4),
-                        0.0F,
-                        16,
-                        1.0F,
-                        ConstantInt.of(6),
-                        0.3F
-                )
-        );
-        register(context, ARCTIC_CRYSTAL_ISLAND_TURF_TOP, Feature.VEGETATION_PATCH,
-                new VegetationPatchConfiguration(
-                        AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                        BlockStateProvider.simple(AetherIIBlocks.AETHER_GRASS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH)),
-                        CaveSurface.FLOOR,
-                        ConstantInt.of(1),
-                        0.0F,
-                        4,
-                        0.3F,
-                        ConstantInt.of(6),
-                        0.3F
+                        Optional.of(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(HolyIslesConfiguredFeatures.ARCTIC_CRYSTAL_ISLAND_FLOWER_PATCH), BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.matchesTag(Vec3i.ZERO.below(), AetherIITags.Blocks.SUPPORTS_AETHER_PLANT), BlockPredicate.ONLY_IN_AIR_PREDICATE)))),
+                        0.7F
                 )
         );
 
-        register(context, CLOUDBED, AetherIIFeatures.CLOUDBED.get(),
-                new CloudbedConfiguration(
-                        new NoiseProvider(
-                                2345L,
-                                new NormalNoise.NoiseParameters(-7, 1.25, -0.25, 1.0, 0.5, 1.25),
-                                1.0F,
+        register(context, CLOUD_SEA, AetherIIFeatures.CLOUD_SEA.get(),
+                new CloudSeaConfiguration(
+                        new DensityFunctionProvider(
                                 List.of(
-                                        AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(),
-                                        AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState()
-                                )
+                                        new DensityTest(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState(), -1.0, -0.3),
+                                        new DensityTest(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(), -0.3, 0.45),
+                                        new DensityTest(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(), 0.45, 1.0)
+                                ),
+                                AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_PATTERN)
                         ),
-                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.anyOf(BlockPredicate.matchesTag(BlockTags.AIR), BlockPredicate.matchesBlocks(AetherIIBlocks.HESTVEIL.get())),
                         96,
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUDBED_NOISE),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_NOISE),
                         10D,
-                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUDBED_Y_OFFSET),
+                        AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_Y_OFFSET),
                         15D
                 ));
     }
@@ -2277,13 +2751,13 @@ public class HolyIslesConfiguredFeatures {
             purpleAerclouds.add(AetherIIBlocks.PURPLE_AERCLOUD.get().defaultBlockState().setValue(PurpleAercloudBlock.FACING, direction), 1);
         }
 
-        register(context, COLD_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(32, BlockStateProvider.simple(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState())));
-        register(context, GOLDEN_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(16, BlockStateProvider.simple(AetherIIBlocks.GOLDEN_AERCLOUD.get().defaultBlockState())));
-        register(context, BLUE_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(24, BlockStateProvider.simple(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState())));
-        register(context, GREEN_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(24, BlockStateProvider.simple(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState())));
-        register(context, PURPLE_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(24, new WeightedStateProvider(purpleAerclouds)));
-        register(context, PURPLE_AERCLOUD_SMALL, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(20, new WeightedStateProvider(purpleAerclouds)));
-        register(context, STORM_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(28, BlockStateProvider.simple(AetherIIBlocks.STORM_AERCLOUD.get().defaultBlockState())));
+        register(context, COLD_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(11, BlockStateProvider.simple(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState())));
+        register(context, GOLDEN_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(5, BlockStateProvider.simple(AetherIIBlocks.GOLDEN_AERCLOUD.get().defaultBlockState())));
+        register(context, BLUE_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(7, BlockStateProvider.simple(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState())));
+        register(context, GREEN_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(7, BlockStateProvider.simple(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState())));
+        register(context, PURPLE_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(7, new WeightedStateProvider(purpleAerclouds)));
+        register(context, PURPLE_AERCLOUD_SMALL, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(5, new WeightedStateProvider(purpleAerclouds)));
+        register(context, STORM_AERCLOUD, AetherIIFeatures.AERCLOUD.get(), new AercloudConfiguration(8, BlockStateProvider.simple(AetherIIBlocks.STORM_AERCLOUD.get().defaultBlockState())));
     }
 
     private static void bootstrapStructure(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -2298,13 +2772,11 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.STRUCTURE_MOSS_REPLACEABLES,
                         BlockStateProvider.simple(AetherIIBlocks.BRYALINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(BRYALINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_CARPET_PATCH), 0.2F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.BRYALINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
@@ -2321,12 +2793,10 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.STRUCTURE_MOSS_REPLACEABLES,
                         BlockStateProvider.simple(AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.4F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHAYELINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.4F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,
@@ -2343,12 +2813,10 @@ public class HolyIslesConfiguredFeatures {
                 new VegetationPatchConfiguration(
                         AetherIITags.Blocks.STRUCTURE_MOSS_REPLACEABLES,
                         BlockStateProvider.simple(AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()),
-                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                                List.of(
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_CARPET_PATCH), 0.4F),
-                                        new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
-                                ),
-                                PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(AMBRELINN_MOSS_VINES), CountPlacement.of(16), RandomOffsetPlacement.of(UniformInt.of(-1, 1), UniformInt.of(-1, 1))))),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_CARPET_PATCH), 0.4F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.2F)
+                        ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AMBRELINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
                         0.35F,

@@ -123,9 +123,9 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.MOSSY_UNDERSHALE, "Mossy Undershale");
         this.addBlock(AetherIIBlocks.BRYALINN_MOSS_BLOCK, "Bryalinn Moss Block");
         this.addBlock(AetherIIBlocks.BRYALINN_MOSS_CARPET, "Bryalinn Moss Carpet");
+        this.addBlock(AetherIIBlocks.BRYALINN_MOSS_COVER, "Bryalinn Moss Cover");
         this.addBlock(AetherIIBlocks.BRYALINN_MOSS_VINES, "Bryalinn Moss Vines");
         this.addBlock(AetherIIBlocks.BRYALINN_MOSS_FLOWERS, "Bryalinn Moss Flowers");
-        this.addBlock(AetherIIBlocks.TANGLED_BRANCHES, "Tangled Branches");
 
         // Magnetic
         this.addBlock(AetherIIBlocks.FERROSITE_SAND, "Ferrosite Sand");
@@ -149,6 +149,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.SMALL_ARCTIC_ICE_CRYSTAL, "Small Arctic Ice Crystal");
         this.addBlock(AetherIIBlocks.SHAYELINN_MOSS_BLOCK, "Shayelinn Moss Block");
         this.addBlock(AetherIIBlocks.SHAYELINN_MOSS_CARPET, "Shayelinn Moss Carpet");
+        this.addBlock(AetherIIBlocks.SHAYELINN_MOSS_COVER, "Shayelinn Moss Cover");
         this.addBlock(AetherIIBlocks.SHAYELINN_MOSS_VINES, "Shayelinn Moss Vines");
 
         // Irradiated
@@ -156,6 +157,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.IRRADIATED_DUST_BLOCK, "Irradiated Dust Block");
         this.addBlock(AetherIIBlocks.AMBRELINN_MOSS_BLOCK, "Ambrelinn Moss Block");
         this.addBlock(AetherIIBlocks.AMBRELINN_MOSS_CARPET, "Ambrelinn Moss Carpet");
+        this.addBlock(AetherIIBlocks.AMBRELINN_MOSS_COVER, "Ambrelinn Moss Cover");
         this.addBlock(AetherIIBlocks.AMBRELINN_MOSS_VINES, "Ambrelinn Moss Vines");
         this.addBlock(AetherIIBlocks.TARAHESP_FLOWERS, "Tarahesp Flowers");
 
@@ -227,27 +229,21 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.CRYSTALROOT_TRUNK, "Crystalroot Trunk");
         this.addBlock(AetherIIBlocks.STRIPPED_CRYSTALROOT_TRUNK, "Stripped Crystalroot Trunk");
 
-        // Leaf Pile
-        this.addBlock(AetherIIBlocks.SKYROOT_LEAF_PILE, "Skyroot Leaf Pile");
-        this.addBlock(AetherIIBlocks.SKYPLANE_LEAF_PILE, "Skyplane Leaf Pile");
-        this.addBlock(AetherIIBlocks.SKYBIRCH_LEAF_PILE, "Skybirch Leaf Pile");
-        this.addBlock(AetherIIBlocks.SKYPINE_LEAF_PILE, "Skypine Leaf Pile");
-        this.addBlock(AetherIIBlocks.WISPROOT_LEAF_PILE, "Wisproot Leaf Pile");
-        this.addBlock(AetherIIBlocks.WISPTOP_LEAF_PILE, "Wisptop Leaf Pile");
-        this.addBlock(AetherIIBlocks.GREATROOT_LEAF_PILE, "Greatroot Leaf Pile");
-        this.addBlock(AetherIIBlocks.GREATOAK_LEAF_PILE, "Greatoak Leaf Pile");
-        this.addBlock(AetherIIBlocks.GREATBOA_LEAF_PILE, "Greatboa Leaf Pile");
-        this.addBlock(AetherIIBlocks.AMBEROOT_LEAF_PILE, "Amberoot Leaf Pile");
-        this.addBlock(AetherIIBlocks.CRYSTALROOT_LEAF_PILE, "Crystalroot Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_SKYROOT_LEAF_PILE, "Irradiated Skyroot Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_SKYPLANE_LEAF_PILE, "Irradiated Skyplane Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_SKYBIRCH_LEAF_PILE, "Irradiated Skybirch Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_SKYPINE_LEAF_PILE, "Irradiated Skypine Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_WISPROOT_LEAF_PILE, "Irradiated Wisproot Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_WISPTOP_LEAF_PILE, "Irradiated Wisptop Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_GREATROOT_LEAF_PILE, "Irradiated Greatroot Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_GREATOAK_LEAF_PILE, "Irradiated Greatoak Leaf Pile");
-        this.addBlock(AetherIIBlocks.IRRADIATED_GREATBOA_LEAF_PILE, "Irradiated Greatboa Leaf Pile");
+        // Leaf Litter
+        this.addBlock(AetherIIBlocks.SKYROOT_LEAF_LITTER, "Skyroot Leaf Litter");
+        this.addBlock(AetherIIBlocks.SKYPLANE_LEAF_LITTER, "Skyplane Leaf Litter");
+        this.addBlock(AetherIIBlocks.SKYBIRCH_LEAF_LITTER, "Skybirch Leaf Litter");
+        this.addBlock(AetherIIBlocks.SKYPINE_LEAF_LITTER, "Skypine Leaf Litter");
+        this.addBlock(AetherIIBlocks.WISPROOT_LEAF_LITTER, "Wisproot Leaf Litter");
+        this.addBlock(AetherIIBlocks.WISPTOP_LEAF_LITTER, "Wisptop Leaf Litter");
+        this.addBlock(AetherIIBlocks.GREATROOT_LEAF_LITTER, "Greatroot Leaf Litter");
+        this.addBlock(AetherIIBlocks.GREATOAK_LEAF_LITTER, "Greatoak Leaf Litter");
+        this.addBlock(AetherIIBlocks.GREATBOA_LEAF_LITTER, "Greatboa Leaf Litter");
+        this.addBlock(AetherIIBlocks.AMBEROOT_LEAF_LITTER, "Amberoot Leaf Litter");
+        this.addBlock(AetherIIBlocks.CRYSTALROOT_LEAF_LITTER, "Crystalroot Leaf Litter");
+        this.addBlock(AetherIIBlocks.IRRADIATED_FLAT_LEAF_LITTER, "Irradiated Flat Leaf Litter");
+        this.addBlock(AetherIIBlocks.IRRADIATED_SPIKED_LEAF_LITTER, "Irradiated Spiked Leaf Litter");
+        this.addBlock(AetherIIBlocks.IRRADIATED_NEEDLE_LEAF_LITTER, "Irradiated Needle Leaf Litter");
 
         // Leaves
         this.addBlock(AetherIIBlocks.SKYROOT_LEAVES, "Skyroot Leaves");
@@ -270,6 +266,20 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES, "Irradiated Greatroot Leaves");
         this.addBlock(AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES, "Irradiated Greatoak Leaves");
         this.addBlock(AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES, "Irradiated Greatboa Leaves");
+
+        // Hanging Leaves
+        this.addBlock(AetherIIBlocks.HANGING_SKYROOT_LEAVES, "Hanging Skyroot Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_SKYPLANE_LEAVES, "Hanging Skyplane Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_SKYBIRCH_LEAVES, "Hanging Skybirch Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_SKYPINE_LEAVES, "Hanging Skypine Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_WISPROOT_LEAVES, "Hanging Wisproot Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_WISPTOP_LEAVES, "Hanging Wisptop Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_GREATROOT_LEAVES, "Hanging Greatroot Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_GREATOAK_LEAVES, "Hanging Greatoak Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_GREATBOA_LEAVES, "Hanging Greatboa Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_AMBEROOT_LEAVES, "Hanging Amberoot Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_CRYSTALROOT_LEAVES, "Hanging Crystalroot Leaves");
+        this.addBlock(AetherIIBlocks.HANGING_IRRADIATED_LEAVES, "Hanging Irradiated Leaves");
 
         // Saplings
         this.addBlock(AetherIIBlocks.SKYROOT_SAPLING, "Skyroot Sapling");
@@ -301,17 +311,33 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.SHORT_AETHER_GRASS, "Short Aether Grass");
         this.addBlock(AetherIIBlocks.MEDIUM_AETHER_GRASS, "Medium Aether Grass");
         this.addBlock(AetherIIBlocks.TALL_AETHER_GRASS, "Tall Aether Grass");
+        this.addBlock(AetherIIBlocks.MYCELIAL_SPROUTS, "Mycelial Sprouts");
         this.addBlock(AetherIIBlocks.AETHER_FERN, "Aether Fern");
         this.addBlock(AetherIIBlocks.SHIELD_FERN, "Shield Fern");
 
         // Flowers
         this.addBlock(AetherIIBlocks.HESPEROSE, "Hesperose");
+        this.addBlock(AetherIIBlocks.BURSTBLOSSOM, "Burstblossom");
         this.addBlock(AetherIIBlocks.TARABLOOM, "Tarabloom");
-        this.addBlock(AetherIIBlocks.POASPROUT, "Poasprout");
+        this.addBlock(AetherIIBlocks.PINK_SWINGTIP, "Pink Swingtip");
+        this.addBlock(AetherIIBlocks.ROUGE_TULIPS, "Rouge Tulips");
+        this.addBlock(AetherIIBlocks.PHYGTAIL, "Phygtail");
+        this.addBlock(AetherIIBlocks.PURPLE_SWINGTIP, "Purple Swingtip");
         this.addBlock(AetherIIBlocks.LILICHIME, "Lilichime");
         this.addBlock(AetherIIBlocks.PLURACIAN, "Pluracian");
+        this.addBlock(AetherIIBlocks.QUICKSHOOT, "Quickshoot");
+        this.addBlock(AetherIIBlocks.MINT_SWINGTIP, "Mint Swingtip");
+        this.addBlock(AetherIIBlocks.GOLDSHOOT, "Goldshoot");
+        this.addBlock(AetherIIBlocks.POASPROUT, "Poasprout");
+        this.addBlock(AetherIIBlocks.CYAN_REEDS, "Cyan Reeds");
         this.addBlock(AetherIIBlocks.SATIVAL_SHOOT, "Satival Shoot");
+        this.addBlock(AetherIIBlocks.SPIKESPRING, "Spikespring");
+        this.addBlock(AetherIIBlocks.NEST_EGG, "Nest Egg");
+        this.addBlock(AetherIIBlocks.PIROUETTE, "Pirouette");
+        this.addBlock(AetherIIBlocks.PINK_BLOSSOM, "Pink Blossom");
+        this.addBlock(AetherIIBlocks.NEVERBLOOM, "Neverbloom");
         this.addBlock(AetherIIBlocks.HOLPUPEA, "Holpupea");
+        this.addBlock(AetherIIBlocks.PINK_BELLS, "Pink Bells");
         this.addBlock(AetherIIBlocks.BLADE_POA, "Blade Poa");
         this.addBlock(AetherIIBlocks.AECHOR_CUTTING, "Aechor Cutting");
         this.addBlock(AetherIIBlocks.CARRION_CUTTING, "Carrion Cutting");
@@ -322,10 +348,22 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addBlock(AetherIIBlocks.POTTED_SHIELD_FERN, "Potted Shield Fern");
         this.addBlock(AetherIIBlocks.POTTED_HESPEROSE, "Potted Hesperose");
         this.addBlock(AetherIIBlocks.POTTED_TARABLOOM, "Potted Tarabloom");
-        this.addBlock(AetherIIBlocks.POTTED_POASPROUT, "Potted Poasprout");
-        this.addBlock(AetherIIBlocks.POTTED_SATIVAL_SHOOT, "Potted Satival Shoot");
+        this.addBlock(AetherIIBlocks.POTTED_PINK_SWINGTIP, "Potted Pink Swingtip");
+        this.addBlock(AetherIIBlocks.POTTED_ROUGE_TULIPS, "Potted Rouge Tulips");
         this.addBlock(AetherIIBlocks.POTTED_LILICHIME, "Potted Lilichime");
         this.addBlock(AetherIIBlocks.POTTED_PLURACIAN, "Potted Pluracian");
+        this.addBlock(AetherIIBlocks.POTTED_QUICKSHOOT, "Potted Quickshoot");
+        this.addBlock(AetherIIBlocks.POTTED_MINT_SWINGTIP, "Potted Mint Swingtip");
+        this.addBlock(AetherIIBlocks.POTTED_GOLDSHOOT, "Potted Goldshoot");
+        this.addBlock(AetherIIBlocks.POTTED_POASPROUT, "Potted Poasprout");
+        this.addBlock(AetherIIBlocks.POTTED_PURPLE_SWINGTIP, "Potted Blue Swingtip");
+        this.addBlock(AetherIIBlocks.POTTED_SATIVAL_SHOOT, "Potted Satival Shoot");
+        this.addBlock(AetherIIBlocks.POTTED_SPIKESPRING, "Potted Spikespring");
+        this.addBlock(AetherIIBlocks.POTTED_BURSTBLOSSOM, "Potted Burstblossom");
+        this.addBlock(AetherIIBlocks.POTTED_NEST_EGG, "Potted Nest Egg");
+        this.addBlock(AetherIIBlocks.POTTED_PIROUETTE, "Potted Pirouette");
+        this.addBlock(AetherIIBlocks.POTTED_PINK_BLOSSOM, "Potted Pink Blossom");
+        this.addBlock(AetherIIBlocks.POTTED_NEVERBLOOM, "Potted Neverbloom");
         this.addBlock(AetherIIBlocks.POTTED_BLADE_POA, "Potted Blade Poa");
         this.addBlock(AetherIIBlocks.POTTED_AECHOR_CUTTING, "Potted Aechor Cutting");
         this.addBlock(AetherIIBlocks.POTTED_CARRION_CUTTING, "Potted Carrion Cutting");
@@ -2339,6 +2377,12 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addSubtitle("entity", "skyroot_lizard.death", "Skyroot Lizard dies");
         this.addSubtitle("entity", "skyroot_lizard.hurt", "Skyroot Lizard hurts");
 
+        this.addSubtitle("entity", "cherub.ambient", "Cherub talks");
+        this.addSubtitle("entity", "cherub.death", "Cherub dies");
+        this.addSubtitle("entity", "cherub.hurt", "Cherub hurts");
+        this.addSubtitle("entity", "cherub.fly", "Cherub flutters");
+
+
         this.addSubtitle("entity", "moa.ambient", "Moa calls");
         this.addSubtitle("entity", "moa.death", "Moa dies");
         this.addSubtitle("entity", "moa.hurt", "Moa hurts");
@@ -2497,6 +2541,8 @@ Movement faster than sneaking will alert Crystaline type mobs.""");
         this.addCommonConfig("gameplay.experimental_dungeon_content", "Enables experimental dungeon content");
         this.addCommonConfig("gameplay.experimental_dungeon_content.tooltip", "Enables currently disabled Infected Guardian Tree content. At the moment this only includes enabling the dungeon's blocks in the creative inventory");
 
+        this.addClientConfig("visual.depth_darkness_scale", "Decreases brightness at low y-levels");
+        this.addClientConfig("visual.depth_darkness_scale.tooltip", "The decimal scale value for decreasing world brightness at lower y-levels, with higher scale correlating to lower brightness. The value must be above 1");
         this.addClientConfig("visual.disable_custom_skybox", "Disables custom skybox");
         this.addClientConfig("visual.disable_custom_skybox.tooltip", "Disables the custom skybox visuals used in the Aether dimension. This is useful in the event of shader conflicts");
         this.addClientConfig("visual.disable_custom_clouds", "Disables custom clouds");

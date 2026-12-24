@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "pink_dye",
+  "ingredients": [
+    "aether_ii:phygtail"
+  ],
+  "result": {
+    "id": "minecraft:pink_dye"
+  }
+}

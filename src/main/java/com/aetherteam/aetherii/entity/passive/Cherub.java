@@ -2,6 +2,7 @@ package com.aetherteam.aetherii.entity.passive;
 
 import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.api.registries.AetherIIRegistries;
+import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.data.resources.registries.AetherIICherubVariants;
 import com.aetherteam.aetherii.entity.AetherIIDataSerializers;
 import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
@@ -13,7 +14,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -173,7 +173,7 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
 
     @Override
     protected void onFlap() {
-        this.playSound(this.getVariant().value().type().getFlySound(), 0.15F, 1.0F);
+        this.playSound(this.getVariant().value().type().getFlySound().value(), 0.15F, 1.0F);
         this.nextFlap = this.flyDist + this.flapSpeed / 2.0F;
     }
 
@@ -199,22 +199,22 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return this.getVariant().value().type().getAmbientSound();
+        return this.getVariant().value().type().getAmbientSound().value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return this.getVariant().value().type().getHurtSound();
+        return this.getVariant().value().type().getHurtSound().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return this.getVariant().value().type().getDeathSound();
+        return this.getVariant().value().type().getDeathSound().value();
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockState) {
-        this.playSound(this.getVariant().value().type().getStepSound(), 0.15F, 1.0F);
+        this.playSound(this.getVariant().value().type().getStepSound().value(), 0.15F, 1.0F);
     }
 
     @Override
@@ -248,22 +248,22 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
     }
 
     public enum CherubType implements StringRepresentable {
-        CHONK(EntityDimensions.scalable(0.65F, 0.75F).withEyeHeight(0.5F), SoundEvents.PARROT_FLY, SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP),
-        FINCH(EntityDimensions.scalable(0.35F, 0.45F).withEyeHeight(0.28F), SoundEvents.PARROT_FLY, SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP),
-        MACAW(EntityDimensions.scalable(0.5F, 0.9F).withEyeHeight(0.6F), SoundEvents.PARROT_FLY, SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP),
-        PHEASANT(EntityDimensions.scalable(0.65F, 0.95F).withEyeHeight(0.75F), SoundEvents.PARROT_FLY, SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP),
-        WARBLER(EntityDimensions.scalable(0.65F, 0.7F).withEyeHeight(0.58F), SoundEvents.PARROT_FLY, SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, SoundEvents.PARROT_STEP);
+        CHONK(EntityDimensions.scalable(0.65F, 0.75F).withEyeHeight(0.5F), AetherIISoundEvents.ENTITY_CHERUB_FLY, AetherIISoundEvents.ENTITY_CHERUB_AMBIENT, AetherIISoundEvents.ENTITY_CHERUB_HURT, AetherIISoundEvents.ENTITY_CHERUB_DEATH, AetherIISoundEvents.ENTITY_CHERUB_STEP),
+        FINCH(EntityDimensions.scalable(0.35F, 0.45F).withEyeHeight(0.28F), AetherIISoundEvents.ENTITY_CHERUB_FLY, AetherIISoundEvents.ENTITY_CHERUB_AMBIENT, AetherIISoundEvents.ENTITY_CHERUB_HURT, AetherIISoundEvents.ENTITY_CHERUB_DEATH, AetherIISoundEvents.ENTITY_CHERUB_STEP),
+        MACAW(EntityDimensions.scalable(0.5F, 0.9F).withEyeHeight(0.6F), AetherIISoundEvents.ENTITY_CHERUB_FLY, AetherIISoundEvents.ENTITY_CHERUB_AMBIENT, AetherIISoundEvents.ENTITY_CHERUB_HURT, AetherIISoundEvents.ENTITY_CHERUB_DEATH, AetherIISoundEvents.ENTITY_CHERUB_STEP),
+        PHEASANT(EntityDimensions.scalable(0.65F, 0.95F).withEyeHeight(0.75F), AetherIISoundEvents.ENTITY_CHERUB_FLY, AetherIISoundEvents.ENTITY_CHERUB_AMBIENT, AetherIISoundEvents.ENTITY_CHERUB_HURT, AetherIISoundEvents.ENTITY_CHERUB_DEATH, AetherIISoundEvents.ENTITY_CHERUB_STEP),
+        WARBLER(EntityDimensions.scalable(0.65F, 0.7F).withEyeHeight(0.58F), AetherIISoundEvents.ENTITY_CHERUB_FLY, AetherIISoundEvents.ENTITY_CHERUB_AMBIENT, AetherIISoundEvents.ENTITY_CHERUB_HURT, AetherIISoundEvents.ENTITY_CHERUB_DEATH, AetherIISoundEvents.ENTITY_CHERUB_STEP);
 
         public static final Codec<CherubType> CODEC = StringRepresentable.fromEnum(CherubType::values);
 
         private final EntityDimensions dimensions;
-        private final SoundEvent flySound;
-        private final SoundEvent ambientSound;
-        private final SoundEvent hurtSound;
-        private final SoundEvent deathSound;
-        private final SoundEvent stepSound;
+        private final Holder<SoundEvent> flySound;
+        private final Holder<SoundEvent> ambientSound;
+        private final Holder<SoundEvent> hurtSound;
+        private final Holder<SoundEvent> deathSound;
+        private final Holder<SoundEvent> stepSound;
 
-        CherubType(EntityDimensions dimensions, SoundEvent flySound, SoundEvent ambientSound, SoundEvent hurtSound, SoundEvent deathSound, SoundEvent stepSound) {
+        CherubType(EntityDimensions dimensions, Holder<SoundEvent> flySound, Holder<SoundEvent> ambientSound, Holder<SoundEvent> hurtSound, Holder<SoundEvent> deathSound, Holder<SoundEvent> stepSound) {
             this.dimensions = dimensions;
             this.flySound = flySound;
             this.ambientSound = ambientSound;
@@ -276,23 +276,23 @@ public class Cherub extends PathfinderMob implements FlyingAnimal {
             return this.dimensions;
         }
 
-        public SoundEvent getFlySound() {
+        public Holder<SoundEvent> getFlySound() {
             return this.flySound;
         }
 
-        public SoundEvent getAmbientSound() {
+        public Holder<SoundEvent> getAmbientSound() {
             return this.ambientSound;
         }
 
-        public SoundEvent getHurtSound() {
+        public Holder<SoundEvent> getHurtSound() {
             return this.hurtSound;
         }
 
-        public SoundEvent getDeathSound() {
+        public Holder<SoundEvent> getDeathSound() {
             return this.deathSound;
         }
 
-        public SoundEvent getStepSound() {
+        public Holder<SoundEvent> getStepSound() {
             return this.stepSound;
         }
 

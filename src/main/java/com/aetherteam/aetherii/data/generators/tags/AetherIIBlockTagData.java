@@ -8,7 +8,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -158,6 +157,41 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         this.tag(AetherIITags.Blocks.MIMIC_CONTAINERS).add(
                 AetherIIBlocks.SENTRY_CRATE.get()
         );
+        this.tag(AetherIITags.Blocks.BYPASS_VIEW_BLOCKING).add(
+                AetherIIBlocks.SKYPLANE_LEAVES.get()
+        );
+        this.tag(AetherIITags.Blocks.Y_PIXEL_OFFSET).add(
+                AetherIIBlocks.SHORT_AETHER_GRASS.get(),
+                AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
+                AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
+                AetherIIBlocks.AETHER_FERN.get(),
+                AetherIIBlocks.SHIELD_FERN.get(),
+                AetherIIBlocks.HESPEROSE.get(),
+                AetherIIBlocks.BURSTBLOSSOM.get(),
+                AetherIIBlocks.TARABLOOM.get(),
+                AetherIIBlocks.PINK_SWINGTIP.get(),
+                AetherIIBlocks.ROUGE_TULIPS.get(),
+                AetherIIBlocks.PHYGTAIL.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(),
+                AetherIIBlocks.LILICHIME.get(),
+                AetherIIBlocks.PLURACIAN.get(),
+                AetherIIBlocks.QUICKSHOOT.get(),
+                AetherIIBlocks.MINT_SWINGTIP.get(),
+                AetherIIBlocks.GOLDSHOOT.get(),
+                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.CYAN_REEDS.get(),
+                AetherIIBlocks.SATIVAL_SHOOT.get(),
+                AetherIIBlocks.SPIKESPRING.get(),
+                AetherIIBlocks.PIROUETTE.get(),
+                AetherIIBlocks.PINK_BLOSSOM.get(),
+                AetherIIBlocks.NEVERBLOOM.get(),
+                AetherIIBlocks.PINK_BELLS.get(),
+                AetherIIBlocks.BLADE_POA.get(),
+                AetherIIBlocks.AECHOR_CUTTING.get(),
+                AetherIIBlocks.CARRION_CUTTING.get(),
+                AetherIIBlocks.VALKYRIE_SPROUT.get()
+        );
         this.tag(AetherIITags.Blocks.ALLOWED_SKYROOT_BUCKET_PICKUP).add(
                 Blocks.POWDER_SNOW
         );
@@ -199,22 +233,8 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         this.tag(AetherIITags.Blocks.AECHOR_PLANT_SPAWNABLE_ON).add(
                 AetherIIBlocks.AETHER_GRASS_BLOCK.get()
         );
-        this.tag(AetherIITags.Blocks.AECHOR_PLANT_SURVIVES_ON).add(
-                AetherIIBlocks.AETHER_GRASS_BLOCK.get(),
-                AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK.get(),
-                AetherIIBlocks.BRYALINN_MOSS_BLOCK.get(),
-                AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get(),
-                AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()
-        );
         this.tag(AetherIITags.Blocks.CARRION_SPROUT_SPAWNABLE_ON).add(
                 AetherIIBlocks.AETHER_GRASS_BLOCK.get()
-        );
-        this.tag(AetherIITags.Blocks.CARRION_SPROUT_SURVIVES_ON).add(
-                AetherIIBlocks.AETHER_GRASS_BLOCK.get(),
-                AetherIIBlocks.ENCHANTED_AETHER_GRASS_BLOCK.get(),
-                AetherIIBlocks.BRYALINN_MOSS_BLOCK.get(),
-                AetherIIBlocks.SHAYELINN_MOSS_BLOCK.get(),
-                AetherIIBlocks.AMBRELINN_MOSS_BLOCK.get()
         );
         this.tag(AetherIITags.Blocks.SKEPHID_SPAWNABLE_ON).addTags(
                 AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS
@@ -273,9 +293,13 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         );
         this.tag(AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS).add(
                 AetherIIBlocks.HOLYSTONE.get(),
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                AetherIIBlocks.IRRADIATED_HOLYSTONE.get(),
                 AetherIIBlocks.UNDERSHALE.get(),
                 AetherIIBlocks.ICHORITE.get(),
-                AetherIIBlocks.AGIOSITE.get()
+                AetherIIBlocks.AGIOSITE.get(),
+                AetherIIBlocks.FERROSITE.get(),
+                AetherIIBlocks.RUSTED_FERROSITE.get()
         );
         this.tag(AetherIITags.Blocks.AETHER_CARVER_REPLACEABLES).add(
                 AetherIIBlocks.ARCTIC_SNOW_BLOCK.get(),
@@ -348,10 +372,13 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                 AetherIITags.Blocks.HOLYSTONE
         );
-        this.tag(AetherIITags.Blocks.SUPPORTS_FALLEN_LOG).addTags(
-                AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
-                AetherIITags.Blocks.HOLYSTONE,
-                AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS
+        this.tag(AetherIITags.Blocks.SUPPORTS_CYAN_REEDS).add(
+                AetherIIBlocks.FERROSITE_SAND.get(),
+                AetherIIBlocks.FERROSITE_MUD.get(),
+                AetherIIBlocks.SHIMMERING_SILT.get(),
+                AetherIIBlocks.COARSE_AETHER_DIRT.get()
+        ).addTags(
+                AetherIITags.Blocks.SUPPORTS_AETHER_PLANT
         );
         this.tag(AetherIITags.Blocks.SUPPORTS_BRETTL_PLANT).add(
                 AetherIIBlocks.QUICKSOIL.get(),
@@ -385,6 +412,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.FERROSITE_SAND.get(),
                 AetherIIBlocks.FERROSITE_MUD.get(),
                 AetherIIBlocks.HOLYSTONE.get(),
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
                 AetherIIBlocks.FERROSITE.get(),
                 AetherIIBlocks.RUSTED_FERROSITE.get(),
                 AetherIIBlocks.UNDERSHALE.get()
@@ -393,18 +421,26 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.AETHER_DIRT.get(),
                 AetherIIBlocks.COARSE_AETHER_DIRT.get(),
                 AetherIIBlocks.HOLYSTONE.get(),
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
                 AetherIIBlocks.FERROSITE.get(),
                 AetherIIBlocks.RUSTED_FERROSITE.get(),
                 AetherIIBlocks.IRRADIATED_HOLYSTONE.get()
         );
         this.tag(AetherIITags.Blocks.COARSE_AETHER_DIRT_REPLACEABLE).add(
                 AetherIIBlocks.HOLYSTONE.get(),
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
                 AetherIIBlocks.FERROSITE.get(),
                 AetherIIBlocks.RUSTED_FERROSITE.get(),
                 AetherIIBlocks.IRRADIATED_HOLYSTONE.get()
         );
-        this.tag(AetherIITags.Blocks.MYCELIAL_AETHER_DIRT_REPLACEABLE).addTags(
-                AetherIITags.Blocks.AETHER_GROUND_BLOCKS
+        this.tag(AetherIITags.Blocks.QUICKSOIL_REPLACEABLE).add(
+                AetherIIBlocks.AETHER_GRASS_BLOCK.get(),
+                AetherIIBlocks.AETHER_DIRT.get(),
+                AetherIIBlocks.COARSE_AETHER_DIRT.get()
+        );
+        this.tag(AetherIITags.Blocks.MYCELIAL_AETHER_DIRT_REPLACEABLE).add(
+                AetherIIBlocks.COARSE_AETHER_DIRT.get(),
+                AetherIIBlocks.MYCELIAL_AETHER_DIRT.get()
         );
         this.tag(AetherIITags.Blocks.BRYALINN_MOSS_REPLACEABLE).add(
                 AetherIIBlocks.AETHER_DIRT.get(),
@@ -418,23 +454,15 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.AETHER_DIRT.get(),
                 AetherIIBlocks.COARSE_AETHER_DIRT.get(),
                 AetherIIBlocks.SHIMMERING_SILT.get(),
-                AetherIIBlocks.HOLYSTONE.get()
+                AetherIIBlocks.HOLYSTONE.get(),
+                AetherIIBlocks.MOSSY_HOLYSTONE.get(),
+                AetherIIBlocks.ICESTONE.get()
         );
         this.tag(AetherIITags.Blocks.ARCTIC_ICE_REPLACEABLE).add(
                 AetherIIBlocks.HOLYSTONE.get()
         );
         this.tag(AetherIITags.Blocks.GRASS_SNOW_REPLACEABLE).add(
                 AetherIIBlocks.ARCTIC_SNOW_BLOCK.get()
-        );
-        this.tag(AetherIITags.Blocks.LAKE_VEGETATION_REPLACEABLES).add(
-                AetherIIBlocks.BLUEBERRY_BUSH.get(),
-                AetherIIBlocks.AETHER_BUSH.get(),
-                AetherIIBlocks.HOLYSTONE_ROCK.get(),
-                AetherIIBlocks.SKYROOT_TWIG.get(),
-                AetherIIBlocks.VALKYRIE_SPROUT.get()
-        ).addTags(
-                BlockTags.REPLACEABLE,
-                BlockTags.REPLACEABLE_BY_TREES
         );
         this.tag(AetherIITags.Blocks.HOLYSTONE_ORE_REPLACEABLE).addTags(
                 AetherIITags.Blocks.HOLYSTONE,
@@ -453,6 +481,11 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIITags.Blocks.HOLYSTONE,
                 AetherIITags.Blocks.FERROSITE
         );
+        this.tag(AetherIITags.Blocks.FERROSITE_PILLAR_TURF_REPLACEABLE).add(
+                AetherIIBlocks.FERROSITE_SAND.get()
+        ).addTags(
+                AetherIITags.Blocks.FERROSITE
+        );
         this.tag(AetherIITags.Blocks.QUICKSOIL_COAST_GENERATES_ON).add(
                 AetherIIBlocks.AETHER_GRASS_BLOCK.get()
         );
@@ -462,13 +495,13 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         this.tag(AetherIITags.Blocks.FERROSITE_PILLAR_COAST_GENERATES_ON).addTags(
                 AetherIITags.Blocks.FERROSITE
         );
-        this.tag(AetherIITags.Blocks.ARCTIC_COAST_GENERATES_ON).add(
-                AetherIIBlocks.AETHER_GRASS_BLOCK.get()
-        );
         this.tag(AetherIITags.Blocks.FERROSITE_PILLAR_GENERATES_ON).add(
                 AetherIIBlocks.AETHER_GRASS_BLOCK.get()
         );
         this.tag(AetherIITags.Blocks.FERROSITE_SPIKE_GENERATES_ON).add(
+                AetherIIBlocks.AETHER_GRASS_BLOCK.get()
+        );
+        this.tag(AetherIITags.Blocks.ARCTIC_COAST_GENERATES_ON).add(
                 AetherIIBlocks.AETHER_GRASS_BLOCK.get()
         );
         this.tag(AetherIITags.Blocks.ARCTIC_ICE_SPIKE_GENERATES_ON).add(
@@ -478,19 +511,43 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIITags.Blocks.AETHER_GROUND_BLOCKS,
                 AetherIITags.Blocks.AETHER_UNDERGROUND_BLOCKS
         );
+        this.tag(AetherIITags.Blocks.MOA_NEST_GENERATES_ON).add(
+                AetherIIBlocks.ARCTIC_SNOW_BLOCK.get(),
+                AetherIIBlocks.WOVEN_SKYROOT_STICKS.get()
+        ).addTags(
+                AetherIITags.Blocks.AETHER_GROUND_BLOCKS
+        );
         this.tag(AetherIITags.Blocks.GROWS_ON_MOSSY_LEAVES).add(
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
-                AetherIIBlocks.AETHER_BUSH.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH_STEM.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH.get(),
                 AetherIIBlocks.ORANGE_TREE.get(),
                 AetherIIBlocks.VALKYRIE_SPROUT.get()
         ).addTags(
                 BlockTags.FLOWERS
+        );
+        this.tag(AetherIITags.Blocks.NATURALLY_SNOWABLE_PLANT).add(
+                AetherIIBlocks.SHORT_AETHER_GRASS.get(),
+                AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
+                AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.AETHER_FERN.get(),
+                AetherIIBlocks.VALKYRIE_SPROUT.get(),
+                AetherIIBlocks.HOLPUPEA.get(),
+                AetherIIBlocks.SPIKESPRING.get()
+        );
+        this.tag(AetherIITags.Blocks.CANNOT_SUPPORT_SNOWFALL).add(
+                AetherIIBlocks.WOVEN_SKYROOT_STICKS.get(),
+                AetherIIBlocks.ICESTONE.get()
+        ).addTags(
+                BlockTags.CANNOT_SUPPORT_SNOW_LAYER,
+                BlockTags.MOSS_BLOCKS
+        );
+        this.tag(AetherIITags.Blocks.SNOWFALL_CANNOT_REPLACE).addTags(
+                AetherIITags.Blocks.AETHER_MOSS_CARPETS
         );
 
         this.tag(AetherIITags.Blocks.NON_SENTRY_RUINS_SPAWNABLE).add(
@@ -580,15 +637,30 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         this.tag(BlockTags.BEE_ATTRACTIVE).add(
                 AetherIIBlocks.BLADE_POA.get(),
                 AetherIIBlocks.HESPEROSE.get(),
+                AetherIIBlocks.BURSTBLOSSOM.get(),
                 AetherIIBlocks.TARABLOOM.get(),
-                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.PINK_SWINGTIP.get(),
+                AetherIIBlocks.ROUGE_TULIPS.get(),
+                AetherIIBlocks.PHYGTAIL.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(),
                 AetherIIBlocks.LILICHIME.get(),
                 AetherIIBlocks.PLURACIAN.get(),
+                AetherIIBlocks.QUICKSHOOT.get(),
+                AetherIIBlocks.MINT_SWINGTIP.get(),
+                AetherIIBlocks.GOLDSHOOT.get(),
+                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.CYAN_REEDS.get(),
                 AetherIIBlocks.SATIVAL_SHOOT.get(),
-                AetherIIBlocks.BRETTL_FLOWER.get(),
+                AetherIIBlocks.SPIKESPRING.get(),
+                AetherIIBlocks.NEST_EGG.get(),
+                AetherIIBlocks.PIROUETTE.get(),
+                AetherIIBlocks.PINK_BLOSSOM.get(),
+                AetherIIBlocks.NEVERBLOOM.get(),
                 AetherIIBlocks.HOLPUPEA.get(),
+                AetherIIBlocks.PINK_BELLS.get(),
                 AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get(),
-                AetherIIBlocks.TARAHESP_FLOWERS.get()
+                AetherIIBlocks.TARAHESP_FLOWERS.get(),
+                AetherIIBlocks.BRETTL_FLOWER.get()
         );
         this.tag(BlockTags.STONE_PRESSURE_PLATES).add(
                 AetherIIBlocks.HOLYSTONE_PRESSURE_PLATE.get(),
@@ -613,11 +685,23 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.POTTED_AETHER_FERN.get(),
                 AetherIIBlocks.POTTED_SHIELD_FERN.get(),
                 AetherIIBlocks.POTTED_HESPEROSE.get(),
+                AetherIIBlocks.POTTED_BURSTBLOSSOM.get(),
                 AetherIIBlocks.POTTED_TARABLOOM.get(),
-                AetherIIBlocks.POTTED_POASPROUT.get(),
-                AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(),
+                AetherIIBlocks.POTTED_PINK_SWINGTIP.get(),
+                AetherIIBlocks.POTTED_ROUGE_TULIPS.get(),
+                AetherIIBlocks.POTTED_PURPLE_SWINGTIP.get(),
                 AetherIIBlocks.POTTED_LILICHIME.get(),
                 AetherIIBlocks.POTTED_PLURACIAN.get(),
+                AetherIIBlocks.POTTED_QUICKSHOOT.get(),
+                AetherIIBlocks.POTTED_MINT_SWINGTIP.get(),
+                AetherIIBlocks.POTTED_GOLDSHOOT.get(),
+                AetherIIBlocks.POTTED_POASPROUT.get(),
+                AetherIIBlocks.POTTED_SATIVAL_SHOOT.get(),
+                AetherIIBlocks.POTTED_SPIKESPRING.get(),
+                AetherIIBlocks.POTTED_NEST_EGG.get(),
+                AetherIIBlocks.POTTED_PIROUETTE.get(),
+                AetherIIBlocks.POTTED_PINK_BLOSSOM.get(),
+                AetherIIBlocks.POTTED_NEVERBLOOM.get(),
                 AetherIIBlocks.POTTED_BLADE_POA.get(),
                 AetherIIBlocks.POTTED_AECHOR_CUTTING.get(),
                 AetherIIBlocks.POTTED_CARRION_CUTTING.get(),
@@ -690,8 +774,9 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.BRYALINN_MOSS_VINES.get(),
                 AetherIIBlocks.SHAYELINN_MOSS_VINES.get(),
                 AetherIIBlocks.AMBRELINN_MOSS_VINES.get(),
-                AetherIIBlocks.TANGLED_BRANCHES.get(),
                 AetherIIBlocks.UNDERGROWTH_VINES.get()
+        ).addTags(
+                AetherIITags.Blocks.HANGING_LEAVES
         );
         this.tag(BlockTags.FALL_DAMAGE_RESETTING).addTags(
                 AetherIITags.Blocks.AERCLOUDS
@@ -720,16 +805,21 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHAYELINN_MOSS_VINES.get(),
                 AetherIIBlocks.AMBRELINN_MOSS_VINES.get(),
                 AetherIIBlocks.UNDERGROWTH_VINES.get()
+        ).addTags(
+                AetherIITags.Blocks.HANGING_LEAVES
         );
         this.tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(
                 AetherIIBlocks.AETHER_BUSH.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH.get(),
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
                 AetherIIBlocks.HOLPUPEA.get(),
                 AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get(),
                 AetherIIBlocks.TARAHESP_FLOWERS.get(),
                 AetherIIBlocks.SKYROOT_TWIG.get()
         ).addTags(
-                AetherIITags.Blocks.LEAF_PILES
+                AetherIITags.Blocks.LEAF_LITTER
         );
         this.tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).add(
                 AetherIIBlocks.BRYALINN_MOSS_CARPET.get(),
@@ -747,6 +837,9 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
         );
 
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
                 AetherIIBlocks.SKYROOT_LOG.get(),
                 AetherIIBlocks.STRIPPED_SKYROOT_LOG.get(),
                 AetherIIBlocks.GREATROOT_LOG.get(),
@@ -972,26 +1065,6 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.IRRADIATED_GREATROOT_LEAVES.get(),
                 AetherIIBlocks.IRRADIATED_GREATOAK_LEAVES.get(),
                 AetherIIBlocks.IRRADIATED_GREATBOA_LEAVES.get(),
-                AetherIIBlocks.SKYROOT_LEAF_PILE.get(),
-                AetherIIBlocks.SKYPLANE_LEAF_PILE.get(),
-                AetherIIBlocks.SKYBIRCH_LEAF_PILE.get(),
-                AetherIIBlocks.SKYPINE_LEAF_PILE.get(),
-                AetherIIBlocks.WISPROOT_LEAF_PILE.get(),
-                AetherIIBlocks.WISPTOP_LEAF_PILE.get(),
-                AetherIIBlocks.GREATROOT_LEAF_PILE.get(),
-                AetherIIBlocks.GREATOAK_LEAF_PILE.get(),
-                AetherIIBlocks.GREATBOA_LEAF_PILE.get(),
-                AetherIIBlocks.AMBEROOT_LEAF_PILE.get(),
-                AetherIIBlocks.CRYSTALROOT_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_SKYROOT_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_SKYPLANE_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_SKYBIRCH_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_SKYPINE_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_WISPROOT_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_WISPTOP_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_GREATROOT_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_GREATOAK_LEAF_PILE.get(),
-                AetherIIBlocks.IRRADIATED_GREATBOA_LEAF_PILE.get(),
                 AetherIIBlocks.WOVEN_SKYROOT_STICKS.get(),
                 AetherIIBlocks.AETHER_BUSH.get(),
                 AetherIIBlocks.BLUEBERRY_BUSH.get(),
@@ -1244,11 +1317,12 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.ARCTIC_SNOW.get()
         );
         this.tag(BlockTags.SWORD_EFFICIENT).add(
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
                 AetherIIBlocks.BRYALINN_MOSS_VINES.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
                 AetherIIBlocks.SHAYELINN_MOSS_VINES.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
                 AetherIIBlocks.AMBRELINN_MOSS_VINES.get()
-        ).addTags(
-                AetherIITags.Blocks.LEAF_PILES
         );
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
                 AetherIIBlocks.CORROBONITE_ORE.get(),
@@ -1395,21 +1469,44 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIITags.Blocks.CRYSTALROOT_LOGS
         );
         this.tag(BlockTags.REPLACEABLE_BY_TREES).add(
+                AetherIIBlocks.ARCTIC_SNOW.get(),
+                AetherIIBlocks.BRYALINN_MOSS_VINES.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_VINES.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_VINES.get(),
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
                 AetherIIBlocks.QUICKSOIL.get(),
                 AetherIIBlocks.FERROSITE_SAND.get(),
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.MAGNETIC_SHROOM.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get(),
                 AetherIIBlocks.HESPEROSE.get(),
+                AetherIIBlocks.BURSTBLOSSOM.get(),
                 AetherIIBlocks.TARABLOOM.get(),
-                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.PINK_SWINGTIP.get(),
+                AetherIIBlocks.ROUGE_TULIPS.get(),
+                AetherIIBlocks.PHYGTAIL.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(),
                 AetherIIBlocks.LILICHIME.get(),
                 AetherIIBlocks.PLURACIAN.get(),
+                AetherIIBlocks.QUICKSHOOT.get(),
+                AetherIIBlocks.MINT_SWINGTIP.get(),
+                AetherIIBlocks.GOLDSHOOT.get(),
+                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.CYAN_REEDS.get(),
                 AetherIIBlocks.SATIVAL_SHOOT.get(),
+                AetherIIBlocks.SPIKESPRING.get(),
+                AetherIIBlocks.NEST_EGG.get(),
+                AetherIIBlocks.PIROUETTE.get(),
+                AetherIIBlocks.PINK_BLOSSOM.get(),
+                AetherIIBlocks.NEVERBLOOM.get(),
                 AetherIIBlocks.HOLPUPEA.get(),
+                AetherIIBlocks.PINK_BELLS.get(),
                 AetherIIBlocks.BLADE_POA.get(),
                 AetherIIBlocks.AECHOR_CUTTING.get(),
                 AetherIIBlocks.CARRION_CUTTING.get(),
@@ -1423,7 +1520,64 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SKYROOT_TWIG.get(),
                 AetherIIBlocks.HOLYSTONE_ROCK.get()
         ).addTags(
-                AetherIITags.Blocks.LEAF_PILES
+                AetherIITags.Blocks.LEAF_LITTER
+        );
+        this.tag(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(
+                AetherIIBlocks.ARCTIC_SNOW.get(),
+                AetherIIBlocks.BRYALINN_MOSS_VINES.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_VINES.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_VINES.get(),
+                AetherIIBlocks.BRYALINN_MOSS_COVER.get(),
+                AetherIIBlocks.SHAYELINN_MOSS_COVER.get(),
+                AetherIIBlocks.AMBRELINN_MOSS_COVER.get(),
+                AetherIIBlocks.QUICKSOIL.get(),
+                AetherIIBlocks.FERROSITE_SAND.get(),
+                AetherIIBlocks.SHORT_AETHER_GRASS.get(),
+                AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
+                AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM.get(),
+                AetherIIBlocks.AETHER_FERN.get(),
+                AetherIIBlocks.SHIELD_FERN.get(),
+                AetherIIBlocks.HESPEROSE.get(),
+                AetherIIBlocks.BURSTBLOSSOM.get(),
+                AetherIIBlocks.TARABLOOM.get(),
+                AetherIIBlocks.PINK_SWINGTIP.get(),
+                AetherIIBlocks.ROUGE_TULIPS.get(),
+                AetherIIBlocks.PHYGTAIL.get(),
+                AetherIIBlocks.PURPLE_SWINGTIP.get(),
+                AetherIIBlocks.LILICHIME.get(),
+                AetherIIBlocks.PLURACIAN.get(),
+                AetherIIBlocks.QUICKSHOOT.get(),
+                AetherIIBlocks.MINT_SWINGTIP.get(),
+                AetherIIBlocks.GOLDSHOOT.get(),
+                AetherIIBlocks.POASPROUT.get(),
+                AetherIIBlocks.CYAN_REEDS.get(),
+                AetherIIBlocks.SATIVAL_SHOOT.get(),
+                AetherIIBlocks.SPIKESPRING.get(),
+                AetherIIBlocks.NEST_EGG.get(),
+                AetherIIBlocks.PIROUETTE.get(),
+                AetherIIBlocks.PINK_BLOSSOM.get(),
+                AetherIIBlocks.NEVERBLOOM.get(),
+                AetherIIBlocks.HOLPUPEA.get(),
+                AetherIIBlocks.PINK_BELLS.get(),
+                AetherIIBlocks.BLADE_POA.get(),
+                AetherIIBlocks.AECHOR_CUTTING.get(),
+                AetherIIBlocks.CARRION_CUTTING.get(),
+                AetherIIBlocks.BRYALINN_MOSS_FLOWERS.get(),
+                AetherIIBlocks.TARAHESP_FLOWERS.get(),
+                AetherIIBlocks.AETHER_BUSH.get(),
+                AetherIIBlocks.BLUEBERRY_BUSH.get(),
+                AetherIIBlocks.BLUEBERRY_BUSH_STEM.get(),
+                AetherIIBlocks.ORANGE_TREE.get(),
+                AetherIIBlocks.VALKYRIE_SPROUT.get(),
+                AetherIIBlocks.SKYROOT_TWIG.get(),
+                AetherIIBlocks.HOLYSTONE_ROCK.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM.get(),
+                AetherIIBlocks.MAGNETIC_SHROOM_BLOCK.get(),
+                AetherIIBlocks.SPOTTED_MAGNETIC_SHROOM_BLOCK.get()
+        ).addTags(
+                AetherIITags.Blocks.LEAF_LITTER
         );
         this.tag(BlockTags.SUPPORTS_VEGETATION).add(
                 AetherIIBlocks.AETHER_FARMLAND.get()
@@ -1441,8 +1595,6 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.FROSTED_ARCTIC_ICE.get()
         );
         this.tag(BlockTags.CANNOT_SUPPORT_SNOW_LAYER).add(
-                AetherIIBlocks.WOVEN_SKYROOT_STICKS.get(),
-                AetherIIBlocks.ICESTONE.get(),
                 AetherIIBlocks.ARCTIC_ICE.get(),
                 AetherIIBlocks.FRAGILE_ARCTIC_ICE.get(),
                 AetherIIBlocks.ARCTIC_PACKED_ICE.get()
@@ -1478,6 +1630,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.SHORT_AETHER_GRASS.get(),
                 AetherIIBlocks.MEDIUM_AETHER_GRASS.get(),
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
+                AetherIIBlocks.MYCELIAL_SPROUTS.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.SHIELD_FERN.get()
         );

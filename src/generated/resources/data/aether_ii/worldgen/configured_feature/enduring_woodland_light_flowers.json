@@ -1,0 +1,37 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          0.5,
+          -3.0
+        ],
+        "firstOctave": -5
+      },
+      "scale": 0.875,
+      "seed": 2345,
+      "states": [
+        {
+          "Name": "aether_ii:nest_egg",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pirouette",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pink_blossom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        }
+      ]
+    }
+  }
+}

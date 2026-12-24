@@ -1,0 +1,7 @@
+{
+  "parent": "aether_ii:block/template_tinted_flower",
+  "textures": {
+    "cross": "aether_ii:block/rouge_tulips",
+    "cross_overlay": "aether_ii:block/rouge_tulips_stem_snowy"
+  }
+}

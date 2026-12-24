@@ -23,6 +23,8 @@ public class CraterFeature extends Feature<CraterConfiguration> {
         RandomSource random = context.random();
         CraterConfiguration config = context.config();
 
+        boolean success = false;
+
         int radius = config.radius().sample(random);
         for (int x = -radius; x < radius; x++) {
             for (int z = -radius; z < radius; z++) {
@@ -53,11 +55,11 @@ public class CraterFeature extends Feature<CraterConfiguration> {
                         if (x == 0 && z == 0 && y == -radius + 2) {
                             level.setBlock(offsetPos, config.craterBlock().getState(level, random, offsetPos), 3);
                         }
+                        success = true;
                     }
                 }
             }
         }
-
-        return true;
+        return success;
     }
 }

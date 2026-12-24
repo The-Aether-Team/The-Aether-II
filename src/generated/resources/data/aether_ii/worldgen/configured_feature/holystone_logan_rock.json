@@ -1,0 +1,41 @@
+{
+  "type": "aether_ii:logan_rock",
+  "config": {
+    "base_radius": {
+      "max_inclusive": 16,
+      "min_inclusive": 6
+    },
+    "decoration_feature": {
+      "feature": "aether_ii:holystone_rocks",
+      "placement": []
+    },
+    "incline_factor": 0.15,
+    "moss_feature": {
+      "feature": "aether_ii:bryalinn_moss_floor_logan_rock",
+      "placement": []
+    },
+    "noise": "aether_ii:holy_isles/environmental/holystone_formation",
+    "scatter_factor": 0.15,
+    "state": {
+      "type": "aether_ii:density_function_provider",
+      "function": "aether_ii:holy_isles/strata/mossy_holystone",
+      "options": [
+        {
+          "block": {
+            "Name": "aether_ii:holystone"
+          },
+          "max": 1.0,
+          "min": 0.0
+        },
+        {
+          "block": {
+            "Name": "aether_ii:mossy_holystone"
+          },
+          "max": 0.0,
+          "min": -1.0
+        }
+      ]
+    },
+    "valid_blocks": "aether_ii:supports_boulder"
+  }
+}
