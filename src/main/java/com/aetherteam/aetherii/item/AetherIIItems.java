@@ -46,7 +46,8 @@ import com.aetherteam.aetherii.item.equipment.tools.skyroot.SkyrootShovelItem;
 import com.aetherteam.aetherii.item.equipment.tools.skyroot.SkyrootTrowelItem;
 import com.aetherteam.aetherii.item.equipment.tools.zanite.*;
 import com.aetherteam.aetherii.item.equipment.weapons.*;
-import com.aetherteam.aetherii.item.equipment.weapons.abilities.ZaniteWeapon;
+import com.aetherteam.aetherii.item.equipment.weapons.abilities.ZaniteMeleeWeapon;
+import com.aetherteam.aetherii.item.equipment.weapons.abilities.ZaniteRangedWeapon;
 import com.aetherteam.aetherii.item.equipment.weapons.arkenium.ArkeniumCrossbowItem;
 import com.aetherteam.aetherii.item.equipment.weapons.arkenium.ArkeniumHammerItem;
 import com.aetherteam.aetherii.item.equipment.weapons.arkenium.ArkeniumPikeItem;
@@ -472,10 +473,9 @@ public class AetherIIItems {
         bus.addListener(NeptuneArmor::updatePlayerAttributes);
 
         // Weapons
+        bus.addListener(ZaniteMeleeWeapon::updateWeaponAttributes);
+        bus.addListener(ZaniteRangedWeapon::updateWeaponAttributes);
         bus.addListener(HammerOfDemolitionItem::disableAttacks);
-
-        // Weapons
-        bus.addListener(ZaniteWeapon::updateWeaponAttributes);
 
         // Tools
         bus.addListener(HolystoneTool::dropAmbrosium);
