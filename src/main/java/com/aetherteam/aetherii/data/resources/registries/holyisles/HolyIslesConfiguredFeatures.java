@@ -97,6 +97,7 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORANGE_TREE = createKey("orange_tree_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PHYGTAIL = createKey("phygtail");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYAN_REEDS = createKey("cyan_reeds");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PINK_BELLS = createKey("pink_bells");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRETTL_PLANT = createKey("brettl_plant");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_BUSH_PATCH = createKey("aether_bush_patch");
@@ -125,11 +126,16 @@ public class HolyIslesConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLISTENING_SWAMP_FLOWER_PATCH = createKey("glistening_swamp_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWERS = createKey("violet_highwoods_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_HIGHWOODS_FLOWER_PATCH = createKey("violet_highwoods_flower_patch");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_FLOWERS = createKey("arctic_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SATIVAL_SHOOT = createKey("arctic_satival_shoot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_HOLPUPEA = createKey("arctic_holpupea");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ARCTIC_SPIKESPRING = createKey("arctic_spikespring");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRIGID_SIERRA_FLOWER_PATCH = createKey("frigid_sierra_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_DARK_FLOWERS = createKey("enduring_woodland_dark_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_LIGHT_FLOWERS = createKey("enduring_woodland_light_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ENDURING_WOODLAND_FLOWER_PATCH = createKey("enduring_woodland_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_LAKES_FLOWERS = createKey("frozen_lakes_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_LAKES_FLOWER_PATCH = createKey("frozen_lakes_flower_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHEER_TUNDRA_FLOWERS = createKey("sheer_tundra_flowers");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHEER_TUNDRA_FLOWER_PATCH = createKey("sheer_tundra_flower_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGNETIC_SHROOM_PATCH = createKey("magnetic_shroom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRYALINN_FLOWER_PATCH = createKey("bryalinn_flower_patch");
@@ -559,6 +565,7 @@ public class HolyIslesConfiguredFeatures {
         register(context, ORANGE_TREE, AetherIIFeatures.ORANGE_TREE.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.ORANGE_TREE.get().defaultBlockState().setValue(OrangeTreeBlock.AGE, 4))));
         register(context, PHYGTAIL, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PHYGTAIL.get().defaultBlockState())));
         register(context, CYAN_REEDS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.CYAN_REEDS.get().defaultBlockState())));
+        register(context, PINK_BELLS, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.PINK_BELLS.get().defaultBlockState())));
         register(context, BRETTL_PLANT, AetherIIFeatures.BRETTL_PLANT.get());
 
         register(context, AETHER_BUSH_PATCH, AetherIIFeatures.MERGED.get(), new MergedConfiguration(List.of(
@@ -807,47 +814,94 @@ public class HolyIslesConfiguredFeatures {
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(CYAN_REEDS)), 0.05F)
                 ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(VIOLET_HIGHWOODS_FLOWERS)))
         );
-        register(context, ARCTIC_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+        register(context, ARCTIC_SATIVAL_SHOOT, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(SimpleStateProvider.simple(AetherIIBlocks.SATIVAL_SHOOT.get())));
+        register(context, ARCTIC_HOLPUPEA, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)));
+        register(context, ARCTIC_SPIKESPRING, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(SimpleStateProvider.simple(AetherIIBlocks.SPIKESPRING.get())));
+        register(context, FRIGID_SIERRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_SATIVAL_SHOOT)), 0.35F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)))
+        );
+        register(context, ENDURING_WOODLAND_DARK_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
                 new SimpleBlockConfiguration(
-                        new DualNoiseProvider(
-                                new InclusiveRange<>(1, 3),
-                                new NormalNoise.NoiseParameters(-5, 1.0),
-                                1.0F,
+                        new NoiseProvider(
                                 2345L,
-                                new NormalNoise.NoiseParameters(-1, 1.0),
-                                1.0F,
+                                new NormalNoise.NoiseParameters(-4, -0.5, 3.5),
+                                0.875F,
                                 List.of(
-                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
-                                        AetherIIBlocks.SPIKESPRING.get().defaultBlockState(),
                                         AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.NEST_EGG.get().defaultBlockState(),
-                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_BLOSSOM.get().defaultBlockState(),
-                                        AetherIIBlocks.PINK_BELLS.get().defaultBlockState()
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState()
                                 )
                         )
                 )
         );
-        register(context, ARCTIC_HOLPUPEA, AetherIIFeatures.AETHER_BLOCK.get(), new SimpleBlockConfiguration(new WeightedStateProvider(holpupea)));
-        register(context, FRIGID_SIERRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
-                new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+        register(context, ENDURING_WOODLAND_LIGHT_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-5, 0.5, -3),
+                                0.875F,
+                                List.of(
+                                        AetherIIBlocks.NEST_EGG.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.PINK_BLOSSOM.get().defaultBlockState()
+                                )
+                        )
+                )
         );
         register(context, ENDURING_WOODLAND_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.025F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PINK_BELLS)), 0.125F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENDURING_WOODLAND_DARK_FLOWERS)), 0.3F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ENDURING_WOODLAND_LIGHT_FLOWERS)))
+        );
+        register(context, FROZEN_LAKES_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                2345L,
+                                new NormalNoise.NoiseParameters(-3, 1.0, 2.0),
+                                1.0F,
+                                List.of(
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState()
+                                )
+                        )
+                )
         );
         register(context, FROZEN_LAKES_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.3F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(PINK_BELLS)), 0.15F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(FROZEN_LAKES_FLOWERS)))
+        );
+        register(context, SHEER_TUNDRA_FLOWERS, AetherIIFeatures.AETHER_BLOCK.get(),
+                new SimpleBlockConfiguration(
+                        new NoiseProvider(
+                                5432L,
+                                new NormalNoise.NoiseParameters(-4, 1.0),
+                                0.75F,
+                                List.of(
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
+                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState()
+                                )
+                        )
+                )
         );
         register(context, SHEER_TUNDRA_FLOWER_PATCH, Feature.RANDOM_SELECTOR,
                 new RandomFeatureConfiguration(List.of(
-                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.5F)
-                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_FLOWERS)))
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(ARCTIC_HOLPUPEA)), 0.4F)
+                ), PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(SHEER_TUNDRA_FLOWERS)))
         );
         register(context, MAGNETIC_SHROOM_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(AetherIIBlocks.MAGNETIC_SHROOM.get().defaultBlockState())));
         register(context, BRYALINN_FLOWER_PATCH, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(bryallinMossFlowers)));

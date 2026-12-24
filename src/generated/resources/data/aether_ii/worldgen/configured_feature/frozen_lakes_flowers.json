@@ -1,0 +1,37 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:noise_provider",
+      "noise": {
+        "amplitudes": [
+          1.0,
+          2.0
+        ],
+        "firstOctave": -3
+      },
+      "scale": 1.0,
+      "seed": 2345,
+      "states": [
+        {
+          "Name": "aether_ii:satival_shoot",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:neverbloom",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        },
+        {
+          "Name": "aether_ii:pirouette",
+          "Properties": {
+            "snow_layers": "0"
+          }
+        }
+      ]
+    }
+  }
+}

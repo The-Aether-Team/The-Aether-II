@@ -1,0 +1,14 @@
+{
+  "type": "aether_ii:aether_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "aether_ii:spikespring",
+        "Properties": {
+          "snow_layers": "0"
+        }
+      }
+    }
+  }
+}
