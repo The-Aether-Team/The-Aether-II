@@ -39,6 +39,7 @@
               "decoration": "aether_ii:veradexian_library",
               "destination": "aether_ii:on_veradexian_library_explorer_maps",
               "function": "minecraft:exploration_map",
+              "search_radius": 40,
               "skip_existing_chunks": false
             },
             {

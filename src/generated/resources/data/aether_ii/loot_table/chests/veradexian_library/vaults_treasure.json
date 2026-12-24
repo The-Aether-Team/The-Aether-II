@@ -21,6 +21,7 @@
               "decoration": "aether_ii:undercloud_mineshaft",
               "destination": "aether_ii:on_undercloud_mineshaft_explorer_maps",
               "function": "minecraft:exploration_map",
+              "search_radius": 40,
               "skip_existing_chunks": false
             },
             {

@@ -313,7 +313,7 @@ public class AetherIIBlocks extends AetherIIBlockBuilders {
     // Flowers
     public static final DeferredBlock<Block> HESPEROSE = register("hesperose", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> BURSTBLOSSOM = register("burstblossom", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
-    public static final DeferredBlock<Block> TARABLOOM = register("tarabloom", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION.mapColor(MapColor.GLOW_LICHEN)).randomTicks().dynamicShape());
+    public static final DeferredBlock<Block> TARABLOOM = register("tarabloom", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PINK_SWINGTIP = register("pink_swingtip", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> ROUGE_TULIPS = register("rouge_tulips", AetherFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.DANDELION).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
     public static final DeferredBlock<Block> PHYGTAIL = register("phygtail", AetherTallFlowerBlock::new, () -> Block.Properties.ofFullCopy(Blocks.ROSE_BUSH).mapColor(MapColor.GLOW_LICHEN).randomTicks().dynamicShape());
