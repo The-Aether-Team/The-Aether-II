@@ -81,7 +81,8 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
     @Override
     protected BlockState updateShape(BlockState state, LevelReader levelReader, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource randomSource) {
         DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
-        if (direction.getAxis() != Direction.Axis.Y || doubleBlockHalf == DoubleBlockHalf.LOWER != (direction == Direction.UP) || neighborState.is(this) && neighborState.getValue(HALF) != doubleBlockHalf) {
+        boolean isImmatureLower = doubleBlockHalf == DoubleBlockHalf.LOWER && state.getValue(AGE) <= SINGLE_AGE_MAX;
+        if (isImmatureLower || direction.getAxis() != Direction.Axis.Y || doubleBlockHalf == DoubleBlockHalf.LOWER != (direction == Direction.UP) || neighborState.is(this) && neighborState.getValue(HALF) != doubleBlockHalf) {
             return doubleBlockHalf == DoubleBlockHalf.LOWER && direction == Direction.DOWN && !state.canSurvive(levelReader, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, levelReader, scheduledTickAccess, pos, direction, neighborPos, neighborState, randomSource);
         } else {
             return Blocks.AIR.defaultBlockState();
@@ -105,7 +106,7 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
         int age = state.getValue(AGE);
-        if (age < DOUBLE_AGE_MAX && level.getRawBrightness(pos.above(), 0) >= 9 && CommonHooks.canCropGrow(level, pos, state, random.nextInt(15) == 0)) { // Whether the Orange Tree is able to grow.
+        if (this.canGrow(level, pos, state) && level.getRawBrightness(pos.above(), 0) >= 9 && CommonHooks.canCropGrow(level, pos, state, random.nextInt(15) == 0)) { // Whether the Orange Tree is able to grow.
             age += 1;
             BlockState blockState = state.setValue(AGE, age);
             if (age > SINGLE_AGE_MAX && doubleBlockHalf == DoubleBlockHalf.LOWER) { // Growing for the double block state.
@@ -227,8 +228,35 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
      */
     public static void placeAt(LevelAccessor level, BlockState state, BlockPos pos, int flags) {
         BlockPos abovePos = pos.above();
-        level.setBlock(pos, state.setValue(HALF, DoubleBlockHalf.LOWER), flags);
+        // Set upper half first so replaceable plants above are overwritten directly instead of breaking and triggering updateShape on the new lower half.
         level.setBlock(abovePos, state.setValue(HALF, DoubleBlockHalf.UPPER), flags);
+        level.setBlock(pos, state.setValue(HALF, DoubleBlockHalf.LOWER), flags);
+    }
+
+    private boolean canGrow(LevelReader level, BlockPos pos, BlockState state) {
+        int age = state.getValue(AGE);
+        if (age >= DOUBLE_AGE_MAX) {
+            return false;
+        }
+        DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
+        int nextAge = age + 1;
+        if (nextAge <= SINGLE_AGE_MAX) {
+            return doubleBlockHalf == DoubleBlockHalf.LOWER;
+        }
+        BlockPos lowerPos = doubleBlockHalf == DoubleBlockHalf.UPPER ? pos.below() : pos;
+        BlockPos upperPos = lowerPos.above();
+        if (level.isOutsideBuildHeight(lowerPos) || level.isOutsideBuildHeight(upperPos)) {
+            return false;
+        }
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (!lowerState.is(this) || lowerState.getValue(HALF) != DoubleBlockHalf.LOWER) {
+            return false;
+        }
+        BlockState upperState = level.getBlockState(upperPos);
+        if (age <= SINGLE_AGE_MAX) {
+            return doubleBlockHalf == DoubleBlockHalf.LOWER && upperState.canBeReplaced();
+        }
+        return upperState.is(this) && upperState.getValue(HALF) == DoubleBlockHalf.UPPER;
     }
 
     /**
@@ -240,13 +268,13 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
      */
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
+        if (!this.canGrow(level, pos, state)) {
+            return;
+        }
         int i = Math.min(DOUBLE_AGE_MAX, state.getValue(AGE) + 1);
-        if (i > SINGLE_AGE_MAX && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(this))) { // Growing for the double block state.
-            if (doubleBlockHalf == DoubleBlockHalf.UPPER) {
-                pos = pos.below();
-            }
-            OrangeTreeBlock.placeAt(level, state.setValue(AGE, i), pos, 2);
+        if (i > SINGLE_AGE_MAX) { // Growing for the double block state.
+            BlockPos lowerPos = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
+            OrangeTreeBlock.placeAt(level, state.setValue(AGE, i), lowerPos, 2);
         } else { // Growing for the single block state.
             level.setBlock(pos, state.setValue(AGE, i), 2);
         }
@@ -274,7 +302,7 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
      */
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < DOUBLE_AGE_MAX;
+        return this.canGrow(level, pos, state);
     }
 
     /**
