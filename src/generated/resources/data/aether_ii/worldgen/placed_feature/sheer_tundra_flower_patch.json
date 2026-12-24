@@ -4,7 +4,7 @@
     {
       "type": "minecraft:noise_threshold_count",
       "above_noise": 5,
-      "below_noise": 3,
+      "below_noise": 2,
       "noise_level": 0.8
     },
     {
@@ -18,8 +18,11 @@
       "type": "minecraft:biome"
     },
     {
-      "type": "minecraft:count",
-      "count": 64
+      "type": "aether_ii:elevation_based_count_placement",
+      "end_count": 0,
+      "end_height": 350,
+      "start_count": 24,
+      "start_height": 90
     },
     {
       "type": "minecraft:random_offset",
@@ -62,13 +65,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
-              "type": "minecraft:matching_blocks",
-              "blocks": "aether_ii:arctic_snow"
-            }
           },
           {
             "type": "minecraft:replaceable"

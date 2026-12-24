@@ -3,8 +3,8 @@
   "placement": [
     {
       "type": "minecraft:noise_threshold_count",
-      "above_noise": 3,
-      "below_noise": 1,
+      "above_noise": 5,
+      "below_noise": 3,
       "noise_level": 0.8
     },
     {
@@ -19,7 +19,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 64
+      "count": 24
     },
     {
       "type": "minecraft:random_offset",
@@ -62,13 +62,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
-              "type": "minecraft:matching_blocks",
-              "blocks": "aether_ii:arctic_snow"
-            }
           },
           {
             "type": "minecraft:replaceable"

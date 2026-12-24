@@ -534,6 +534,7 @@ public class AetherIIBlockTagData extends BlockTagsProvider {
                 AetherIIBlocks.TALL_AETHER_GRASS.get(),
                 AetherIIBlocks.AETHER_FERN.get(),
                 AetherIIBlocks.VALKYRIE_SPROUT.get(),
+                AetherIIBlocks.HOLPUPEA.get(),
                 AetherIIBlocks.SPIKESPRING.get()
         );
         this.tag(AetherIITags.Blocks.CANNOT_SUPPORT_SNOWFALL).add(

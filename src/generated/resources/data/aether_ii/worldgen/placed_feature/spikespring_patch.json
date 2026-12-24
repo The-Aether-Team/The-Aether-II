@@ -18,8 +18,11 @@
       "type": "minecraft:biome"
     },
     {
-      "type": "minecraft:count",
-      "count": 8
+      "type": "aether_ii:elevation_based_count_placement",
+      "end_count": 32,
+      "end_height": 350,
+      "start_count": 0,
+      "start_height": 90
     },
     {
       "type": "minecraft:random_offset",
