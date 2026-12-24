@@ -885,12 +885,7 @@ public class HolyIslesConfiguredFeatures {
                                 List.of(
                                         AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
                                         AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
-                                        AetherIIBlocks.PIROUETTE.get().defaultBlockState(),
                                         AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.SATIVAL_SHOOT.get().defaultBlockState(),
-                                        AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.NEVERBLOOM.get().defaultBlockState(),
                                         AetherIIBlocks.NEVERBLOOM.get().defaultBlockState()
