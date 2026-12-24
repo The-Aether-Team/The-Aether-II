@@ -9,7 +9,7 @@
   "size": 5,
   "spawn_overrides": {},
   "start_height": {
-    "absolute": -5
+    "absolute": -15
   },
   "start_pool": "aether_ii:veradexian_aqueduct/aqueducts_start",
   "step": "surface_structures"
