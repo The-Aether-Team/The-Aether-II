@@ -146,8 +146,8 @@ public class AetherIIDensityFunctions extends AetherIIDensityFunctionBuilders {
         context.register(STRATA_IRRADIATED_HOLYSTONE, new NormalNoiseFunction(new NormalNoise.NoiseParameters(-5, 1.0F, 10.0F, 1.0F, -10.0F, 1.0F), 1, 1, 0).abs());
 
         //todo
-        context.register(CLOUD_SEA_NOISE, DensityFunctions.add(DensityFunctions.mul(new NormalNoiseFunction(new NormalNoise.NoiseParameters(0, 1, 1, 1, 1, 1, 1), 0.005D, 0.0D, 42), DensityFunctions.constant(0.875D)), DensityFunctions.constant(0.1D)));
-        context.register(CLOUD_SEA_Y_OFFSET, DensityFunctions.mul(new NormalNoiseFunction(new NormalNoise.NoiseParameters(0, 1, 1), 0.001D, 0.0D, 95), DensityFunctions.constant(0.75)));
+        context.register(CLOUD_SEA_NOISE, DensityFunctions.add(DensityFunctions.mul(new NormalNoiseFunction(new NormalNoise.NoiseParameters(0, 1, 1, 1, 1, 1, 1), 0.005D, 0.0D, 42), DensityFunctions.constant(1.5D)), DensityFunctions.constant(0.1D)));
+        context.register(CLOUD_SEA_Y_OFFSET, DensityFunctions.mul(new NormalNoiseFunction(new NormalNoise.NoiseParameters(0, 1, 1), 0.001D, 0.0D, 95), DensityFunctions.constant(1.5D)));
         context.register(CLOUD_SEA_PATTERN, new NormalNoiseFunction(new NormalNoise.NoiseParameters(-7, 1.25, -0.25, 1.0, 0.5, 1.25), 1.0, 1.0, 2345));
 
         //todo

@@ -3,7 +3,7 @@
   "argument1": 0.1,
   "argument2": {
     "type": "minecraft:mul",
-    "argument1": 0.875,
+    "argument1": 1.5,
     "argument2": {
       "type": "aether_ii:normal_noise",
       "noise": {
