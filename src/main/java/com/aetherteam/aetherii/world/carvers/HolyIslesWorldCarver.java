@@ -218,7 +218,7 @@ public class HolyIslesWorldCarver extends WorldCarver<HolyIslesCarverConfigurati
                                         BlockPos offsetPos = blockPos.offset(0, yOffset, 0);
                                         int offsetWorldY = worldY + yOffset;
                                         double offsetYd = (offsetWorldY - 0.5 - y) / verticalRadius;
-                                        if (skipChecker.shouldSkip(context, xd, offsetYd, zd, offsetWorldY) || (mask.get(xIndex, offsetWorldY, zIndex) && !isDebugEnabled(configuration))) {
+                                        if ((skipChecker.shouldSkip(context, xd, offsetYd, zd, offsetWorldY) || (mask.get(xIndex, offsetWorldY, zIndex) && !isDebugEnabled(configuration))) && context.randomState().router().ridges().compute(new DensityFunction.SinglePointContext(blockPos.getX(), blockPos.getY(), blockPos.getZ())) <= 0.3) {
                                             carverRule.carve(context, configuration, chunk, biomeGetter, mask, offsetPos, aquifer, hasGrass);
                                         }
                                     }
