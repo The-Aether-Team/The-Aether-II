@@ -8,7 +8,7 @@
       "argument2": {
         "type": "minecraft:abs",
         "argument": {
-          "type": "aether_ii:perlin_noise",
+          "type": "aether_ii:normal_noise",
           "noise": {
             "amplitudes": [
               0.2,

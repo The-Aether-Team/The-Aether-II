@@ -3,7 +3,6 @@ package com.aetherteam.aetherii.data.resources.builders.worldgen;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunctions;
 import com.aetherteam.aetherii.data.resources.registries.AetherIINoises;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -695,11 +694,6 @@ public class AetherIIDensityFunctionBuilders {
                 .addPoint(0.75125F, 1)
                 .addPoint(0.7575F, 0)
                 .build();
-    }
-
-    // Environmental
-    public static DensityFunction buildBaseEnvironmentalNoise(long seed) {
-        return DensityFunctions.add(DensityFunctions.mul(new PerlinNoiseFunction(new NormalNoise.NoiseParameters(0, 0.75F, 0.5F, 0.25F, 1.0F), 0.05D, 0.0D, seed), DensityFunctions.constant(1.0D)), DensityFunctions.constant(0.1D));
     }
 
     public static DensityFunction getFunction(HolderGetter<DensityFunction> function, ResourceKey<DensityFunction> key) {

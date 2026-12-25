@@ -1,8 +1,7 @@
 package com.aetherteam.aetherii.world.feature;
 
-import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.NoiseLakeConfiguration;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -25,7 +24,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         NoiseLakeConfiguration config = context.config();
 
         DensityFunction lakeYOffset = config.yOffsetNoise();
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(context.level().getSeed());
         lakeYOffset.mapAll(visitor);
 
         int chunkX = pos.getX() - (pos.getX() % 16);
@@ -69,7 +68,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         DensityFunction lakeFloorNoise = config.floorNoise();
         DensityFunction lakeBarrierNoise = config.barrierNoise();
 
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(context.level().getSeed());
 
         lakeNoise.mapAll(visitor);
         lakeFloorNoise.mapAll(visitor);
@@ -117,7 +116,7 @@ public class NoiseLakeFeature extends Feature<NoiseLakeConfiguration> {
         DensityFunction lakeWaterfallNoise = config.waterfallNoise();
         DensityFunction lakeWaterfallLayerTransitionNoise = config.waterfallLayerTransitionNoise();
 
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(context.level().getSeed());
 
         lakeNoise.mapAll(visitor);
         lakeFloorNoise.mapAll(visitor);

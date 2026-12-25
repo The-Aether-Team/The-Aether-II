@@ -1,6 +1,6 @@
 package com.aetherteam.aetherii.world.feature;
 
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.CraterConfiguration;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -34,7 +34,7 @@ public class CraterFeature extends Feature<CraterConfiguration> {
                     int radiusOutlineSquared = radius * radius;
 
                     DensityFunction noise = config.noise();
-                    DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(context.level().getSeed());
+                    DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(context.level().getSeed());
                     noise.mapAll(visitor);
 
                     int density = (int) noise.compute(new DensityFunction.SinglePointContext(x, y, z));

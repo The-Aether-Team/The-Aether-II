@@ -3,7 +3,7 @@ package com.aetherteam.aetherii.world.tree.decorator;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.natural.AetherLeavesBlock;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunctions;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
@@ -30,7 +30,7 @@ public class SnowyLeavesDecorator extends TreeDecorator {
 
         HolderGetter<DensityFunction> function = context.level().holderLookup(Registries.DENSITY_FUNCTION);
         DensityFunction noise =  AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_SNOW);
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(level.getSeed());
         noise.mapAll(visitor);
 
         for (BlockPos leafPos : Util.shuffledCopy(context.leaves(), random)) {

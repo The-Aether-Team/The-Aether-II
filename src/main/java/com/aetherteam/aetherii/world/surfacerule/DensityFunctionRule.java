@@ -1,7 +1,7 @@
 package com.aetherteam.aetherii.world.surfacerule;
 
 import com.aetherteam.aetherii.world.density.DensityTest;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,7 +18,7 @@ public record DensityFunctionRule(List<DensityTest> options, DensityFunction fun
 
 	@Override
 	public SurfaceRules.SurfaceRule apply(SurfaceRules.Context context) {
-		DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(1234L);
+		DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(1234L);
 		this.function().mapAll(visitor);
 		return (x, y, z) -> {
 			double noiseValue = this.function().compute(new DensityFunction.SinglePointContext(x, y, z));

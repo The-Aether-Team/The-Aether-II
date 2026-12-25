@@ -1,7 +1,7 @@
 package com.aetherteam.aetherii.world.feature.stateprovider;
 
 import com.aetherteam.aetherii.world.density.DensityTest;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
@@ -31,7 +31,7 @@ public class DensityFunctionProvider extends BlockStateProvider {
 
     @Override
     public BlockState getState(WorldGenLevel worldGenLevel, RandomSource randomSource, BlockPos blockPos) {
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(worldGenLevel.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(worldGenLevel.getSeed());
         this.function.mapAll(visitor);
         double noiseValue = this.function.compute(new DensityFunction.SinglePointContext(blockPos.getX(), blockPos.getY(), blockPos.getZ()));
         for (DensityTest option : this.options) {

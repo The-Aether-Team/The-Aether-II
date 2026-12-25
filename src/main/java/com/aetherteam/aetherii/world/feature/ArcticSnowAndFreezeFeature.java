@@ -5,7 +5,7 @@ import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.natural.AetherGrassBlock;
 import com.aetherteam.aetherii.block.natural.Snowable;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDensityFunctions;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +37,7 @@ public class ArcticSnowAndFreezeFeature extends Feature<NoneFeatureConfiguration
 
         HolderGetter<DensityFunction> function = context.level().holderLookup(Registries.DENSITY_FUNCTION);
         DensityFunction noise =  AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.ENVIRONMENTAL_SNOW);
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(level.getSeed());
         noise.mapAll(visitor);
 
         ChunkPos chunkPos = ChunkPos.containing(context.origin());

@@ -1,6 +1,6 @@
 package com.aetherteam.aetherii.world.feature.modifier;
 
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -11,17 +11,17 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-public class PerlinNoiseFilter extends PlacementFilter {
-    public static final MapCodec<PerlinNoiseFilter> CODEC = RecordCodecBuilder.mapCodec((codec) -> codec.group(
+public class NormalNoiseFilter extends PlacementFilter {
+    public static final MapCodec<NormalNoiseFilter> CODEC = RecordCodecBuilder.mapCodec((codec) -> codec.group(
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("noise").forGetter((modifier) -> modifier.noise),
             Codec.FLOAT.fieldOf("min").forGetter((modifier) -> modifier.min),
             Codec.FLOAT.fieldOf("max").forGetter((modifier) -> modifier.max)
-    ).apply(codec, PerlinNoiseFilter::new));
+    ).apply(codec, NormalNoiseFilter::new));
     private final DensityFunction noise;
     private final float min;
     private final float max;
 
-    public PerlinNoiseFilter(DensityFunction noise, float min, float max) {
+    public NormalNoiseFilter(DensityFunction noise, float min, float max) {
         this.noise = noise;
         this.min = min;
         this.max = max;
@@ -29,7 +29,7 @@ public class PerlinNoiseFilter extends PlacementFilter {
 
     @Override
     protected boolean shouldPlace(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos) {
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(placementContext.getLevel().getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(placementContext.getLevel().getSeed());
         this.noise.mapAll(visitor);
         double value = this.noise.compute(new DensityFunction.SinglePointContext(blockPos.getX(), 0, blockPos.getZ()));
         return value >= this.min && value <= this.max;
@@ -37,6 +37,6 @@ public class PerlinNoiseFilter extends PlacementFilter {
 
     @Override
     public PlacementModifierType<?> type() {
-        return AetherIIPlacementModifierTypes.PERLIN_NOISE_FILTER.get();
+        return AetherIIPlacementModifierTypes.NORMAL_NOISE_FILTER.get();
     }
 }

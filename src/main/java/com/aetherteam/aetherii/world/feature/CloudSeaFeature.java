@@ -1,7 +1,7 @@
 package com.aetherteam.aetherii.world.feature;
 
 import com.aetherteam.aetherii.AetherIITags;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.CloudSeaConfiguration;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -30,7 +30,7 @@ public class CloudSeaFeature extends Feature<CloudSeaConfiguration> {
         DensityFunction cloudNoise = config.cloudNoise();
         DensityFunction yOffsetNoise = config.yOffset();
 
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(level.getSeed());
 
         cloudNoise.mapAll(visitor);
         yOffsetNoise.mapAll(visitor);
@@ -46,10 +46,11 @@ public class CloudSeaFeature extends Feature<CloudSeaConfiguration> {
                 // calculate new coords based on the for loops' values
                 int xCoord = chunkX + x;
                 int zCoord = chunkZ + z;
+                DensityFunction.SinglePointContext functionContext = new DensityFunction.SinglePointContext(xCoord, config.yLevel(), zCoord);
                 // The main cloud noise is what is used for the distinction of gaps and non-gaps
-                double cloudCalc = cloudNoise.compute(new DensityFunction.SinglePointContext(xCoord, config.yLevel(), zCoord));
+                double cloudCalc = cloudNoise.compute(functionContext);
                 // A Y offset is then calculated and applied using a second, smoother and larger noise
-                double offsetCalc = yOffsetNoise.compute(new DensityFunction.SinglePointContext(xCoord, config.yLevel(), zCoord));
+                double offsetCalc = yOffsetNoise.compute(functionContext);
                 float realOffset =  cosineInterp((float) Mth.inverseLerp(offsetCalc, -0.5, 0.5), 0F, (float) config.maxYOffset());
                 // We don't need to, and shouldn't, generate anything if the cloud noise value is below zero
                 if (cloudCalc >= 0) {

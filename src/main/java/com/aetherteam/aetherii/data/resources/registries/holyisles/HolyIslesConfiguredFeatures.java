@@ -2725,9 +2725,9 @@ public class HolyIslesConfiguredFeatures {
                 new CloudSeaConfiguration(
                         new DensityFunctionProvider(
                                 List.of(
-                                        new DensityTest(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState(), -1.0, -0.3),
-                                        new DensityTest(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(), -0.3, 0.45),
-                                        new DensityTest(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(), 0.45, 1.0)
+                                        new DensityTest(AetherIIBlocks.BLUE_AERCLOUD.get().defaultBlockState(), -2.0, -0.9375),
+                                        new DensityTest(AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState(), -0.9375, 0.9375),
+                                        new DensityTest(AetherIIBlocks.GREEN_AERCLOUD.get().defaultBlockState(), 0.9375, 2.0)
                                 ),
                                 AetherIIDensityFunctions.getFunction(function, AetherIIDensityFunctions.CLOUD_SEA_PATTERN)
                         ),

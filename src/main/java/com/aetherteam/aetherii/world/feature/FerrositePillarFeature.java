@@ -2,7 +2,7 @@ package com.aetherteam.aetherii.world.feature;
 
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.world.BlockPlacementUtil;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.FerrositePillarConfiguration;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Multimaps;
@@ -36,7 +36,7 @@ public class FerrositePillarFeature extends Feature<FerrositePillarConfiguration
         RandomSource random = context.random();
         BlockPos pos = context.origin();
         FerrositePillarConfiguration config = context.config();
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(level.getSeed());
         config.strataNoise().mapAll(visitor);
 
         ChunkPos originChunk = ChunkPos.containing(pos);

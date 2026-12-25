@@ -1,7 +1,7 @@
 package com.aetherteam.aetherii.world.structure.processor;
 
 import com.aetherteam.aetherii.block.dungeon.CopyBlock;
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -45,7 +45,7 @@ public class DensityFunctionProcessor extends StructureProcessor {
     public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo blockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
         if (level instanceof WorldGenLevel worldGenLevel) {
 
-            DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(worldGenLevel.getSeed());
+            DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(worldGenLevel.getSeed());
             density.mapAll(visitor);
             double noise = this.density.compute(new DensityFunction.SinglePointContext(modifiedBlockInfo.pos().getX(), modifiedBlockInfo.pos().getY(), modifiedBlockInfo.pos().getZ()));
             BlockState state = blockInfo.state();

@@ -1,6 +1,6 @@
 package com.aetherteam.aetherii.world.feature;
 
-import com.aetherteam.aetherii.world.density.PerlinNoiseFunction;
+import com.aetherteam.aetherii.world.density.NormalNoiseFunction;
 import com.aetherteam.aetherii.world.feature.configuration.CrystalIslandConfiguration;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.Multimaps;
@@ -30,7 +30,7 @@ public class CrystalIslandFeature extends Feature<CrystalIslandConfiguration> {
         CrystalIslandConfiguration config = context.config();
 
         DensityFunction noise = config.noise();
-        DensityFunction.Visitor visitor = PerlinNoiseFunction.createOrGetVisitor(level.getSeed());
+        DensityFunction.Visitor visitor = NormalNoiseFunction.createOrGetVisitor(level.getSeed());
         noise.mapAll(visitor);
 
         Multimap<Vector2i, BlockPos> placeMap = this.placeCrystalIsland(level, pos, context, config, noise);

@@ -13,7 +13,7 @@
       "heightmap": "OCEAN_FLOOR"
     },
     {
-      "type": "aether_ii:perlin_noise_filter",
+      "type": "aether_ii:normal_noise_filter",
       "max": 0.175,
       "min": -0.1,
       "noise": "aether_ii:holy_isles/environmental/bushes"

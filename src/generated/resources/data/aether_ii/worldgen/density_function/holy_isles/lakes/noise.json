@@ -4,7 +4,7 @@
   "argument2": {
     "type": "minecraft:add",
     "argument1": {
-      "type": "aether_ii:perlin_noise",
+      "type": "aether_ii:normal_noise",
       "noise": {
         "amplitudes": [
           1.0,

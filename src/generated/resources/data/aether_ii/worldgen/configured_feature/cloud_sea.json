@@ -9,22 +9,22 @@
           "block": {
             "Name": "aether_ii:blue_aercloud"
           },
-          "max": -0.3,
-          "min": -1.0
+          "max": -0.9375,
+          "min": -2.0
         },
         {
           "block": {
             "Name": "aether_ii:cold_aercloud"
           },
-          "max": 0.45,
-          "min": -0.3
+          "max": 0.9375,
+          "min": -0.9375
         },
         {
           "block": {
             "Name": "aether_ii:green_aercloud"
           },
-          "max": 1.0,
-          "min": 0.45
+          "max": 2.0,
+          "min": 0.9375
         }
       ]
     },
