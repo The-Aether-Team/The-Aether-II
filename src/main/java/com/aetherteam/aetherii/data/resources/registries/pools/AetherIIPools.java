@@ -34,6 +34,7 @@ public class AetherIIPools {
         VeradexianRuinPools.bootstrap(context);
         VeradexianLibraryPools.bootstrap(context);
         VeradexianAqueductPools.bootstrap(context);
+        LakeRuinsPools.bootstrap(context);
         BrexallenRuinPools.bootstrap(context);
         UndercloudMineshaftPools.bootstrap(context);
         AncientHengePools.bootstrap(context);

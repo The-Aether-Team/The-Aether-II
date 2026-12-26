@@ -11,10 +11,7 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
-import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -45,6 +42,7 @@ public class AetherJigsawStructure extends Structure {
                     Codec.intRange(-4096, 4096).fieldOf("discard_below_y").forGetter(structure -> structure.discardBelowY),
                     Codec.intRange(-4096, 4096).fieldOf("discard_above_y").forGetter(structure -> structure.discardAboveY),
                     Codec.BOOL.fieldOf("buried").forGetter(structure -> structure.buried),
+                    Codec.BOOL.optionalFieldOf("lake_offset").forGetter(structure -> structure.lakeOffset),
                     Codec.list(PoolAliasBinding.CODEC).optionalFieldOf("pool_aliases", List.of()).forGetter(structure -> structure.poolAliases),
                     DimensionPadding.CODEC.optionalFieldOf("dimension_padding", DimensionPadding.ZERO).forGetter(structure -> structure.dimensionPadding),
                     LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(structure -> structure.liquidSettings)
@@ -58,6 +56,7 @@ public class AetherJigsawStructure extends Structure {
     private final int discardBelowY;
     private final int discardAboveY;
     private final boolean buried;
+    private final Optional<Boolean> lakeOffset;
     private final List<PoolAliasBinding> poolAliases;
     private final DimensionPadding dimensionPadding;
     private final LiquidSettings liquidSettings;
@@ -71,6 +70,7 @@ public class AetherJigsawStructure extends Structure {
                                  int discardBelowY,
                                  int discardAboveY,
                                  boolean buried,
+                                 Optional<Boolean> lakeOffset,
                                  List<PoolAliasBinding> poolAliases,
                                  DimensionPadding dimensionPadding,
                                  LiquidSettings liquidSettings) {
@@ -84,6 +84,7 @@ public class AetherJigsawStructure extends Structure {
         this.discardBelowY = discardBelowY;
         this.discardAboveY = discardAboveY;
         this.buried = buried;
+        this.lakeOffset = lakeOffset;
         this.poolAliases = poolAliases;
         this.dimensionPadding = dimensionPadding;
         this.liquidSettings = liquidSettings;
@@ -96,12 +97,11 @@ public class AetherJigsawStructure extends Structure {
         StructureTemplateManager templateManager = context.structureTemplateManager();
         int startY = this.startHeight.sample(context.random(), new WorldGenerationContext(generator, heightAccessor));
         ChunkPos chunkPos = context.chunkPos();
-        BlockPos pos = new BlockPos(chunkPos.getMiddleBlockX(), startY, chunkPos.getMiddleBlockZ());
-
+        int addLakeOffset = this.lakeOffset.isPresent() && this.lakeOffset.get() ? (int) -context.randomState().router().fluidLevelSpreadNoise().compute(new DensityFunction.SinglePointContext(chunkPos.getMiddleBlockX(), startY, chunkPos.getMiddleBlockZ())) : 0;
+        BlockPos pos = new BlockPos(chunkPos.getMiddleBlockX(), startY + addLakeOffset, chunkPos.getMiddleBlockZ());
         WorldgenRandom worldGenRandom = context.random();
         Rotation rotation = Rotation.getRandom(worldGenRandom);
         BoundingBox startPoolBounds = this.startPool.value().getRandomTemplate(context.random()).getBoundingBox(templateManager, pos, rotation);
-
 
         if (!this.buried) {
             if ((this.checkHeight(context, startPoolBounds.getCenter().getX(), startPoolBounds.getCenter().getZ(), this.discardBelowY, this.discardAboveY)

@@ -24,7 +24,7 @@ public class AetherIIStructureSets {
     public static final ResourceKey<StructureSet> VERADEXIAN_LIBRARIES = createKey("veradexian_libraries");
     public static final ResourceKey<StructureSet> BREXALLEN_RUINS = createKey("brexallen_ruins");
     public static final ResourceKey<StructureSet> AETHER_UNDERGROUND_COMPLEXES = createKey("aether_underground_complexes");
-    public static final ResourceKey<StructureSet> AQUEDUCTS = createKey("aqueducts");
+    public static final ResourceKey<StructureSet> AQUATIC_RUINS = createKey("aquatic_ruins");
     public static final ResourceKey<StructureSet> IRRADIATED_REMNANTS = createKey("irradiated_remnants");
 
     private static ResourceKey<StructureSet> createKey(String name) {
@@ -55,13 +55,13 @@ public class AetherIIStructureSets {
         );
 
         context.register(ANCIENT_HENGES, new StructureSet(List.of(
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.ANCIENT_HENGE), 1)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.ANCIENT_HENGE))),
                 new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.LEGACY_TYPE_2, 1.0F, 7742198, Optional.of(new StructurePlacement.ExclusionZone(outposts, 4)), 12, 6, RandomSpreadType.LINEAR))
         );
 
         context.register(VERADEXIAN_LIBRARIES, new StructureSet(List.of(
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_LIBRARY_TEMPERATE), 1),
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_LIBRARY_ARCTIC), 1)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_LIBRARY_TEMPERATE)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_LIBRARY_ARCTIC))),
                 new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.LEGACY_TYPE_2, 1.0F, 2038911, Optional.of(new StructurePlacement.ExclusionZone(outposts, 6)), 32, 16, RandomSpreadType.LINEAR))
         );
 
@@ -70,13 +70,14 @@ public class AetherIIStructureSets {
                 new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT, 1.0F, 7881032, Optional.empty(), 4, 2, RandomSpreadType.LINEAR))
         );
 
-        context.register(AQUEDUCTS, new StructureSet(List.of(
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_AQUEDUCT))),
-                new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.LEGACY_TYPE_2, 1.0F, 2038911, Optional.of(new StructurePlacement.ExclusionZone(outposts, 6)), 10, 5, RandomSpreadType.LINEAR))
+        context.register(AQUATIC_RUINS, new StructureSet(List.of(
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_AQUEDUCT)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.LAKE_RUINS), 2)),
+                new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.LEGACY_TYPE_2, 1.0F, 2038911, Optional.empty(), 6, 3, RandomSpreadType.LINEAR))
         );
 
         Holder.Reference<StructureSet> sentryRuins = context.register(AETHER_UNDERGROUND_COMPLEXES, new StructureSet(List.of(
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.SENTRY_RUINS), 1),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.SENTRY_RUINS)),
                 StructureSet.entry(structures.getOrThrow(AetherIIStructures.UNDERCLOUD_MINESHAFT), 6)),
                 new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT, 1.0F, 32146754, Optional.empty(), 12, 6, RandomSpreadType.TRIANGULAR))
         );

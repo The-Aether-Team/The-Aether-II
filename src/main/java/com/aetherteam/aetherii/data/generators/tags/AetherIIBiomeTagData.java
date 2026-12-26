@@ -191,7 +191,13 @@ public class AetherIIBiomeTagData extends BiomeTagsProvider {
                 HolyIslesBiomes.SHEER_TUNDRA
         );
         this.tag(AetherIITags.Biomes.HAS_STRUCTURE_VERADEXIAN_AQUEDUCT).add(
-                HolyIslesBiomes.SHIMMERING_BASIN
+                HolyIslesBiomes.SHIMMERING_BASIN,
+                HolyIslesBiomes.GLISTENING_SWAMP
+        );
+        this.tag(AetherIITags.Biomes.HAS_STRUCTURE_LAKE_RUINS).add(
+                HolyIslesBiomes.SHIMMERING_BASIN,
+                HolyIslesBiomes.GLISTENING_SWAMP,
+                HolyIslesBiomes.FROZEN_LAKES
         );
         this.tag(AetherIITags.Biomes.HAS_STRUCTURE_BREXALLEN_RUINS).add(
                 HolyIslesBiomes.FLOURISHING_FIELD,

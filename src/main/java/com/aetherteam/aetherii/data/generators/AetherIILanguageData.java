@@ -1689,6 +1689,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addStructure(AetherIIStructures.VERADEXIAN_LIBRARY_TEMPERATE, "Temperate Veradexian Library");
         this.addStructure(AetherIIStructures.VERADEXIAN_LIBRARY_ARCTIC, "Arctic Veradexian Library");
         this.addStructure(AetherIIStructures.VERADEXIAN_AQUEDUCT, "Veradexian Aqueduct");
+        this.addStructure(AetherIIStructures.LAKE_RUINS, "Lake Ruins");
         this.addStructure(AetherIIStructures.BREXALLEN_RUINS, "Brexallen Ruins");
         this.addStructure(AetherIIStructures.UNDERCLOUD_MINESHAFT, "Undercloud Mineshaft");
         this.addStructure(AetherIIStructures.ANCIENT_HENGE, "Ancient Henge");

@@ -1,0 +1,16 @@
+{
+  "type": "aether_ii:aether_jigsaw",
+  "biomes": "#aether_ii:has_structure/lake_ruins",
+  "buried": false,
+  "discard_above_y": 256,
+  "discard_below_y": 96,
+  "lake_offset": true,
+  "max_distance_from_center": 80,
+  "size": 5,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 115
+  },
+  "start_pool": "aether_ii:lake_ruins/ruins",
+  "step": "surface_structures"
+}
