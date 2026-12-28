@@ -1337,6 +1337,7 @@ public class AetherIILanguageData extends AetherIILanguageProvider {
         this.addItem(AetherIIItems.GLINT_COIN, "Glint Coin");
         this.addItem(AetherIIItems.GUIDEBOOK_PAGE, "Guidebook Page");
         this.addItem(AetherIIItems.PAINTING_TEMPLATE_FAR, "Painting Template");
+        this.addGeneric("filled_map.veradexian_ruins", "Veradexian Ruins Explorer Map");
         this.addGeneric("filled_map.veradexian_library", "Veradexian Library Explorer Map");
         this.addGeneric("filled_map.undercloud_mineshaft", "Undercloud Mineshaft Explorer Map");
         this.addItem(AetherIIItems.AETHER_PORTAL_FRAME, "Aether Portal Frame");

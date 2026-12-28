@@ -68,6 +68,11 @@ public class AetherIIStructureTagData extends StructureTagsProvider {
                 AetherIITags.Structures.DUNGEONS
         );
 
+        this.tag(AetherIITags.Structures.ON_VERADEXIAN_RUINS_EXPLORER_MAPS).add(
+                AetherIIStructures.VERADEXIAN_RUINS_HIGHFIELDS,
+                AetherIIStructures.VERADEXIAN_RUINS_MAGNETIC,
+                AetherIIStructures.VERADEXIAN_RUINS_ARCTIC
+        );
         this.tag(AetherIITags.Structures.ON_VERADEXIAN_LIBRARY_EXPLORER_MAPS).add(
                 AetherIIStructures.VERADEXIAN_LIBRARY_TEMPERATE,
                 AetherIIStructures.VERADEXIAN_LIBRARY_ARCTIC
