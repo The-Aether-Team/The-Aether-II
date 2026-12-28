@@ -23,9 +23,7 @@ public class LakeRuinsPools {
                         Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_01"), 1),
                         Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_02"), 1),
                         Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_03"), 1),
-                        Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_04"), 1),
-                        Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_05"), 1),
-                        Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_06"), 1)
+                        Pair.of(AetherIIPools.aetherPoolAquatic("lake_ruins/ruin_04"), 1)
                 ),
                 StructureTemplatePool.Projection.RIGID)
         );
