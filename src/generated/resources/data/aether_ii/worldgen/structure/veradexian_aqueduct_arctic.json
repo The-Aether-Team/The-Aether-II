@@ -1,0 +1,16 @@
+{
+  "type": "aether_ii:aether_jigsaw",
+  "biomes": "#aether_ii:has_structure/veradexian_aqueduct_arctic",
+  "buried": false,
+  "discard_above_y": 256,
+  "discard_below_y": 96,
+  "lake_offset": true,
+  "max_distance_from_center": 80,
+  "size": 5,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 142
+  },
+  "start_pool": "aether_ii:veradexian_aqueduct/aqueducts_start_arctic",
+  "step": "surface_structures"
+}

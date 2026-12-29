@@ -5,8 +5,8 @@
   "discard_above_y": 256,
   "discard_below_y": 96,
   "lake_offset": true,
-  "max_distance_from_center": 80,
-  "size": 5,
+  "max_distance_from_center": 32,
+  "size": 3,
   "spawn_overrides": {},
   "start_height": {
     "absolute": 115

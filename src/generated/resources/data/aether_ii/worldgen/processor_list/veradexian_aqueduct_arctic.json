@@ -1,0 +1,76 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "aether_ii:blue_cloudwool",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "block": "minecraft:water",
+            "predicate_type": "minecraft:block_match"
+          },
+          "output_state": {
+            "Name": "aether_ii:faded_holystone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "aether_ii:blue_cloudwool",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "block": "minecraft:air",
+            "predicate_type": "minecraft:block_match"
+          },
+          "output_state": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "aether_ii:blue_cloudwool",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "block": "aether_ii:cold_aercloud",
+            "predicate_type": "minecraft:block_match"
+          },
+          "output_state": {
+            "Name": "aether_ii:cold_aercloud"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "aether_ii:blue_cloudwool",
+            "predicate_type": "minecraft:block_match"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "aether_ii:holystone"
+          }
+        }
+      ]
+    },
+    {
+      "density_function": "aether_ii:holy_isles/structures/decay",
+      "processor_type": "aether_ii:density_function_degradation"
+    },
+    {
+      "density_function": "aether_ii:holy_isles/strata/arctic_packed_ice",
+      "lower_bound": 0.5,
+      "output_state": {
+        "Name": "aether_ii:arctic_packed_ice"
+      },
+      "processor_type": "aether_ii:density_function_degradation",
+      "upper_bound": 0.0
+    },
+    {
+      "processor_type": "aether_ii:crack_vases"
+    }
+  ]
+}

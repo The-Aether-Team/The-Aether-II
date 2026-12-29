@@ -12,8 +12,16 @@
       "weight": 1
     },
     {
+      "structure": "aether_ii:veradexian_aqueduct_arctic",
+      "weight": 1
+    },
+    {
       "structure": "aether_ii:lake_ruins",
       "weight": 2
+    },
+    {
+      "structure": "aether_ii:lake_ruins_arctic",
+      "weight": 3
     }
   ]
 }

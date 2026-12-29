@@ -1,0 +1,24 @@
+{
+  "elements": [
+    {
+      "element": {
+        "discard_above_y": 384,
+        "discard_below_y": -32,
+        "element_type": "aether_ii:aether_pool_element",
+        "location": "aether_ii:veradexian_aqueduct/aqueduct_arctic",
+        "override_liquid_settings": "apply_waterlogging",
+        "processors": "aether_ii:veradexian_aqueduct_arctic",
+        "projection": "rigid",
+        "replace_air": true
+      },
+      "weight": 7
+    },
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 2
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

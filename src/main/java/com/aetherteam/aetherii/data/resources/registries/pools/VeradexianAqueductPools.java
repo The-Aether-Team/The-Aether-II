@@ -18,6 +18,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 public class VeradexianAqueductPools {
     public static final ResourceKey<StructureTemplatePool> AQUEDUCT_START = AetherIIPools.createKey("veradexian_aqueduct/aqueducts_start");
     public static final ResourceKey<StructureTemplatePool> AQUEDUCTS = AetherIIPools.createKey("veradexian_aqueduct/aqueducts");
+
+    public static final ResourceKey<StructureTemplatePool> AQUEDUCT_START_ARCTIC = AetherIIPools.createKey("veradexian_aqueduct/aqueducts_start_arctic");
+    public static final ResourceKey<StructureTemplatePool> AQUEDUCTS_ARCTIC = AetherIIPools.createKey("veradexian_aqueduct/aqueducts_arctic");
+
     public static final ResourceKey<StructureTemplatePool> BRYALINN_MOSS_COVER = AetherIIPools.createKey("veradexian_aqueduct/decoration/bryalinn_moss_cover");
     public static final ResourceKey<StructureTemplatePool> AERCLOUD = AetherIIPools.createKey("veradexian_aqueduct/decoration/aercloud");
 
@@ -27,6 +31,7 @@ public class VeradexianAqueductPools {
 
         HolderGetter<StructureProcessorList> processors = context.lookup(Registries.PROCESSOR_LIST);
         Holder<StructureProcessorList> processor = processors.getOrThrow(AetherIIProcessorLists.VERADEXIAN_AQUEDUCT);
+        Holder<StructureProcessorList> processorArctic = processors.getOrThrow(AetherIIProcessorLists.VERADEXIAN_AQUEDUCT_ARCTIC);
 
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
@@ -45,6 +50,23 @@ public class VeradexianAqueductPools {
                 ),
                 StructureTemplatePool.Projection.RIGID)
         );
+
+        context.register(AQUEDUCT_START_ARCTIC, new StructureTemplatePool(
+                fallback,
+                ImmutableList.of(
+                        Pair.of(AetherIIPools.aetherPoolAquatic("veradexian_aqueduct/aqueduct_arctic", processorArctic), 1)
+                ),
+                StructureTemplatePool.Projection.RIGID)
+        );
+        context.register(AQUEDUCTS_ARCTIC, new StructureTemplatePool(
+                fallback,
+                ImmutableList.of(
+                        Pair.of(AetherIIPools.aetherPoolAquatic("veradexian_aqueduct/aqueduct_arctic", processorArctic), 7),
+                        Pair.of(StructurePoolElement.empty(), 2)
+                ),
+                StructureTemplatePool.Projection.RIGID)
+        );
+
         context.register(BRYALINN_MOSS_COVER, new StructureTemplatePool(
                 fallback,
                 ImmutableList.of(

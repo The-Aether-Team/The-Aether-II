@@ -72,7 +72,9 @@ public class AetherIIStructureSets {
 
         context.register(AQUATIC_RUINS, new StructureSet(List.of(
                 StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_AQUEDUCT)),
-                StructureSet.entry(structures.getOrThrow(AetherIIStructures.LAKE_RUINS), 2)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.VERADEXIAN_AQUEDUCT_ARCTIC)),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.LAKE_RUINS), 2),
+                StructureSet.entry(structures.getOrThrow(AetherIIStructures.LAKE_RUINS_ARCTIC), 3)),
                 new RandomSpreadStructurePlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.LEGACY_TYPE_2, 1.0F, 2038911, Optional.empty(), 6, 3, RandomSpreadType.LINEAR))
         );
 

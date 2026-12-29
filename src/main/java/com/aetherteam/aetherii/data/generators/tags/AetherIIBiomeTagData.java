@@ -194,9 +194,14 @@ public class AetherIIBiomeTagData extends BiomeTagsProvider {
                 HolyIslesBiomes.SHIMMERING_BASIN,
                 HolyIslesBiomes.GLISTENING_SWAMP
         );
+        this.tag(AetherIITags.Biomes.HAS_STRUCTURE_VERADEXIAN_AQUEDUCT_ARCTIC).add(
+                HolyIslesBiomes.FROZEN_LAKES
+        );
         this.tag(AetherIITags.Biomes.HAS_STRUCTURE_LAKE_RUINS).add(
                 HolyIslesBiomes.SHIMMERING_BASIN,
-                HolyIslesBiomes.GLISTENING_SWAMP,
+                HolyIslesBiomes.GLISTENING_SWAMP
+        );
+        this.tag(AetherIITags.Biomes.HAS_STRUCTURE_LAKE_RUINS_ARCTIC).add(
                 HolyIslesBiomes.FROZEN_LAKES
         );
         this.tag(AetherIITags.Biomes.HAS_STRUCTURE_BREXALLEN_RUINS).add(

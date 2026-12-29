@@ -385,7 +385,9 @@ public class AetherIITags {
         public static final TagKey<Biome> HAS_STRUCTURE_VERADEXIAN_LIBRARY_TEMPERATE = tag("has_structure/veradexian_library_temperate");
         public static final TagKey<Biome> HAS_STRUCTURE_VERADEXIAN_LIBRARY_ARCTIC = tag("has_structure/veradexian_library_arctic");
         public static final TagKey<Biome> HAS_STRUCTURE_VERADEXIAN_AQUEDUCT = tag("has_structure/veradexian_aqueduct");
+        public static final TagKey<Biome> HAS_STRUCTURE_VERADEXIAN_AQUEDUCT_ARCTIC = tag("has_structure/veradexian_aqueduct_arctic");
         public static final TagKey<Biome> HAS_STRUCTURE_LAKE_RUINS = tag("has_structure/lake_ruins");
+        public static final TagKey<Biome> HAS_STRUCTURE_LAKE_RUINS_ARCTIC = tag("has_structure/lake_ruins_arctic");
         public static final TagKey<Biome> HAS_STRUCTURE_BREXALLEN_RUINS = tag("has_structure/brexallen_ruins");
         public static final TagKey<Biome> HAS_STRUCTURE_UNDERCLOUD_MINESHAFT = tag("has_structure/undercloud_mineshaft");
         public static final TagKey<Biome> HAS_STRUCTURE_ANCIENT_HENGE = tag("has_structure/ancient_henge");

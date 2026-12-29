@@ -33,6 +33,7 @@ public class AetherIIProcessorLists {
     public static final ResourceKey<StructureProcessorList> VERADEXIAN_LIBRARY = createKey("veradexian_library");
     public static final ResourceKey<StructureProcessorList> VERADEXIAN_LIBRARY_VAULTS = createKey("veradexian_library_vaults");
     public static final ResourceKey<StructureProcessorList> VERADEXIAN_AQUEDUCT = createKey("veradexian_aqueduct");
+    public static final ResourceKey<StructureProcessorList> VERADEXIAN_AQUEDUCT_ARCTIC = createKey("veradexian_aqueduct_arctic");
     public static final ResourceKey<StructureProcessorList> LAKE_RUINS = createKey("lake_ruins");
     public static final ResourceKey<StructureProcessorList> BREXALLEN_RUINS = createKey("brexallen_ruins");
     public static final ResourceKey<StructureProcessorList> UNDERCLOUD_MINESHAFT_HUB = createKey("undercloud_mineshaft_hub");
@@ -142,6 +143,17 @@ public class AetherIIProcessorLists {
                         new ProcessorRule(new BlockMatchTest(AetherIIBlocks.BLUE_CLOUDWOOL.get()), AlwaysTrueTest.INSTANCE, AetherIIBlocks.HOLYSTONE.get().defaultBlockState())
                 )),
                 new DensityFunctionDegradationProcessor(Optional.empty(), Optional.empty(), Optional.empty(), AetherIIDensityFunctions.getFunction(density, AetherIIDensityFunctions.STRUCTURES_DECAY)),
+                new CrackVasesProcessor()
+        ));
+        register(context, VERADEXIAN_AQUEDUCT_ARCTIC, ImmutableList.of(
+                new RuleProcessor(ImmutableList.of(
+                        new ProcessorRule(new BlockMatchTest(AetherIIBlocks.BLUE_CLOUDWOOL.get()), new BlockMatchTest(Blocks.WATER), AetherIIBlocks.FADED_HOLYSTONE_BRICKS.get().defaultBlockState()),
+                        new ProcessorRule(new BlockMatchTest(AetherIIBlocks.BLUE_CLOUDWOOL.get()), new BlockMatchTest(Blocks.AIR), Blocks.AIR.defaultBlockState()),
+                        new ProcessorRule(new BlockMatchTest(AetherIIBlocks.BLUE_CLOUDWOOL.get()), new BlockMatchTest(AetherIIBlocks.COLD_AERCLOUD.get()), AetherIIBlocks.COLD_AERCLOUD.get().defaultBlockState()),
+                        new ProcessorRule(new BlockMatchTest(AetherIIBlocks.BLUE_CLOUDWOOL.get()), AlwaysTrueTest.INSTANCE, AetherIIBlocks.HOLYSTONE.get().defaultBlockState())
+                )),
+                new DensityFunctionDegradationProcessor(Optional.empty(), Optional.empty(), Optional.empty(), AetherIIDensityFunctions.getFunction(density, AetherIIDensityFunctions.STRUCTURES_DECAY)),
+                new DensityFunctionDegradationProcessor(Optional.of(AetherIIBlocks.ARCTIC_PACKED_ICE.get().defaultBlockState()), Optional.of(0.0D), Optional.of(0.5D), AetherIIDensityFunctions.getFunction(density, AetherIIDensityFunctions.STRATA_ARCTIC_PACKED_ICE)),
                 new CrackVasesProcessor()
         ));
         register(context, LAKE_RUINS, ImmutableList.of(

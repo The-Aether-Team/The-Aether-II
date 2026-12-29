@@ -43,7 +43,9 @@ public class AetherIIStructures {
     public static final ResourceKey<Structure> VERADEXIAN_LIBRARY_TEMPERATE = createKey("veradexian_library_temperate");
     public static final ResourceKey<Structure> VERADEXIAN_LIBRARY_ARCTIC = createKey("veradexian_library_arctic");
     public static final ResourceKey<Structure> VERADEXIAN_AQUEDUCT = createKey("veradexian_aqueduct");
+    public static final ResourceKey<Structure> VERADEXIAN_AQUEDUCT_ARCTIC = createKey("veradexian_aqueduct_arctic");
     public static final ResourceKey<Structure> LAKE_RUINS = createKey("lake_ruins");
+    public static final ResourceKey<Structure> LAKE_RUINS_ARCTIC = createKey("lake_ruins_arctic");
     public static final ResourceKey<Structure> BREXALLEN_RUINS = createKey("brexallen_ruins");
     public static final ResourceKey<Structure> UNDERCLOUD_MINESHAFT = createKey("undercloud_mineshaft");
     public static final ResourceKey<Structure> ANCIENT_HENGE = createKey("ancient_henge");
@@ -103,9 +105,15 @@ public class AetherIIStructures {
         context.register(VERADEXIAN_AQUEDUCT, new AetherJigsawStructure(
                 AetherIIStructureBuilders.structure(biomes.getOrThrow(AetherIITags.Biomes.HAS_STRUCTURE_VERADEXIAN_AQUEDUCT), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE),
                 templatePools.getOrThrow(VeradexianAqueductPools.AQUEDUCT_START), Optional.empty(), 5, ConstantHeight.of(VerticalAnchor.absolute(109)), Optional.empty(), new JigsawStructure.MaxDistance(80), 96, 256, false, Optional.of(true), List.of(), DimensionPadding.ZERO, LiquidSettings.APPLY_WATERLOGGING));
+        context.register(VERADEXIAN_AQUEDUCT_ARCTIC, new AetherJigsawStructure(
+                AetherIIStructureBuilders.structure(biomes.getOrThrow(AetherIITags.Biomes.HAS_STRUCTURE_VERADEXIAN_AQUEDUCT_ARCTIC), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE),
+                templatePools.getOrThrow(VeradexianAqueductPools.AQUEDUCT_START_ARCTIC), Optional.empty(), 5, ConstantHeight.of(VerticalAnchor.absolute(142)), Optional.empty(), new JigsawStructure.MaxDistance(80), 96, 256, false, Optional.of(true), List.of(), DimensionPadding.ZERO, LiquidSettings.APPLY_WATERLOGGING));
         context.register(LAKE_RUINS, new AetherJigsawStructure(
                 AetherIIStructureBuilders.structure(biomes.getOrThrow(AetherIITags.Biomes.HAS_STRUCTURE_LAKE_RUINS), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE),
-                templatePools.getOrThrow(LakeRuinsPools.LAKE_RUINS), Optional.empty(), 5, ConstantHeight.of(VerticalAnchor.absolute(115)), Optional.empty(), new JigsawStructure.MaxDistance(80), 96, 256, false, Optional.of(true), List.of(), DimensionPadding.ZERO, LiquidSettings.APPLY_WATERLOGGING));
+                templatePools.getOrThrow(LakeRuinsPools.LAKE_RUINS), Optional.empty(), 3, ConstantHeight.of(VerticalAnchor.absolute(115)), Optional.empty(), new JigsawStructure.MaxDistance(32), 96, 256, false, Optional.of(true), List.of(), DimensionPadding.ZERO, LiquidSettings.APPLY_WATERLOGGING));
+        context.register(LAKE_RUINS_ARCTIC, new AetherJigsawStructure(
+                AetherIIStructureBuilders.structure(biomes.getOrThrow(AetherIITags.Biomes.HAS_STRUCTURE_LAKE_RUINS_ARCTIC), GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE),
+                templatePools.getOrThrow(LakeRuinsPools.LAKE_RUINS), Optional.empty(), 3, ConstantHeight.of(VerticalAnchor.absolute(148)), Optional.empty(), new JigsawStructure.MaxDistance(32), 96, 256, false, Optional.of(true), List.of(), DimensionPadding.ZERO, LiquidSettings.APPLY_WATERLOGGING));
 
         context.register(BREXALLEN_RUINS, new AetherJigsawStructure(
                 AetherIIStructureBuilders.structure(biomes.getOrThrow(AetherIITags.Biomes.HAS_STRUCTURE_BREXALLEN_RUINS), GenerationStep.Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.BEARD_THIN),
