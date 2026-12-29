@@ -7,9 +7,7 @@
         "element_type": "aether_ii:aether_pool_element",
         "location": "aether_ii:lake_ruins/ruin_01",
         "override_liquid_settings": "apply_waterlogging",
-        "processors": {
-          "processors": []
-        },
+        "processors": "aether_ii:lake_ruins",
         "projection": "rigid",
         "replace_air": true
       },
@@ -22,9 +20,7 @@
         "element_type": "aether_ii:aether_pool_element",
         "location": "aether_ii:lake_ruins/ruin_02",
         "override_liquid_settings": "apply_waterlogging",
-        "processors": {
-          "processors": []
-        },
+        "processors": "aether_ii:lake_ruins",
         "projection": "rigid",
         "replace_air": true
       },
@@ -37,9 +33,7 @@
         "element_type": "aether_ii:aether_pool_element",
         "location": "aether_ii:lake_ruins/ruin_03",
         "override_liquid_settings": "apply_waterlogging",
-        "processors": {
-          "processors": []
-        },
+        "processors": "aether_ii:lake_ruins",
         "projection": "rigid",
         "replace_air": true
       },
@@ -52,9 +46,7 @@
         "element_type": "aether_ii:aether_pool_element",
         "location": "aether_ii:lake_ruins/ruin_04",
         "override_liquid_settings": "apply_waterlogging",
-        "processors": {
-          "processors": []
-        },
+        "processors": "aether_ii:lake_ruins",
         "projection": "rigid",
         "replace_air": true
       },
