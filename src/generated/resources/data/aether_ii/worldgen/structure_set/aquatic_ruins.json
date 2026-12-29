@@ -17,11 +17,11 @@
     },
     {
       "structure": "aether_ii:lake_ruins",
-      "weight": 2
+      "weight": 3
     },
     {
       "structure": "aether_ii:lake_ruins_arctic",
-      "weight": 3
+      "weight": 4
     }
   ]
 }
