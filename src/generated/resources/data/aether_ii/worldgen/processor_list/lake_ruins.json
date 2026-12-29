@@ -5,15 +5,25 @@
       "rules": [
         {
           "input_predicate": {
-            "block": "aether_ii:holystone_vase",
-            "predicate_type": "minecraft:random_block_match",
+            "block_state": {
+              "Name": "aether_ii:holystone_vase",
+              "Properties": {
+                "cracked": "false",
+                "facing": "north",
+                "waterlogged": "true"
+              }
+            },
+            "predicate_type": "minecraft:random_blockstate_match",
             "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:air"
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
           }
         }
       ]

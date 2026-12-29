@@ -145,7 +145,7 @@ public class AetherIIProcessorLists {
         ));
         register(context, LAKE_RUINS, ImmutableList.of(
                 new RuleProcessor(ImmutableList.of(
-                        new ProcessorRule(new RandomBlockMatchTest(AetherIIBlocks.HOLYSTONE_VASE.get(), 0.2F), AlwaysTrueTest.INSTANCE, Blocks.AIR.defaultBlockState())
+                        new ProcessorRule(new RandomBlockStateMatchTest(AetherIIBlocks.HOLYSTONE_VASE.get().defaultBlockState().setValue(VaseBlock.WATERLOGGED, true), 0.2F), AlwaysTrueTest.INSTANCE, Blocks.WATER.defaultBlockState())
                 )),
                 new CrackVasesProcessor()
         ));
