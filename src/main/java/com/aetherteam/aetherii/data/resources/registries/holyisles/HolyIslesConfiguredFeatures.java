@@ -2264,9 +2264,8 @@ public class HolyIslesConfiguredFeatures {
                         PlacementUtils.inlinePlaced(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                                 new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_COVER_FLOOR_PATCH), 0.15F),
                                 new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_CARPET_PATCH), 0.2F),
-                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_FLOWER_PATCH), 0.15F),
-                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.VEGETATION_GRASS_PATCH), 0.1F),
-                                new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatures.getOrThrow(GREATBOA_BUSH), CountPlacement.of(2)), 0.15F)
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_FLOWER_PATCH), 0.3F),
+                                new WeightedPlacedFeature(placedFeatures.getOrThrow(HolyIslesPlacedFeatures.AETHER_FERN_PATCH), 0.1F)
                         ), placedFeatures.getOrThrow(HolyIslesPlacedFeatures.SHAYELINN_MOSS_VINES_PATCH))),
                         CaveSurface.FLOOR,
                         ConstantInt.of(1),
